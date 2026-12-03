@@ -43,4 +43,13 @@ void main() {
     expect(find.text('puxar'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('word-order tab offers a sentence to rebuild', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('Word order'));
+    await tester.pumpAndSettle();
+    expect(find.text('Check'), findsOneWidget);
+    expect(find.byType(ActionChip), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
 }

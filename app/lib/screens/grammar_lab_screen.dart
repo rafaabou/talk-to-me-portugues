@@ -8,6 +8,7 @@ import '../services/speech_drill_repository.dart';
 import '../services/street_cards_service.dart';
 import '../services/ui_text.dart';
 import '../services/weak_spot_service.dart';
+import '../services/word_order_service.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/audio_button.dart';
 import '../widgets/credit_footer.dart';
@@ -48,7 +49,7 @@ class _GrammarLabScreenState extends State<GrammarLabScreen> {
     final friends = _friends;
     return AppSelectionArea(
       child: DefaultTabController(
-        length: 2,
+        length: 3,
         child: Scaffold(
           appBar: AppBar(
             title: Text(
@@ -77,6 +78,14 @@ class _GrammarLabScreenState extends State<GrammarLabScreen> {
                     other: 'False friends',
                   ),
                 ),
+                Tab(
+                  text: uiText(
+                    lang,
+                    ar: 'ترتيب الكلمات',
+                    pt: 'Ordem',
+                    other: 'Word order',
+                  ),
+                ),
               ],
             ),
           ),
@@ -91,6 +100,12 @@ class _GrammarLabScreenState extends State<GrammarLabScreen> {
                         lang: lang,
                       ),
                       _FalseFriendsTab(friends: friends.friends, lang: lang),
+                      _WordForgeTab(
+                        key: ValueKey('forge-$lang'),
+                        vocab: index.vocab,
+                        dialogue: index.dialogue,
+                        lang: lang,
+                      ),
                     ],
                   ),
         ),
@@ -383,6 +398,228 @@ class _FalseFriendsTab extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _WordForgeTab extends StatefulWidget {
+  final List<IndexVocab> vocab;
+  final List<IndexDialogue> dialogue;
+  final String lang;
+  const _WordForgeTab({
+    super.key,
+    required this.vocab,
+    required this.dialogue,
+    required this.lang,
+  });
+
+  @override
+  State<_WordForgeTab> createState() => _WordForgeTabState();
+}
+
+class _WordForgeTabState extends State<_WordForgeTab> {
+  late List<WordOrderPrompt> _prompts;
+  int _index = 0;
+  List<String> _remaining = const [];
+  List<String> _picked = const [];
+  bool? _correct;
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  void _start() {
+    _prompts = buildWordOrderPrompts(
+      widget.vocab,
+      widget.dialogue,
+      lang: widget.lang,
+    );
+    _index = 0;
+    _loadPrompt();
+  }
+
+  void _loadPrompt() {
+    _remaining = _prompts.isEmpty ? [] : [..._prompts[_index].words];
+    _picked = [];
+    _correct = null;
+  }
+
+  void _restart() => setState(_start);
+
+  void _take(int i) {
+    if (_correct != null) return;
+    setState(() {
+      _picked.add(_remaining.removeAt(i));
+      _correct = null;
+    });
+  }
+
+  void _undo() {
+    if (_correct != null || _picked.isEmpty) return;
+    setState(() {
+      _remaining.add(_picked.removeLast());
+    });
+  }
+
+  Future<void> _check() async {
+    if (_prompts.isEmpty) return;
+    final prompt = _prompts[_index];
+    final ok = _picked.join(' ') == prompt.sentence;
+    setState(() => _correct = ok);
+    if (!ok) await WeakSpotService.instance.record('word_order');
+  }
+
+  void _next() {
+    if (_index + 1 >= _prompts.length) return;
+    setState(() {
+      _index++;
+      _loadPrompt();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = widget.lang;
+    if (_prompts.isEmpty) {
+      return Center(
+        child: Text(
+          uiText(
+            lang,
+            ar: 'لا توجد بيانات كافية',
+            pt: 'Sem dados suficientes',
+            other: 'Not enough data',
+          ),
+        ),
+      );
+    }
+    final prompt = _prompts[_index];
+    final scheme = Theme.of(context).colorScheme;
+    final done = _index + 1 >= _prompts.length && _correct == true;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                '${_index + 1}/${_prompts.length}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+            IconButton(
+              tooltip: uiText(
+                lang,
+                ar: 'إعادة',
+                pt: 'Recomeçar',
+                other: 'Restart',
+              ),
+              icon: const Icon(Icons.refresh),
+              onPressed: _restart,
+            ),
+          ],
+        ),
+        if (prompt.meaning.isNotEmpty)
+          Text(prompt.meaning, style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 8),
+        Container(
+          constraints: const BoxConstraints(minHeight: 72),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color:
+                  _correct == null
+                      ? scheme.outlineVariant
+                      : _correct!
+                      ? Colors.green
+                      : scheme.error,
+            ),
+          ),
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final word in _picked)
+                ActionChip(label: Text(word), onPressed: _undo),
+              if (_picked.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: Text(
+                    uiText(
+                      lang,
+                      ar: 'اضغط الكلمات بالترتيب',
+                      pt: 'Toque nas palavras na ordem',
+                      other: 'Tap the words in order',
+                    ),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (var i = 0; i < _remaining.length; i++)
+              ActionChip(label: Text(_remaining[i]), onPressed: () => _take(i)),
+          ],
+        ),
+        const SizedBox(height: 16),
+        if (_correct == null)
+          FilledButton.icon(
+            onPressed: _picked.length == prompt.words.length ? _check : null,
+            icon: const Icon(Icons.check),
+            label: Text(
+              uiText(lang, ar: 'تحقق', pt: 'Conferir', other: 'Check'),
+            ),
+          )
+        else ...[
+          Text(
+            _correct!
+                ? uiText(lang, ar: 'صحيح!', pt: 'Perfeito!', other: 'Perfect!')
+                : '${uiText(lang, ar: 'الصحيح:', pt: 'Ordem:', other: 'Correct:')} ${prompt.sentence}',
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              color: _correct! ? Colors.green : scheme.error,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          if (_correct! && !done)
+            FilledButton.icon(
+              onPressed: _next,
+              icon: const Icon(Icons.arrow_forward),
+              label: Text(
+                uiText(lang, ar: 'التالي', pt: 'Próxima', other: 'Next'),
+              ),
+            )
+          else
+            FilledButton.icon(
+              onPressed: _correct! ? _restart : () => setState(_loadPrompt),
+              icon: Icon(_correct! ? Icons.replay : Icons.refresh),
+              label: Text(
+                _correct!
+                    ? uiText(
+                      lang,
+                      ar: 'جلسة جديدة',
+                      pt: 'Nova sessão',
+                      other: 'New session',
+                    )
+                    : uiText(
+                      lang,
+                      ar: 'حاول مرة أخرى',
+                      pt: 'Tentar de novo',
+                      other: 'Try again',
+                    ),
+              ),
+            ),
+        ],
+        const CreditFooter(),
+      ],
     );
   }
 }
