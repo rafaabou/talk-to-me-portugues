@@ -1,6 +1,6 @@
 # Talk To Me Português Brasileiro
 
-[![CI](https://github.com/rafaabou/talk-to-me-portugues/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-portugues/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-188%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-portugues) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![CI](https://github.com/rafaabou/talk-to-me-portugues/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-portugues/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-189%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-portugues) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
 **Latest release: v1.10.2** — see [Changelog](#changelog) and the Releases page.
 
@@ -10,7 +10,7 @@ Offline-first **Brazilian Portuguese** learning app for Arabic speakers (Flutter
 - Min SDK: 24 (Android 7.0) · compileSdk/target: 36 · release APK: arm64 (~57 MB)
 - Course content: `app/assets/course/` (72 lessons + `index.json` + `verbs.json`)
 - Audio: `app/assets/audio/` (~6,637 offline `.opus` clips, MD5-keyed)
-- Tests: 188 passing · analyzer: 0 issues
+- Tests: 189 passing · analyzer: 0 issues
 
 ---
 
@@ -240,7 +240,7 @@ git clone https://github.com/rafaabou/talk-to-me-portugues.git
 cd ptbr-zero-to-hero/app
 flutter pub get
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 188 tests
+flutter test                 # Must pass 189 tests
 
 # 5. Build release APK
 JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
@@ -628,7 +628,7 @@ See `SECURITY.md` for the full security policy and vulnerability reporting proce
 ```bash
 cd app
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 188 tests
+flutter test                 # Must pass 189 tests
 git status                   # Nothing unintended staged
 dart format --set-exit-if-changed --output=none .  # Format check
 gitleaks detect --no-git -c .gitleaks.toml         # Optional local secret scan

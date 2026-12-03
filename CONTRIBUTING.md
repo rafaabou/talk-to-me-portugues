@@ -60,7 +60,7 @@ dart format --set-exit-if-changed --output=none .
 # Static analysis
 flutter analyze --fatal-infos
 
-# Run tests (188 tests)
+# Run tests (189 tests)
 flutter test
 
 # Build release APK
@@ -177,7 +177,7 @@ refactor(models): extract course models to separate file
 | Widget | `test/` | `flutter test` |
 | Integration | `integration_test/` | `flutter test integration_test` |
 
-### Test Files (188 tests)
+### Test Files (189 tests)
 
 | File | Covers |
 |------|--------|
