@@ -7,6 +7,7 @@ import '../widgets/tri_block.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import '../services/ui_text.dart';
+import 'grammar_lab_screen.dart';
 
 class GrammarItem {
   final String lessonId;
@@ -70,6 +71,22 @@ class _GrammarScreenState extends State<GrammarScreen> {
               other: 'Grammar Guide',
             ),
           ),
+          actions: [
+            IconButton(
+              tooltip: uiText(
+                lang,
+                ar: 'مختبر القواعد',
+                pt: 'Laboratório de gramática',
+                other: 'Grammar lab',
+              ),
+              icon: const Icon(Icons.science_outlined),
+              onPressed:
+                  () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const GrammarLabScreen()),
+                  ),
+            ),
+          ],
         ),
         body:
             _loading

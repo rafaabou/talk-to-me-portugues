@@ -1,0 +1,144 @@
+{
+  "friends": [
+    {
+      "pt": "assistir",
+      "looksLike": "to assist / to help",
+      "means": {
+        "pt": "ver, acompanhar (TV, filme, aula)",
+        "en": "to watch (TV, a film, a class)",
+        "ar": "يشاهد (تلفاز، فيلم، درس)"
+      },
+      "note": {
+        "pt": "Assistir é ver, não ajudar. Para ajudar, use ajudar.",
+        "en": "Assistir means to watch, not to help. For help, use ajudar.",
+        "ar": "assistir تعني يشاهد وليس يساعد. للمساعدة استخدم ajudar."
+      }
+    },
+    {
+      "pt": "atualmente",
+      "looksLike": "actually",
+      "means": {
+        "pt": "hoje em dia, no momento",
+        "en": "currently, nowadays",
+        "ar": "حاليًا، في الوقت الحاضر"
+      },
+      "note": {
+        "pt": "'Actually' é na verdade. Atualmente é sobre o tempo presente.",
+        "en": "'Actually' is na verdade. Atualmente is about the present time.",
+        "ar": "'Actually' تقابل na verdade. أما atualmente فتعني الوقت الحاضر."
+      }
+    },
+    {
+      "pt": "pretender",
+      "looksLike": "to pretend",
+      "means": {
+        "pt": "ter a intenção de",
+        "en": "to intend to",
+        "ar": "ينوي أن"
+      },
+      "note": {
+        "pt": "'To pretend' é fingir. Pretender é planejar.",
+        "en": "'To pretend' is fingir. Pretender is to plan.",
+        "ar": "'To pretend' تقابل fingir. أما pretender فتعني يخطط."
+      }
+    },
+    {
+      "pt": "puxar",
+      "looksLike": "to push",
+      "means": {
+        "pt": "trazer para si",
+        "en": "to pull",
+        "ar": "يسحب"
+      },
+      "note": {
+        "pt": "Puxar é puxar; empurrar é push. Nas portas, leia a placa.",
+        "en": "Puxar is pull; empurrar is push. On doors, read the sign.",
+        "ar": "puxar تعني يسحب، وempurrar تعني يدفع. اقرأ اللافتة على الأبواب."
+      }
+    },
+    {
+      "pt": "exquisito",
+      "looksLike": "exquisite",
+      "means": {
+        "pt": "estranho, esquisito",
+        "en": "strange, weird",
+        "ar": "غريب، عجيب"
+      },
+      "note": {
+        "pt": "Exquisito é elogio em inglês, mas em português é negativo.",
+        "en": "Exquisite is a compliment in English, but exquisito is negative.",
+        "ar": "exquisite مدح بالإنجليزية، لكن exquisito سلبية بالبرتغالية."
+      }
+    },
+    {
+      "pt": "realizar",
+      "looksLike": "to realize",
+      "means": {
+        "pt": "fazer, executar",
+        "en": "to carry out, to perform",
+        "ar": "ينفذ، يُجري"
+      },
+      "note": {
+        "pt": "'To realize' é perceber. Realizar é fazer acontecer.",
+        "en": "'To realize' is perceber. Realizar is to make happen.",
+        "ar": "'To realize' تقابل perceber. أما realizar فتعني ينفذ."
+      }
+    },
+    {
+      "pt": "pais",
+      "looksLike": "parents (but spelled like 'country')",
+      "means": {
+        "pt": "pai e mãe",
+        "en": "parents",
+        "ar": "الوالدان"
+      },
+      "note": {
+        "pt": "Cuidado: país (com acento) é country; pais (sem) são parents.",
+        "en": "Careful: país (accent) is country; pais (no accent) are parents.",
+        "ar": "احترس: país (بالتشكيل) تعني بلد، وpais (بدونه) تعني الوالدان."
+      }
+    },
+    {
+      "pt": "lembrar",
+      "looksLike": "to remember (object pattern)",
+      "means": {
+        "pt": "ter na memória",
+        "en": "to remember",
+        "ar": "يتذكر"
+      },
+      "note": {
+        "pt": "Lembrar é lembrar-se de algo; não confunda com 'lembrar' inglês de 'remind' (lembrar alguém de algo).",
+        "en": "Lembrar is to remember; 'remind' is lembrar alguém de algo.",
+        "ar": "lembrar تعني يتذكر؛ أما 'remind' فتُقال lembrar alguém de algo."
+      }
+    },
+    {
+      "pt": "novela",
+      "looksLike": "novel",
+      "means": {
+        "pt": "série de TV, folhetim",
+        "en": "TV soap opera",
+        "ar": "مسلسل تلفزيوني"
+      },
+      "note": {
+        "pt": "Novel (livro) é romance. Novela é o que passa na TV.",
+        "en": "A novel (book) is romance. Novela is what plays on TV.",
+        "ar": "الرواية (novel) هي romance. أما novela فهي ما يُعرض على التلفاز."
+      }
+    },
+    {
+      "pt": "embaraçada",
+      "looksLike": "embarrassed",
+      "means": {
+        "pt": "grávida",
+        "en": "pregnant",
+        "ar": "حامل"
+      },
+      "note": {
+        "pt": "Embaraçada é pregnant em português europeu; no Brasil, grávida. 'Embarrassed' é com vergonha.",
+        "en": "In European Portuguese embaraçada means pregnant; in Brazil, grávida. 'Embarrassed' is com vergonha.",
+        "ar": "في البرتغالية الأوروبية embaraçada تعني حامل؛ وفي البرازيل grávida. أما 'embarrassed' فتعني محرج."
+      }
+    }
+  ]
+}

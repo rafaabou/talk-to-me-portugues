@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
+import '../models/grammar_lab.dart';
 import '../models/speech_drills.dart';
 
 class SpeechDrillRepository {
@@ -8,8 +9,11 @@ class SpeechDrillRepository {
 
   static const String assetPath = 'assets/speech/reductions.json';
   static const String fillersAssetPath = 'assets/speech/fillers.json';
+  static const String falseFriendsAssetPath =
+      'assets/speech/false_friends.json';
   ReductionKit? _cache;
   FillerKit? _fillers;
+  FalseFriendKit? _falseFriends;
 
   Future<ReductionKit> load() async {
     final cached = _cache;
@@ -26,6 +30,17 @@ class SpeechDrillRepository {
     final raw = await rootBundle.loadString(fillersAssetPath);
     final kit = FillerKit.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     _fillers = kit;
+    return kit;
+  }
+
+  Future<FalseFriendKit> loadFalseFriends() async {
+    final cached = _falseFriends;
+    if (cached != null) return cached;
+    final raw = await rootBundle.loadString(falseFriendsAssetPath);
+    final kit = FalseFriendKit.fromJson(
+      jsonDecode(raw) as Map<String, dynamic>,
+    );
+    _falseFriends = kit;
     return kit;
   }
 }
