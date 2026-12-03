@@ -26,6 +26,7 @@ class ProgressService {
   static const _quizzesTakenKey = 'quizzes_taken';
   static const _speakingDoneKey = 'speaking_done';
   static const _speakingItemsKey = 'speaking_items_done';
+  static const _listeningDrillsKey = 'listening_drills_done';
 
   final FsrsScheduler _fsrs = FsrsScheduler();
 
@@ -181,6 +182,7 @@ class ProgressService {
     await prefs.remove(_flashcardsReviewedKey);
     await prefs.remove(_quizzesTakenKey);
     await prefs.remove(_speakingDoneKey);
+    await prefs.remove(_listeningDrillsKey);
     await prefs.remove('achievements_unlocked');
     for (final key in prefs.getKeys().where(
       (k) => k.startsWith('quiz_best_'),
@@ -399,6 +401,19 @@ class ProgressService {
     if (current > 0) {
       await prefs.setInt(_speakingDoneKey, current - 1);
     }
+  }
+
+  /// How many ear-training drills the learner has answered correctly today.
+  Future<int> getListeningDrillsDone() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt(_listeningDrillsKey) ?? 0;
+  }
+
+  Future<void> incrementListeningDrills([int count = 1]) async {
+    if (count <= 0) return;
+    final prefs = await SharedPreferences.getInstance();
+    final current = prefs.getInt(_listeningDrillsKey) ?? 0;
+    await prefs.setInt(_listeningDrillsKey, current + count);
   }
 
   Future<String> exportSummary() async {

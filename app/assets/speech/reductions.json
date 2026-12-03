@@ -1,0 +1,204 @@
+{
+  "reductions": [
+    {
+      "formal": "Você está indo para o mercado?",
+      "casual": "Cê tá indo pro mercado?",
+      "tags": ["você", "está", "para"],
+      "explanation": {
+        "pt": "Na fala rápida, você vira cê, está vira tá e para o vira pro.",
+        "en": "In fast speech, você becomes cê, está becomes tá and para o becomes pro.",
+        "ar": "في الكلام السريع، تتحول você إلى cê و está إلى tá و para o إلى pro."
+      }
+    },
+    {
+      "formal": "Você está em casa agora?",
+      "casual": "Cê tá em casa agora?",
+      "tags": ["você", "está"],
+      "explanation": {
+        "pt": "Você quase sempre soa cê no Brasil falado.",
+        "en": "Você almost always sounds like cê in spoken Brazilian Portuguese.",
+        "ar": "غالبًا تُلفظ você مثل cê في البرتغالية البرازيلية المنطوقة."
+      }
+    },
+    {
+      "formal": "Eu estou cansado hoje.",
+      "casual": "Tô cansado hoje.",
+      "tags": ["estou"],
+      "explanation": {
+        "pt": "Eu estou encurta para tô. O eu costuma cair.",
+        "en": "Eu estou shortens to tô; the eu is usually dropped.",
+        "ar": "تُختصر Eu estou إلى tô، وغالبًا يُحذف الضمير eu."
+      }
+    },
+    {
+      "formal": "Nós estamos prontos.",
+      "casual": "Tamo pronto.",
+      "tags": ["estamos", "nós"],
+      "explanation": {
+        "pt": "Estamos vira tamo e o nós desaparece na conversa.",
+        "en": "Estamos becomes tamo and nós disappears in conversation.",
+        "ar": "تتحول estamos إلى tamo ويختفي nós في المحادثة."
+      }
+    },
+    {
+      "formal": "Eles estão esperando.",
+      "casual": "Eles tão esperando.",
+      "tags": ["estão"],
+      "explanation": {
+        "pt": "Estão vira tão, com o som nasal.",
+        "en": "Estão becomes tão, with a nasal sound.",
+        "ar": "تتحول estão إلى tão بصوت أنفي."
+      }
+    },
+    {
+      "formal": "Vamos para a praia.",
+      "casual": "Vamo pra praia.",
+      "tags": ["vamos", "para a"],
+      "explanation": {
+        "pt": "Vamos vira vamo; para a vira pra.",
+        "en": "Vamos becomes vamo; para a becomes pra.",
+        "ar": "تتحول vamos إلى vamo و para a إلى pra."
+      }
+    },
+    {
+      "formal": "Ele está fazendo o trabalho.",
+      "casual": "Ele tá fazeno o trabalho.",
+      "tags": ["está", "-ndo"],
+      "explanation": {
+        "pt": "No Brasil, o -ndo final costuma soar -no: fazendo → fazeno.",
+        "en": "In Brazil the final -ndo often sounds like -no: fazendo → fazeno.",
+        "ar": "في البرازيل غالبًا تُلفظ نهاية -ndo مثل -no: fazendo ← fazeno."
+      }
+    },
+    {
+      "formal": "Não sei não.",
+      "casual": "Num sei não.",
+      "tags": ["não"],
+      "explanation": {
+        "pt": "Antes de verbo, não costuma soar num.",
+        "en": "Before a verb, não often sounds like num.",
+        "ar": "قبل الفعل، غالبًا تُلفظ não مثل num."
+      }
+    },
+    {
+      "formal": "Vou para o trabalho.",
+      "casual": "Vou pro trabalho.",
+      "tags": ["para o"],
+      "explanation": {
+        "pt": "Para o vira pro; para a vira pra.",
+        "en": "Para o becomes pro; para a becomes pra.",
+        "ar": "تتحول para o إلى pro و para a إلى pra."
+      }
+    },
+    {
+      "formal": "Está tudo bem?",
+      "casual": "Tá tudo bem?",
+      "tags": ["está"],
+      "explanation": {
+        "pt": "Está vira tá em praticamente todo o Brasil.",
+        "en": "Está becomes tá almost everywhere in Brazil.",
+        "ar": "تتحول está إلى tá في معظم أنحاء البرازيل."
+      }
+    },
+    {
+      "formal": "Eu quero um café com leite.",
+      "casual": "Quero um café com leite.",
+      "tags": ["eu"],
+      "explanation": {
+        "pt": "O sujeito eu costuma cair; o verbo já marca a pessoa.",
+        "en": "The subject eu is often dropped; the verb already carries the person.",
+        "ar": "غالبًا يُحذف الضمير eu، لأن الفعل يحدد الشخص."
+      }
+    },
+    {
+      "formal": "Como você se chama?",
+      "casual": "Cê se chama como?",
+      "tags": ["você"],
+      "explanation": {
+        "pt": "Na fala, você vira cê e a ordem pode mudar.",
+        "en": "In speech, você becomes cê and the word order can shift.",
+        "ar": "في الكلام تتحول você إلى cê وقد يتغيّر ترتيب الكلمات."
+      }
+    },
+    {
+      "formal": "Olha só isso.",
+      "casual": "Ó só isso.",
+      "tags": ["olha"],
+      "explanation": {
+        "pt": "Olha pode virar ó na fala muito rápida.",
+        "en": "Olha can become ó in very fast speech.",
+        "ar": "قد تتحول olha إلى ó في الكلام السريع جدًا."
+      }
+    },
+    {
+      "formal": "Deixa eu ver.",
+      "casual": "Deixa eu vê.",
+      "tags": ["ver"],
+      "explanation": {
+        "pt": "O -r final do infinitivo costuma cair: ver → vê.",
+        "en": "The final -r of an infinitive often drops: ver → vê.",
+        "ar": "غالبًا يُحذف حرف -r النهائي في المصدر: ver ← vê."
+      }
+    },
+    {
+      "formal": "Estou com fome.",
+      "casual": "Tô com fome.",
+      "tags": ["estou"],
+      "explanation": {
+        "pt": "Estou vira tô; com fome liga os sons.",
+        "en": "Estou becomes tô; com fome links its sounds.",
+        "ar": "تتحول estou إلى tô، وتتصل أصوات com fome."
+      }
+    },
+    {
+      "formal": "Onde está o banheiro?",
+      "casual": "Cadê o banheiro?",
+      "tags": ["onde está"],
+      "explanation": {
+        "pt": "Onde está pode virar cadê, muito comum no dia a dia.",
+        "en": "Onde está can become cadê, very common in everyday speech.",
+        "ar": "قد تتحول onde está إلى cadê، وهي شائعة جدًا يوميًا."
+      }
+    },
+    {
+      "formal": "Isso está bom.",
+      "casual": "Tá bom.",
+      "tags": ["está"],
+      "explanation": {
+        "pt": "Tá bom é a forma curta de isso está bom.",
+        "en": "Tá bom is the short form of isso está bom.",
+        "ar": "Tá bom هي الصيغة المختصرة لـ isso está bom."
+      }
+    },
+    {
+      "formal": "Vamos embora.",
+      "casual": "Bora.",
+      "tags": ["vamos embora"],
+      "explanation": {
+        "pt": "Bora é a contração falada de vamos embora.",
+        "en": "Bora is the spoken contraction of vamos embora.",
+        "ar": "Bora هي اختصار منطوق لـ vamos embora."
+      }
+    },
+    {
+      "formal": "Você quer alguma coisa?",
+      "casual": "Cê quer alguma coisa?",
+      "tags": ["você"],
+      "explanation": {
+        "pt": "Você vira cê e a frase fica mais rápida.",
+        "en": "Você becomes cê and the sentence speeds up.",
+        "ar": "تتحول você إلى cê وتصبح الجملة أسرع."
+      }
+    },
+    {
+      "formal": "Estou indo agora.",
+      "casual": "Tô indo agora.",
+      "tags": ["estou"],
+      "explanation": {
+        "pt": "Estou vira tô; indo mantém o -ndo.",
+        "en": "Estou becomes tô; indo keeps its -ndo.",
+        "ar": "تتحول estou إلى tô ويبقى indo بنهايته -ndo."
+      }
+    }
+  ]
+}

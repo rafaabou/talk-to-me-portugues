@@ -7,6 +7,7 @@ import '../services/content_index.dart';
 import '../services/fsrs.dart';
 import '../services/progress_service.dart';
 import '../services/street_cards_service.dart';
+import '../services/weak_spot_service.dart';
 import '../widgets/audio_button.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
@@ -135,6 +136,9 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     // firing them unawaited loses updates when taps arrive quickly.
     await ProgressService.instance.markSrs(card.key, known: rating > 1);
     await ProgressService.instance.incrementFlashcardsReviewed(1);
+    if (rating <= 1) {
+      await WeakSpotService.instance.record('vocabulary');
+    }
     if (!mounted) return;
     setState(() {
       if (rating > 1) {
