@@ -1,0 +1,145 @@
+{
+  "categories": [
+    {
+      "id": "survival_airport",
+      "emoji": "✈️",
+      "title": {"pt": "Aeroporto", "en": "Airport", "ar": "المطار"},
+      "items": [
+        {"pt": "Onde fica o check-in?", "en": "Where is check-in?", "ar": "أين مكتب تسجيل الوصول؟", "note": "airport"},
+        {"pt": "Meu voo foi cancelado.", "en": "My flight was cancelled.", "ar": "تم إلغاء رحلتي.", "note": "airport"},
+        {"pt": "Onde pego minha bagagem?", "en": "Where do I collect my luggage?", "ar": "من أين أستلم أمتعتي؟", "note": "airport"},
+        {"pt": "Preciso de um táxi.", "en": "I need a taxi.", "ar": "أحتاج سيارة أجرة.", "note": "airport"},
+        {"pt": "Qual é o portão de embarque?", "en": "What is the boarding gate?", "ar": "ما هي بوابة الصعود؟", "note": "airport"},
+        {"pt": "Estou só com bagagem de mão.", "en": "I only have carry-on luggage.", "ar": "لدي حقيبة يد فقط.", "note": "airport"}
+      ]
+    },
+    {
+      "id": "survival_metro",
+      "emoji": "🚇",
+      "title": {"pt": "Metrô", "en": "Metro", "ar": "المترو"},
+      "items": [
+        {"pt": "Onde compro o bilhete?", "en": "Where do I buy a ticket?", "ar": "من أين أشتري التذكرة؟", "note": "metro"},
+        {"pt": "Qual linha vai para a Paulista?", "en": "Which line goes to Paulista?", "ar": "أي خط يذهب إلى باوليستا؟", "note": "metro"},
+        {"pt": "Preciso fazer baldeação?", "en": "Do I need to transfer?", "ar": "هل أحتاج إلى تغيير الخط؟", "note": "metro"},
+        {"pt": "Pode me avisar quando chegar?", "en": "Can you tell me when to get off?", "ar": "هل يمكنك إخباري متى أنزل؟", "note": "metro"},
+        {"pt": "Está muito cheio hoje.", "en": "It's very crowded today.", "ar": "إنه مزدحم جداً اليوم.", "note": "metro"},
+        {"pt": "O metrô fecha à meia-noite.", "en": "The metro closes at midnight.", "ar": "يغلق المترو عند منتصف الليل.", "note": "metro"}
+      ]
+    },
+    {
+      "id": "survival_padaria",
+      "emoji": "🥐",
+      "title": {"pt": "Padaria e café", "en": "Bakery & café", "ar": "المخبز والمقهى"},
+      "items": [
+        {"pt": "Um pão na chapa, por favor.", "en": "A grilled bread roll, please.", "ar": "رغيف خبز مشوي، من فضلك.", "note": "padaria"},
+        {"pt": "Vai comer aqui ou é pra viagem?", "en": "Eating in or to go?", "ar": "للأكل هنا أم للخارج؟", "note": "staff question"},
+        {"pt": "Quer que esquente?", "en": "Do you want it warmed?", "ar": "هل تريده ساخناً؟", "note": "staff question"},
+        {"pt": "Um café com leite e um pão de queijo.", "en": "A coffee with milk and a cheese bread.", "ar": "قهوة بالحليب وخبز جبن.", "note": "padaria"},
+        {"pt": "CPF na nota?", "en": "CPF on the receipt?", "ar": "هل تريد رقم CPF على الفاتورة؟", "note": "staff question"},
+        {"pt": "Quanto deu?", "en": "How much is it?", "ar": "كم الحساب؟", "note": "padaria"}
+      ]
+    },
+    {
+      "id": "survival_pharmacy",
+      "emoji": "💊",
+      "title": {"pt": "Farmácia", "en": "Pharmacy", "ar": "الصيدلية"},
+      "items": [
+        {"pt": "Preciso de algo para dor de cabeça.", "en": "I need something for a headache.", "ar": "أحتاج شيئاً لصداع.", "note": "pharmacy"},
+        {"pt": "Tem algo para alergia?", "en": "Do you have something for allergies?", "ar": "هل لديكم شيء للحساسية؟", "note": "pharmacy"},
+        {"pt": "Sem açúcar, por favor.", "en": "Sugar-free, please.", "ar": "بدون سكر، من فضلك.", "note": "pharmacy"},
+        {"pt": "Isso precisa de receita?", "en": "Does this need a prescription?", "ar": "هل يحتاج هذا إلى وصفة؟", "note": "pharmacy"},
+        {"pt": "Quantas vezes por dia?", "en": "How many times a day?", "ar": "كم مرة في اليوم؟", "note": "pharmacy"},
+        {"pt": "Estou com febre.", "en": "I have a fever.", "ar": "لدي حمى.", "note": "health"}
+      ]
+    },
+    {
+      "id": "survival_uber",
+      "emoji": "🚗",
+      "title": {"pt": "Uber e portaria", "en": "Ride & building", "ar": "التوصيل والبوابة"},
+      "items": [
+        {"pt": "Você está no portão principal?", "en": "Are you at the main gate?", "ar": "هل أنت عند البوابة الرئيسية؟", "note": "ride"},
+        {"pt": "Estou na portaria do prédio.", "en": "I'm at the building entrance.", "ar": "أنا عند مدخل المبنى.", "note": "ride"},
+        {"pt": "Pode me esperar dois minutos?", "en": "Can you wait two minutes?", "ar": "هل يمكنك الانتظار دقيقتين؟", "note": "ride"},
+        {"pt": "O trânsito está parado.", "en": "Traffic is stopped.", "ar": "المرور متوقف.", "note": "ride"},
+        {"pt": "Vou descer aqui.", "en": "I'll get off here.", "ar": "سأنزل هنا.", "note": "ride"},
+        {"pt": "Aceita cartão?", "en": "Do you take cards?", "ar": "هل تقبل البطاقة؟", "note": "ride"}
+      ]
+    },
+    {
+      "id": "emergency",
+      "emoji": "🚨",
+      "emergency": true,
+      "title": {"pt": "Emergência", "en": "Emergency", "ar": "طوارئ"},
+      "items": [
+        {"pt": "Preciso de ajuda.", "en": "I need help.", "ar": "أحتاج مساعدة.", "note": "emergency"},
+        {"pt": "Chame uma ambulância.", "en": "Call an ambulance.", "ar": "اتصل بالإسعاف.", "note": "emergency"},
+        {"pt": "Onde fica o hospital mais próximo?", "en": "Where is the nearest hospital?", "ar": "أين أقرب مستشفى؟", "note": "emergency"},
+        {"pt": "Sou alérgico a penicilina.", "en": "I'm allergic to penicillin.", "ar": "لدي حساسية من البنسلين.", "note": "health"},
+        {"pt": "Perdi meu passaporte.", "en": "I lost my passport.", "ar": "فقدت جواز سفري.", "note": "emergency"},
+        {"pt": "Perdi meu celular.", "en": "I lost my phone.", "ar": "فقدت هاتفي.", "note": "emergency"},
+        {"pt": "Preciso ir à delegacia.", "en": "I need to go to the police station.", "ar": "أحتاج الذهاب إلى مركز الشرطة.", "note": "emergency"},
+        {"pt": "Não falo português bem.", "en": "I don't speak Portuguese well.", "ar": "لا أتحدث البرتغالية جيداً.", "note": "emergency"}
+      ]
+    },
+    {
+      "id": "bureaucracy",
+      "emoji": "🏦",
+      "title": {"pt": "Burocracia do dia a dia", "en": "Daily bureaucracy", "ar": "البيروقراطية اليومية"},
+      "items": [
+        {"pt": "Vou pagar no Pix.", "en": "I'll pay with Pix.", "ar": "سأدفع عبر بيكس.", "note": "payment"},
+        {"pt": "Crédito ou débito?", "en": "Credit or debit?", "ar": "بطاقة ائتمان أم خصم؟", "note": "staff question"},
+        {"pt": "Pode colocar meu CPF na nota?", "en": "Can you put my CPF on the receipt?", "ar": "هل يمكنك وضع رقم CPF على الفاتورة؟", "note": "payment"},
+        {"pt": "O boleto vence amanhã.", "en": "The boleto is due tomorrow.", "ar": "الفاتورة مستحقة غداً.", "note": "payment"},
+        {"pt": "O aluguel inclui condomínio?", "en": "Does the rent include the building fee?", "ar": "هل يشمل الإيجار رسوم المبنى؟", "note": "housing"},
+        {"pt": "Preciso falar com a portaria.", "en": "I need to speak with the doorman.", "ar": "أحتاج التحدث مع حارس البوابة.", "note": "housing"},
+        {"pt": "Qual é o horário de funcionamento?", "en": "What are the opening hours?", "ar": "ما هي ساعات العمل؟", "note": "services"},
+        {"pt": "Pode me dar um comprovante?", "en": "Can you give me a receipt?", "ar": "هل يمكنك إعطائي إيصالاً؟", "note": "payment"}
+      ]
+    },
+    {
+      "id": "signs",
+      "emoji": "🪧",
+      "title": {"pt": "Placas e avisos", "en": "Signs & notices", "ar": "اللافتات والإشعارات"},
+      "items": [
+        {"pt": "Proibido estacionar", "en": "No parking", "ar": "ممنوع الوقوف", "note": "street sign"},
+        {"pt": "Sujeito a guincho", "en": "Tow-away zone", "ar": "عرضة للسحب", "note": "street sign"},
+        {"pt": "Caixa preferencial", "en": "Priority checkout", "ar": "صندوق ذوي الأولوية", "note": "store sign"},
+        {"pt": "Em obras", "en": "Under construction", "ar": "قيد الإنشاء", "note": "street sign"},
+        {"pt": "Parcelamos em até 12x sem juros", "en": "Up to 12 interest-free installments", "ar": "تقسيط حتى 12 مرة بدون فوائد", "note": "store sign"},
+        {"pt": "Entrada / Saída", "en": "Entrance / Exit", "ar": "مدخل / مخرج", "note": "building sign"},
+        {"pt": "Empurre / Puxe", "en": "Push / Pull", "ar": "ادفع / اسحب", "note": "door sign"},
+        {"pt": "Horário de funcionamento", "en": "Opening hours", "ar": "ساعات العمل", "note": "store sign"}
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "emoji": "💬",
+      "title": {"pt": "WhatsApp brasileiro", "en": "Brazilian texting", "ar": "رسائل واتساب"},
+      "items": [
+        {"pt": "vc", "en": "você — you", "ar": "أنت", "note": "abbreviation"},
+        {"pt": "tb / tbm", "en": "também — also", "ar": "أيضاً", "note": "abbreviation"},
+        {"pt": "pq", "en": "porque — because", "ar": "لأن", "note": "abbreviation"},
+        {"pt": "blz", "en": "beleza — okay/cool", "ar": "تمام", "note": "abbreviation"},
+        {"pt": "fds", "en": "fim de semana — weekend", "ar": "عطلة نهاية الأسبوع", "note": "abbreviation"},
+        {"pt": "msg", "en": "mensagem — message", "ar": "رسالة", "note": "abbreviation"},
+        {"pt": "kkkkk", "en": "laughter", "ar": "ضحك", "note": "texting"},
+        {"pt": "bj", "en": "beijo — kiss", "ar": "قبلة", "note": "texting"}
+      ]
+    },
+    {
+      "id": "slang",
+      "emoji": "🗣️",
+      "title": {"pt": "Gíria paulistana", "en": "Paulistano slang", "ar": "عامية ساو باولو"},
+      "items": [
+        {"pt": "mano", "en": "bro / dude", "ar": "يا صاحبي", "note": "slang"},
+        {"pt": "da hora", "en": "cool", "ar": "رائع", "note": "slang"},
+        {"pt": "trampo", "en": "job / work", "ar": "عمل", "note": "slang"},
+        {"pt": "rolê", "en": "outing / hangout", "ar": "نزهة", "note": "slang"},
+        {"pt": "bora", "en": "let's go", "ar": "هيا بنا", "note": "slang"},
+        {"pt": "perrengue", "en": "tough situation", "ar": "موقف صعب", "note": "slang"},
+        {"pt": "meu", "en": "man / dude (Paulistano)", "ar": "يا رجل", "note": "slang"},
+        {"pt": "massa", "en": "cool", "ar": "رائع", "note": "slang"}
+      ]
+    }
+  ]
+}

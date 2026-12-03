@@ -6,6 +6,7 @@ import '../services/course_repository.dart';
 import '../services/exercise_dedup.dart';
 import '../services/progress_service.dart';
 import '../services/achievement_service.dart';
+import '../services/field_quest_service.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import '../services/ui_text.dart';
@@ -28,6 +29,7 @@ class _StatsScreenState extends State<StatsScreen> {
   Map<String, int> _quizBest = {};
   List<DateTime> _studyDays = [];
   List<Achievement> _achievements = [];
+  Set<String> _fieldDone = {};
   int _flashcardsReviewed = 0;
   int _quizzesTaken = 0;
 
@@ -81,6 +83,7 @@ class _StatsScreenState extends State<StatsScreen> {
     );
     await AchievementService.instance.checkNew(progress);
     final achievements = await AchievementService.instance.getUnlocked();
+    final fieldDone = await FieldQuestService.instance.done();
 
     if (!mounted) return;
     setState(() {
@@ -93,6 +96,7 @@ class _StatsScreenState extends State<StatsScreen> {
       _quizBest = quizBest;
       _studyDays = studyDays;
       _achievements = achievements;
+      _fieldDone = fieldDone;
       _flashcardsReviewed = flashcardsReviewed;
       _quizzesTaken = quizzesTaken;
       _loading = false;
@@ -253,6 +257,42 @@ class _StatsScreenState extends State<StatsScreen> {
                               ),
                             ),
                         ],
+                      ),
+                    const SizedBox(height: 20),
+                    Text(
+                      uiText(
+                        lang,
+                        ar: 'مهام الشارع الأسبوعية',
+                        pt: 'Missões da semana',
+                        other: 'Weekly field quests',
+                      ),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    for (final quest in FieldQuestService.quests)
+                      Card(
+                        margin: const EdgeInsets.only(bottom: 6),
+                        child: CheckboxListTile(
+                          value: _fieldDone.contains(quest.id),
+                          secondary: const Icon(Icons.flag_outlined),
+                          title: Text(
+                            uiText(
+                              lang,
+                              ar: quest.titleAr,
+                              pt: quest.titlePt,
+                              other: quest.titleEn,
+                            ),
+                          ),
+                          onChanged: (_) async {
+                            await FieldQuestService.instance.toggle(quest.id);
+                            final done =
+                                await FieldQuestService.instance.done();
+                            if (!mounted) return;
+                            setState(() => _fieldDone = done);
+                          },
+                        ),
                       ),
                     const CreditFooter(),
                   ],

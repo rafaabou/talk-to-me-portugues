@@ -88,6 +88,34 @@ class SettingsScreen extends StatelessWidget {
               ),
               onChanged: state.setShowEnglishTranslation,
             ),
+            SwitchListTile(
+              secondary: const Icon(Icons.visibility_off_outlined),
+              value: state.immersionMode,
+              title: Text(
+                uiText(
+                  lang,
+                  ar: 'وضع الانغماس الكامل',
+                  pt: 'Modo imersão total',
+                  es: 'Modo inmersión total',
+                  other: 'Full immersion mode',
+                ),
+              ),
+              subtitle: Text(
+                uiText(
+                  lang,
+                  ar:
+                      'يخفي الإنجليزية في كل مكان ويمنح مضاعف XP ×2. العربية تبقى ظاهرة.',
+                  pt:
+                      'Esconde o inglês em todo o app e dá XP ×2. O árabe continua visível.',
+                  es:
+                      'Oculta el inglés en toda la app y da XP ×2. El árabe sigue visible.',
+                  other:
+                      'Hides English everywhere and grants 2x XP. Arabic stays visible.',
+                ),
+                style: theme.textTheme.bodySmall,
+              ),
+              onChanged: state.setImmersionMode,
+            ),
             const Divider(),
             _Header(
               text: uiText(

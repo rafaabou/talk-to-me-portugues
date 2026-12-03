@@ -15,6 +15,8 @@ import 'settings_screen.dart';
 import 'quiz_screen.dart';
 import 'favorites_screen.dart';
 import 'grammar_screen.dart';
+import 'street_kit_screen.dart';
+import 'quick_capture_sheet.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import 'verb_screen.dart';
@@ -233,6 +235,32 @@ class _HomeScreenState extends State<HomeScreen> {
             _SettingsMenu(state: state),
           ],
         ),
+        floatingActionButton: FloatingActionButton.extended(
+          onPressed: () async {
+            final saved = await showQuickCapture(context);
+            if (saved && context.mounted) {
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      uiText(
+                        lang,
+                        ar: 'أُضيف إلى البطاقات',
+                        pt: 'Adicionado aos cartões',
+                        other: 'Added to your cards',
+                      ),
+                    ),
+                    duration: const Duration(seconds: 1),
+                  ),
+                );
+            }
+          },
+          icon: const Icon(Icons.add_comment_outlined),
+          label: Text(
+            uiText(lang, ar: 'التقط', pt: 'Capturar', other: 'Capture'),
+          ),
+        ),
         body: ListView(
           padding: const EdgeInsets.all(12),
           children: [
@@ -361,6 +389,50 @@ class _HomeScreenState extends State<HomeScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => const StatsScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.map_outlined,
+                    label: uiText(
+                      lang,
+                      ar: 'على الشارع',
+                      pt: 'Na rua',
+                      other: 'Street kit',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const StreetKitScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.emergency,
+                    label: uiText(
+                      lang,
+                      ar: 'طوارئ',
+                      pt: 'Emergência',
+                      other: 'Emergency',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (_) =>
+                                    const StreetKitScreen(emergencyOnly: true),
                           ),
                         ),
                   ),
