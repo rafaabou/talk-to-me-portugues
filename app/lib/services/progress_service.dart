@@ -183,6 +183,7 @@ class ProgressService {
     await prefs.remove(_quizzesTakenKey);
     await prefs.remove(_speakingDoneKey);
     await prefs.remove(_listeningDrillsKey);
+    await prefs.remove('speed_best');
     await prefs.remove('achievements_unlocked');
     for (final key in prefs.getKeys().where(
       (k) => k.startsWith('quiz_best_'),
@@ -248,6 +249,19 @@ class ProgressService {
   Future<int> getQuizBest(String levelId) async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getInt('quiz_best_$levelId') ?? 0;
+  }
+
+  Future<int> getSpeedBest() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt('speed_best') ?? 0;
+  }
+
+  Future<void> setSpeedBest(int score) async {
+    final prefs = await SharedPreferences.getInstance();
+    final best = prefs.getInt('speed_best');
+    if (best == null || score > best) {
+      await prefs.setInt('speed_best', score);
+    }
   }
 
   Future<void> setQuizBest(String levelId, int score) async {

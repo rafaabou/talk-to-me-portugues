@@ -22,6 +22,7 @@ import 'weak_spots_screen.dart';
 import 'speaking_gym_screen.dart';
 import 'grammar_lab_screen.dart';
 import 'culture_screen.dart';
+import 'speed_round_screen.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import 'verb_screen.dart';
@@ -541,6 +542,25 @@ class _HomeScreenState extends State<HomeScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => const CultureScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.bolt,
+                    label: uiText(
+                      lang,
+                      ar: 'سباق',
+                      pt: 'Sprint',
+                      other: 'Sprint',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const SpeedRoundScreen(),
                           ),
                         ),
                   ),

@@ -33,6 +33,23 @@ void main() {
     });
   });
 
+  group('speed round best score', () {
+    test('stores the first score even when zero', () async {
+      await ProgressService.instance.setSpeedBest(0);
+      expect(await ProgressService.instance.getSpeedBest(), 0);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.containsKey('speed_best'), isTrue);
+    });
+
+    test('keeps the maximum score', () async {
+      await ProgressService.instance.setSpeedBest(12);
+      await ProgressService.instance.setSpeedBest(7);
+      expect(await ProgressService.instance.getSpeedBest(), 12);
+      await ProgressService.instance.setSpeedBest(20);
+      expect(await ProgressService.instance.getSpeedBest(), 20);
+    });
+  });
+
   group('lesson completion', () {
     test('should_mark_and_report_completed_lessons', () async {
       await ProgressService.instance.markCompleted('A1-01');
