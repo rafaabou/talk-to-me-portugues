@@ -1,0 +1,48 @@
+name: Build & Validate (Forgejo)
+
+'on':
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.29.3
+  JAVA_VERSION: '17'
+
+permissions: {}
+
+jobs:
+  validate:
+    name: Validate Portuguese App
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install JDK 17
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openjdk-17-jdk-headless ca-certificates curl xz-utils git
+          echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+      - name: Install Flutter
+        run: |
+          sudo mkdir -p /opt
+          sudo curl -sL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" | sudo tar xJ -C /opt
+          sudo chown -R "$(id -u):$(id -g)" /opt/flutter
+          /opt/flutter/bin/flutter --version
+      - name: Format Check
+        working-directory: app
+        run: /opt/flutter/bin/dart format --set-exit-if-changed --output=none .
+      - name: Static Analysis
+        working-directory: app
+        run: /opt/flutter/bin/flutter analyze --fatal-infos
+      - name: Unit Tests
+        working-directory: app
+        run: /opt/flutter/bin/flutter test -j 1

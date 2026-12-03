@@ -1,15 +1,113 @@
-# Talk To Me Portugues Brasileiro
+# Talk To Me Português Brasileiro
 
-[![CI](https://github.com/rafaabou/talk-to-me-portugues/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-portugues/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-125%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-portugues) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![CI](https://github.com/rafaabou/talk-to-me-portugues/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/rafaabou/talk-to-me-portugues/actions/workflows/build.yml) [![Flutter](https://img.shields.io/badge/Flutter-3.29.3-blue?logo=flutter)](https://flutter.dev) [![Tests](https://img.shields.io/badge/tests-188%20passing-brightgreen)](https://github.com/rafaabou/talk-to-me-portugues) [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-**Latest release: v1.10.2** | By Mohamed Rafaa Tounekti
+**Latest release: v1.10.2** — see [Changelog](#changelog) and the Releases page.
 
-Offline-first **Brazilian Portuguese** learning app (Flutter, Android). 72 CEFR lessons (A1-C2), 1,834 verbs with 8 tenses, FSRS flashcards, quizzes, trilingual UI (PT/EN/AR), TTS audio, verb conjugation browser, **voice conversation practice (roleplay + free Q&A)**, and full DevSecOps CI/CD pipeline — 100% offline.
+Offline-first **Brazilian Portuguese** learning app for Arabic speakers (Flutter, Android/Web/Desktop). It ships 72 CEFR lessons (A1–C2), 1,834 verbs in 8 tenses, FSRS flashcards, quizzes, a trilingual PT/EN/AR interface with RTL support, bundled `.opus` audio, voice conversation practice, street survival decks, and neuroscience-backed speaking drills — with **no network permission** in the Android manifest.
 
 - Package: `com.rafaabou.ptbr_zero_to_hero`
-- Min SDK: 24 (Android 7.0) | Target: arm64 release APK (~57 MB)
-- Course content: `app/assets/course/` (72 lessons + index.json + verbs.json)
-- Audio: `app/assets/audio/` (6,556 offline .opus clips, MD5-keyed, 100% coverage)
+- Min SDK: 24 (Android 7.0) · compileSdk/target: 36 · release APK: arm64 (~57 MB)
+- Course content: `app/assets/course/` (72 lessons + `index.json` + `verbs.json`)
+- Audio: `app/assets/audio/` (~6,637 offline `.opus` clips, MD5-keyed)
+- Tests: 188 passing · analyzer: 0 issues
+
+---
+
+## How to read this repository
+
+Read in this order; each step assumes the one before it.
+
+1. **This README** — what the app is, where things live, and how to run the gates.
+2. [ARCHITECTURE.md](ARCHITECTURE.md) — runtime structure, data flow, persistence and the offline invariant.
+3. [CONTRIBUTING.md](CONTRIBUTING.md) — branches, commits, review and the definition of done.
+4. [SECURITY.md](SECURITY.md) and [PRIVACY_POLICY.md](PRIVACY_POLICY.md) — threat model and the no-network promise.
+5. [USER_GUIDE.md](USER_GUIDE.md) — end-user behaviour, including offline speech packs.
+6. [full setup.md](full&#32;setup.md) — how to stand up a self-hosted CI runner.
+7. **Source**, top-down: `app/lib/main.dart` → `app/lib/models/` → `app/lib/services/` → `app/lib/screens/` → `app/lib/widgets/`.
+
+---
+
+## Repository map
+
+| Path | What it is | Owned by |
+| --- | --- | --- |
+| `app/lib/main.dart` | App entry, theme, Provider wiring, deep links | Flutter |
+| `app/lib/models/` | `TriText`, `Lesson`, `VocabWord`, `VerbInfo`, `StreetKit`, drill models | Flutter |
+| `app/lib/services/` | State, persistence, FSRS, audio, speech, content loaders, drills | Flutter |
+| `app/lib/screens/` | Home, Lesson, Cards, Verbs, Stats, Account, Street kit, labs, culture, … | Flutter |
+| `app/lib/widgets/` | Shared UI: `TriBlock`, `AudioButton`, selection area | Flutter |
+| `app/assets/course/` | Lesson JSON, `levels/index.json`, search index, `verbs.json` | Python pipeline (`tools/`) |
+| `app/assets/audio/` | MD5-keyed `.opus` clips | `tools/gen_audio.py` |
+| `app/assets/speech/` | Curated offline speech decks (reductions, fillers, false friends) | Content editors |
+| `app/assets/culture/` | Social-etiquette notes | Content editors |
+| `app/android/` | Kotlin home widget, launcher shortcuts, notifications, Gradle | Android |
+| `app/test/` | Unit and widget tests | Flutter |
+| `tools/` | Content pipeline: index, verbs, audio, schema | Python |
+| `app/tools/` | App-local lints: audio keys, duplicate exercises, PDF font subset | Python |
+| `Dockerfile`, `docker-compose.yml` | Reproducible build/scan/sign/web images | Docker |
+| `.github/workflows/`, `.gitlab-ci.yml`, `.forgejo/` | DevSecOps pipelines | CI |
+
+The sibling `forgejo-local/` directory (outside this repo) is a local Forgejo server plus Docker-in-Docker runner used for self-hosted builds; it is infrastructure, not app code.
+
+---
+
+## Tool ownership
+
+| Concern | Edit here | Do not | After editing |
+| --- | --- | --- | --- |
+| Lesson content | `app/assets/course/levels/*.json` | hand-edit generated `index.json` | run `python tools/build_index.py`, then `python app/tools/lint_audio_keys.py` |
+| Audio | `tools/gen_audio.py` | rename `.opus` files by hand (names are MD5 keys) | regenerate audio, re-run the audio lint |
+| Verbs | `app/assets/course/verbs.json` via `tools/build_verbs.py` | edit the 2.6 MB output manually | regenerate and run tests |
+| Street decks | `app/assets/street/kit.json` | leave a phrase without `pt` | run `flutter test test/street_kit_test.dart` |
+| Speech decks | `app/assets/speech/*.json` | add a phrase without translations | run `flutter test test/speech_drills_test.dart` |
+| Culture notes | `app/assets/culture/notes.json` | add a note without `pt` body | run `flutter test test/culture_note_test.dart` |
+| PDF fonts | `app/tools/build_pdf_font_subset.py` | add glyphs without regenerating the subset | rebuild and export a sample lesson |
+| Native Android | `app/android/app/src/main/` | add `INTERNET` or `ACCESS_NETWORK_STATE` | `flutter build apk` + review manifest diff |
+| CI | `.github/workflows/`, `.gitlab-ci.yml`, `.forgejo/` | diverge from the local gate commands | keep the four gates below identical |
+| Container build | `Dockerfile`, `docker-compose.yml` | mix Android API levels between files | `docker compose config` and a builder run |
+
+---
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. The short version:
+
+- Branch from `main`; keep one logical change per pull request.
+- Keep the offline invariant: no new network permissions or cloud calls.
+- Any new dependency must be MIT/BSD/Apache-2.0/ISC/MPL-2.0 and listed in `app/lic_ck.yaml`.
+- New services and widgets need tests under `app/test/`.
+
+Definition of done — run all four from `app/` and paste the results in the PR:
+
+```bash
+cd app
+flutter pub get
+dart format --output=none --set-exit-if-changed .
+flutter analyze --fatal-infos
+flutter test -j 1
+```
+
+CI runs the same gates plus license checks, secret scanning, audio-key linting, duplicate-exercise auditing, and a course-data leak scan.
+
+---
+
+## Product overview
+
+- 72 CEFR lessons (A1–C2): vocabulary, grammar, dialogue, reading, exercises, cultural tips.
+- **Voice conversation practice**: turn-based roleplay, free spoken Q&A, offline STT scoring (≥90 pass / 50–89 retry), manual fallback.
+- 1,834 Portuguese verbs × 8 tenses, with a conjugation browser and -AR/-ER/-IR/irregular grouping.
+- FSRS spaced repetition, cloze-ready flashcards, level quizzes with best-score tracking.
+- Trilingual display: Portuguese + English + Arabic (RTL), dark/light/system themes, pinch-to-zoom.
+- **Street kit**: offline survival decks (airport, metro, padaria, pharmacy, ride), emergencies, bureaucracy, signs, Brazilian texting and Paulistano slang. Capture any phrase in two taps and it joins the FSRS queue.
+- Weekly real-world field quests, achievement badges, stats charts and a streak calendar.
+- **Listening lab**: connected speech reductions, meaning-matching ear drills and weakest-spot review, all offline.
+- **Speaking gym**: shadowing with voice comparison scoring, hesitation fillers, daily speaking goal.
+- **Grammar lab**: noun-gender drills derived from stored articles, curated false friends, word-order rebuild drills.
+- **Culture & etiquette notes**: greetings, *jeitinho*, *cafezinho*, social timing, *saudade*, football, music, Sunday lunch.
+- **Recall sprint**: 60-second offline meaning-matching run with a local best score.
+- Home-screen widget, launcher shortcuts, scheduled notifications, PDF lesson export, JSON backup/restore.
+- Portable web build (`RUN.sh`/`RUN.bat`) that needs only Python or PowerShell.
 
 ---
 
@@ -38,7 +136,7 @@ Open any lesson → **Practice conversation** (under the dialogue):
 
 - **Roleplay**: the partner's lines auto-play (bundled audio + PT/EN/AR text); tap **Your turn** and answer with the mic.
 - **Free Q&A**: when the partner asks a question, speak a natural answer — scored against the scripted reply *and* related exercise answers (short answers like *"Claro!"* still pass via containment scoring).
-- **Score tiers**: ≥90 pass (green) · 50–89 retry (orange) · &lt;50 try again (red). Expected vs heard shown on the score card.
+- **Score tiers**: ≥90 pass (green) · 50–89 retry (orange) · <50 try again (red). Expected vs heard shown on the score card.
 - **Manual fallback**: if the mic or STT is unavailable, use *Falei / I spoke* self-grading, **Retry microphone**, or **Settings** (opens app permissions).
 - **Offline**: works without internet when the offline speech pack is installed (see above). Web build: browser STT only; local voice recording is hidden.
 
@@ -46,47 +144,18 @@ Open any lesson → **Practice conversation** (under the dialogue):
 
 ## Run anywhere (portable, no install)
 
-Copy this whole folder to any PC (USB, cloud drive, network share). No Flutter, no dependencies — **Python 3** (or just Windows PowerShell for the built-in server) — works fully offline (CanvasKit + all 6,556 audio clips are bundled; the service worker even pre-caches them on first run):
+Copy this whole folder to any PC (USB, cloud drive, network share). No Flutter, no dependencies — **Python 3** (or just Windows PowerShell for the built-in server) — works fully offline (CanvasKit + all audio clips are bundled; the service worker even pre-caches them on first run):
 
 - **Linux/macOS**: open a terminal in this folder and run `bash RUN.sh`
 - **Windows**: double-click `RUN.bat` (uses Python; falls back to a built-in PowerShell server when Python is not installed)
 
-It serves the prebuilt web app (`app/build/web`) and opens your browser automatically. Use Chrome or Edge (Safari cannot play .opus audio).
+It serves the prebuilt web app (`app/build/web`) and opens your browser automatically. Use Chrome or Edge (Safari cannot play `.opus` audio).
 
 ---
 
-## Features
+## Technical reference
 
-- 72 CEFR lessons (A1-C2) with vocabulary, grammar, dialogue, reading, exercises
-- **Voice conversation practice**: turn-based roleplay, free spoken Q&A, offline STT scoring (≥90/50 tiers), manual fallback
-- 1,834 Portuguese verbs with 8 tenses (present, preterite, imperfect, future, conditional, subjunctive, subjunctive past, imperative)
-- Verb conjugation browser with type grouping (-AR/-ER/-IR/-OR/irregular)
-- Audio filter toggle (All / With Audio) on verb screen
-- Bottom navigation bar (Home / Cards / Verbs / Stats / Account)
-- 19 achievement badges with unlock tracking
-- Common Verbs filter with color-coded conjugation type badges (-AR/-ER/-IR)
-- Enhanced verb detail screen with summary header
-- Speaking exercises with progress bar and redo option
-- Account screen with export/import/share/clear data
-- Trilingual display: Portuguese + English + Arabic (RTL support)
-- TTS audio via Microsoft Edge voices (pt-BR-FranciscaNeural)
-- FSRS spaced repetition flashcard system
-- Level-based quizzes with best score tracking
-- Pinch-to-zoom everywhere
-- Dark/Light/System theme
-- Home screen widget (streak, due count)
-- PDF export of lessons
-- Favorites/bookmarks
-- Global content search
-- Data export/import (JSON backup)
-- Web support — run in browser
-- `build-all.sh` — one command builds APK + web
-- Lazy tab loading + deferred background sync: cold start ~1.5 s -> ~0.7 s
-- 126/126 tests passing, 0 analyze issues
-
----
-
-## 1. Repository Layout
+### Repository layout
 
 ```
 ptbr-zero-to-hero/
@@ -105,7 +174,7 @@ ptbr-zero-to-hero/
 │   │       ├── build.gradle.kts
 │   │       ├── release.keystore    # LOCAL dev keystore (gitignored)
 │   │       └── src/main/kotlin/    # 6 Kotlin files (widget, notifications)
-│   └── test/                   # 125 unit + widget tests
+│   └── test/                   # Unit + widget tests
 ├── tools/                      # Python content pipeline (9 scripts)
 │   ├── gen_audio.py            # Audio generation (edge-tts)
 │   ├── build_verbs.py          # Verb conjugation builder
@@ -130,7 +199,7 @@ ptbr-zero-to-hero/
 
 ---
 
-## 2. Local Development from 0
+### Local Development from 0
 
 ### Prerequisites
 
@@ -171,7 +240,7 @@ git clone https://github.com/rafaabou/talk-to-me-portugues.git
 cd ptbr-zero-to-hero/app
 flutter pub get
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 126 tests
+flutter test                 # Must pass 188 tests
 
 # 5. Build release APK
 JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
@@ -189,13 +258,13 @@ cd app
 flutter pub get              # Install dependencies
 flutter run                  # Run on device/emulator
 flutter analyze              # Static analysis (must be 0 issues)
-flutter test                 # Run 126 tests
+flutter test                 # Run all tests
 dart format --set-exit-if-changed --output=none .  # Format check
 ```
 
 ---
 
-## 3. Self-Hosted GitHub Runner from 0
+### Self-Hosted GitHub Runner from 0
 
 ### Step 1: Prepare the machine
 
@@ -265,7 +334,7 @@ Push to `main` or create a PR. The pipeline should trigger on the self-hosted ru
 
 ---
 
-## 4. Self-Hosted GitLab Runner from 0
+### Self-Hosted GitLab Runner from 0
 
 ### Step 1: Install runner
 
@@ -308,7 +377,7 @@ Push to `main`. The pipeline should trigger on the `portuguese`-tagged runner.
 
 ---
 
-## 5. GitHub Actions Pipeline
+### GitHub Actions pipeline
 
 **File**: `.github/workflows/build.yml`
 **Triggers**: push/PR to `main`, `develop`; tag `v*`; manual dispatch
@@ -344,7 +413,7 @@ Push to `main`. The pipeline should trigger on the `portuguese`-tagged runner.
 
 ---
 
-## 6. GitLab CI Pipeline
+### GitLab CI pipeline
 
 **File**: `.gitlab-ci.yml`
 **Triggers**: push to `main`, `develop`, tags `v*`
@@ -368,7 +437,7 @@ Push to `main`. The pipeline should trigger on the `portuguese`-tagged runner.
 
 ---
 
-## 7. Docker
+### Docker
 
 ### Dockerfile (9-Stage Build)
 
@@ -433,7 +502,7 @@ docker compose --profile release up signer
 
 ---
 
-## 8. Every Folder Explained
+### Every Folder Explained
 
 ### `app/` — Flutter Application
 
@@ -498,7 +567,7 @@ Generated by `tools/gen_audio.py` using Microsoft Edge TTS (pt-BR-FranciscaNeura
 
 ---
 
-## 9. Every Config File Explained
+### Every Config File Explained
 
 | File | Lines | Purpose |
 |------|-------|---------|
@@ -520,7 +589,7 @@ Generated by `tools/gen_audio.py` using Microsoft Edge TTS (pt-BR-FranciscaNeura
 
 ---
 
-## 10. Configuration Reference
+### Configuration Reference
 
 | Setting | Where | Default |
 |---------|-------|---------|
@@ -538,7 +607,7 @@ Generated by `tools/gen_audio.py` using Microsoft Edge TTS (pt-BR-FranciscaNeura
 
 ---
 
-## 11. Security Notes
+### Security Notes
 
 - **Offline-first**: No network calls from the app. No `INTERNET` permission. No analytics. No tracking.
 - **Microphone**: `RECORD_AUDIO` is declared solely for conversation practice (on-device scoring); recordings stay in the app temp dir and are cleaned up.
@@ -554,12 +623,12 @@ See `SECURITY.md` for the full security policy and vulnerability reporting proce
 
 ---
 
-## 12. Verify Before Push
+### Verify Before Push
 
 ```bash
 cd app
 flutter analyze              # Must be 0 issues
-flutter test                 # Must pass 126 tests
+flutter test                 # Must pass 188 tests
 git status                   # Nothing unintended staged
 dart format --set-exit-if-changed --output=none .  # Format check
 gitleaks detect --no-git -c .gitleaks.toml         # Optional local secret scan

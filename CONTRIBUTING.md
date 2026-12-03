@@ -61,7 +61,7 @@ dart format --set-exit-if-changed --output=none .
 # Static analysis
 flutter analyze --fatal-infos
 
-# Run tests (126 tests)
+# Run tests (188 tests)
 flutter test
 
 # Build release APK
@@ -178,24 +178,38 @@ refactor(models): extract course models to separate file
 | Widget | `test/` | `flutter test` |
 | Integration | `integration_test/` | `flutter test integration_test` |
 
-### Test Files (126 tests)
+### Test Files (188 tests)
 
 | File | Covers |
 |------|--------|
 | `conversation_turn_test.dart` | Conversation turn building, free-answer enrichment, scoring |
 | `course_repository_test.dart` | Level/lesson loading, caching |
+| `conjugation_drill_test.dart` | Conjugation prompts from the verb table, distractors |
+| `culture_note_test.dart` | Culture kit parsing, category filter, deck completeness |
 | `exercise_dedup_test.dart` | Duplicate-exercise de-duplication keys |
-| `fsrs_test.dart` | FSRS algorithm, card lifecycle |
-| `main_shell_test.dart` | Lazy tab construction; each tab built on first visit |
-| `pinch_test.dart` | Pinch-to-zoom gesture handling |
-| `progress_service_test.dart` | Persistence, streaks, favorites, SRS |
-| `quiz_screen_test.dart` | Quiz logic, scoring |
-| `pdf_font_test.dart` | Export font is bundled and embedded in the PDF |
-| `tri_block_test.dart` | Language visibility, text hierarchy |
-| `reliability_test.dart` | Backup import validation, speaking progress, audio language, quiz guard |
-| `vocab_tile_test.dart` | Vocabulary speaker sits on the word line, not the card |
 | `exercise_option_label_test.dart` | Options lead with the course language; no repeated translation line |
+| `field_quest_test.dart` | Field quests progress |
+| `fsrs_test.dart` | FSRS algorithm, card lifecycle |
+| `grammar_lab_screen_test.dart` | Grammar lab tabs render |
+| `grammar_lab_test.dart` | Gender prompt derivation and false-friend parsing |
+| `launcher_shortcuts_test.dart` | Launcher shortcuts + offline manifest invariant |
+| `listening_drill_test.dart` | Listening lab drills |
+| `main_shell_test.dart` | Lazy tab construction; each tab built on first visit |
+| `pdf_font_test.dart` | Export font is bundled and embedded in the PDF |
+| `pinch_test.dart` | Pinch-to-zoom gesture handling |
+| `practice_lab_test.dart` | Practice lab content |
+| `progress_service_test.dart` | Persistence, streaks, favorites, SRS, speed best |
+| `quiz_screen_test.dart` | Quiz logic, scoring |
+| `reliability_test.dart` | Backup import validation, speaking progress, audio language, quiz guard |
+| `speed_round_test.dart` | Recall sprint lifecycle and best score |
+| `speaking_drill_test.dart` | Speaking drill scoring |
+| `speaking_gym_test.dart` | Speaking gym tabs, shadowing, hesitation |
+| `speech_drills_test.dart` | Speech reductions/fillers/false friends |
+| `street_cards_test.dart` | Custom cards into FSRS deck |
+| `street_kit_test.dart` | Street kit parses and loads |
+| `tri_block_test.dart` | Language visibility, text hierarchy |
 | `ui_text_test.dart` | Localization helper |
+| `vocab_tile_test.dart` | Vocabulary speaker sits on the word line, not the card |
 | `voice_compare_test.dart` | Pronunciation scoring, thresholds, containment floor |
 | `widget_test.dart` | Widget rendering |
 
