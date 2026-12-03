@@ -164,3 +164,6 @@ dist/
 # Packaged desktop bundles
 TalkToMe*.zip
 TalkToMe*.AppImage
+
+# Deepwork session state
+.slim/deepwork/

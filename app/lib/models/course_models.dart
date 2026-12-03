@@ -2,10 +2,23 @@ class TriText {
   final String pt;
   final String en;
   final String ar;
-  TriText(this.pt, this.en, this.ar);
 
-  factory TriText.fromJson(Map<String, dynamic> json) =>
-      TriText(json['pt'] ?? '', json['en'] ?? '', json['ar'] ?? '');
+  /// Optional street/connected-speech rendering of [pt] (e.g.
+  /// "Você está indo para o..." -> "Cê tá indo pro..."). Empty when the
+  /// course content has no reduced form, which is the common case.
+  final String spoken;
+
+  TriText(this.pt, this.en, this.ar, {this.spoken = ''});
+
+  factory TriText.fromJson(Map<String, dynamic> json) => TriText(
+    json['pt'] ?? '',
+    json['en'] ?? '',
+    json['ar'] ?? '',
+    spoken: json['spoken'] ?? '',
+  );
+
+  /// True when there is a reduced form that differs from the formal text.
+  bool get hasSpoken => spoken.trim().isNotEmpty && spoken.trim() != pt.trim();
 
   String tr(String lang) {
     switch (lang) {

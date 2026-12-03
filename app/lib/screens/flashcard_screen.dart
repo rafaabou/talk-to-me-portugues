@@ -6,6 +6,7 @@ import '../services/app_state.dart';
 import '../services/content_index.dart';
 import '../services/fsrs.dart';
 import '../services/progress_service.dart';
+import '../services/street_cards_service.dart';
 import '../widgets/audio_button.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
@@ -73,6 +74,8 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     final weakRank = <String, int>{
       for (var i = 0; i < weakOrder!.length; i++) weakOrder[i]: i,
     };
+    final streetCards = await StreetCardsService.instance.all();
+    final streetById = {for (final c in streetCards) c.id: c};
     final cards = <_Flashcard>[];
     for (final v in index.vocab) {
       final key = v.key;
@@ -89,6 +92,21 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           ),
         );
       }
+    }
+    // User-captured street cards live in the same FSRS queue but not in the
+    // course content index, so pull their text from local storage.
+    for (final entry in due.entries) {
+      if (!entry.key.startsWith(StreetCardsService.idPrefix)) continue;
+      if (weakRank.isNotEmpty && !weakRank.containsKey(entry.key)) continue;
+      final street = streetById[entry.key];
+      if (street == null || street.pt.isEmpty) continue;
+      cards.add(
+        _Flashcard(
+          VocabWord(street.pt, '', street.en, street.ar),
+          entry.key,
+          null,
+        ),
+      );
     }
     if (weakRank.isNotEmpty) {
       // Weakest first: the ranking from weakestFirstCards is the deck order.

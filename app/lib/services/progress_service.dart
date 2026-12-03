@@ -134,6 +134,16 @@ class ProgressService {
     await _saveFsrsCards(cards);
   }
 
+  /// Puts a user-captured card into the FSRS queue immediately. The due date
+  /// is "now", so it shows up in the next review session as high priority.
+  Future<void> addCustomCardToReview(String wordKey) async {
+    await _migrateLeitnerToFsrs();
+    final cards = await _loadFsrsCards();
+    if (cards.containsKey(wordKey)) return;
+    cards[wordKey] = _fsrs.newCard(wordKey, DateTime.now());
+    await _saveFsrsCards(cards);
+  }
+
   Future<int> getDueWordCount() async {
     final due = await getDueFsrsCards();
     return due.length;

@@ -47,7 +47,7 @@ class TriBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final showEnglish = context.select<AppState, bool>(
-      (s) => s.showEnglishTranslation,
+      (s) => s.showEnglishTranslation && !s.immersionMode,
     );
     final uiLang = context.select<AppState, String>((s) => s.lang);
     final scheme = Theme.of(context).colorScheme;
@@ -84,6 +84,17 @@ class TriBlock extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(primary, style: primaryStyle),
+              if (text.hasSpoken)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    text.spoken,
+                    style: secondaryStyle?.copyWith(
+                      fontStyle: FontStyle.italic,
+                      color: scheme.primary,
+                    ),
+                  ),
+                ),
               for (final lang in extraLangs)
                 if (_visible(lang, primary))
                   Padding(

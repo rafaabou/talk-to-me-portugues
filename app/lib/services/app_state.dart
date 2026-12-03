@@ -9,6 +9,9 @@ class AppState extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.system;
   double _zoom = 1.0;
   bool _showEnglishTranslation = false;
+  bool _immersionMode = false;
+  int _speakingSecondsToday = 0;
+  String _speakingDay = '';
   String get lang => _lang;
   double get speed => _speed;
   int get repeat => _repeat;
@@ -18,6 +21,13 @@ class AppState extends ChangeNotifier {
   /// Whether the English line is shown under every course sentence. Arabic is
   /// always shown and is not affected by this switch.
   bool get showEnglishTranslation => _showEnglishTranslation;
+
+  /// No-English full immersion mode (feature 49). Hides English under course
+  /// text and grants the 2x XP multiplier on streaks and badges.
+  bool get immersionMode => _immersionMode;
+
+  /// Net microphone speaking seconds accumulated today (feature 22).
+  int get speakingSecondsToday => _speakingSecondsToday;
 
   AppState() {
     _load();
@@ -32,6 +42,15 @@ class AppState extends ChangeNotifier {
     // The stored key keeps its original name so nobody's saved setting is lost
     // when the switch changed meaning from "all languages" to "English only".
     _showEnglishTranslation = prefs.getBool('ui_all_languages') ?? false;
+    _immersionMode = prefs.getBool('ui_immersion') ?? false;
+    _speakingDay = prefs.getString('speaking_day') ?? _dayKey();
+    _speakingSecondsToday = prefs.getInt('speaking_seconds_today') ?? 0;
+    if (_speakingDay != _dayKey()) {
+      _speakingDay = _dayKey();
+      _speakingSecondsToday = 0;
+      await prefs.setString('speaking_day', _speakingDay);
+      await prefs.setInt('speaking_seconds_today', 0);
+    }
     final theme = prefs.getString('ui_theme') ?? 'system';
     _themeMode =
         theme == 'dark'
@@ -90,6 +109,35 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('ui_all_languages', value);
+  }
+
+  Future<void> setImmersionMode(bool value) async {
+    _immersionMode = value;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('ui_immersion', value);
+  }
+
+  /// Adds net microphone speaking seconds for today, rolling over at midnight.
+  Future<void> addSpeakingSeconds(int seconds) async {
+    if (seconds <= 0) return;
+    final today = _dayKey();
+    if (_speakingDay != today) {
+      _speakingDay = today;
+      _speakingSecondsToday = 0;
+    }
+    _speakingSecondsToday += seconds;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('speaking_day', _speakingDay);
+    await prefs.setInt('speaking_seconds_today', _speakingSecondsToday);
+  }
+
+  static String _dayKey([DateTime? now]) {
+    final d = now ?? DateTime.now();
+    final m = d.month.toString().padLeft(2, '0');
+    final day = d.day.toString().padLeft(2, '0');
+    return '${d.year}-$m-$day';
   }
 
   bool get isRtl => _lang == 'ar';
