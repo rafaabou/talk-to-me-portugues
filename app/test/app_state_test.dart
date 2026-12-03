@@ -31,6 +31,21 @@ void main() {
     expect(prefs.getInt('speaking_seconds_today'), 45);
   });
 
+  test('speaking goal persists and is clamped', () async {
+    SharedPreferences.setMockInitialValues({});
+    final state = AppState();
+    await Future<void>.delayed(Duration.zero);
+
+    expect(state.speakingGoalMinutes, 10);
+    await state.setSpeakingGoalMinutes(20);
+    expect(state.speakingGoalMinutes, 20);
+    await state.setSpeakingGoalMinutes(0);
+    expect(state.speakingGoalMinutes, 1);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getInt('speaking_goal_minutes'), 1);
+  });
+
   test('speaking timer rolls over on a new day', () async {
     SharedPreferences.setMockInitialValues({
       'speaking_day': '2000-01-01',

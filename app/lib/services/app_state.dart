@@ -11,6 +11,7 @@ class AppState extends ChangeNotifier {
   bool _showEnglishTranslation = false;
   bool _immersionMode = false;
   int _speakingSecondsToday = 0;
+  int _speakingGoalMinutes = 10;
   String _speakingDay = '';
   String get lang => _lang;
   double get speed => _speed;
@@ -29,6 +30,10 @@ class AppState extends ChangeNotifier {
   /// Net microphone speaking seconds accumulated today (feature 22).
   int get speakingSecondsToday => _speakingSecondsToday;
 
+  /// Daily speaking target in minutes (feature 22). Default is an achievable
+  /// ten minutes; the learner can lower or raise it in Settings.
+  int get speakingGoalMinutes => _speakingGoalMinutes;
+
   AppState() {
     _load();
   }
@@ -43,6 +48,7 @@ class AppState extends ChangeNotifier {
     // when the switch changed meaning from "all languages" to "English only".
     _showEnglishTranslation = prefs.getBool('ui_all_languages') ?? false;
     _immersionMode = prefs.getBool('ui_immersion') ?? false;
+    _speakingGoalMinutes = prefs.getInt('speaking_goal_minutes') ?? 10;
     _speakingDay = prefs.getString('speaking_day') ?? _dayKey();
     _speakingSecondsToday = prefs.getInt('speaking_seconds_today') ?? 0;
     if (_speakingDay != _dayKey()) {
@@ -116,6 +122,14 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('ui_immersion', value);
+  }
+
+  Future<void> setSpeakingGoalMinutes(int minutes) async {
+    final clamped = minutes.clamp(1, 120);
+    _speakingGoalMinutes = clamped;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('speaking_goal_minutes', clamped);
   }
 
   /// Adds net microphone speaking seconds for today, rolling over at midnight.

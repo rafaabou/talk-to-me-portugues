@@ -39,3 +39,42 @@ class ReductionKit {
         .toList(),
   );
 }
+
+/// One spoken hesitation marker (feature 26). Knowing the fillers keeps a
+/// learner from freezing when they lose a word mid-sentence.
+class Filler {
+  final String pt;
+  final String en;
+  final String ar;
+  final TriText note;
+
+  const Filler({
+    required this.pt,
+    required this.en,
+    required this.ar,
+    required this.note,
+  });
+
+  factory Filler.fromJson(Map<String, dynamic> json) => Filler(
+    pt: json['pt'] as String? ?? '',
+    en: json['en'] as String? ?? '',
+    ar: json['ar'] as String? ?? '',
+    note: TriText.fromJson(
+      (json['note'] as Map?)?.cast<String, dynamic>() ?? const {},
+    ),
+  );
+
+  bool get usable => pt.trim().isNotEmpty;
+}
+
+class FillerKit {
+  final List<Filler> fillers;
+  const FillerKit(this.fillers);
+
+  factory FillerKit.fromJson(Map<String, dynamic> json) => FillerKit(
+    (json['fillers'] as List? ?? const [])
+        .map((e) => Filler.fromJson((e as Map).cast<String, dynamic>()))
+        .where((f) => f.usable)
+        .toList(),
+  );
+}

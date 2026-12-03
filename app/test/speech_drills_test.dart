@@ -32,4 +32,22 @@ void main() {
       expect(r.casual.trim(), isNot(r.formal.trim()), reason: r.formal);
     }
   });
+
+  test('FillerKit parses and the bundled fillers are complete', () async {
+    final kit = FillerKit.fromJson({
+      'fillers': [
+        {'pt': 'né?', 'en': 'right?', 'ar': 'x', 'note': {}},
+        {'pt': '  ', 'en': 'dropped'},
+      ],
+    });
+    expect(kit.fillers, hasLength(1));
+
+    final bundled = await SpeechDrillRepository.instance.loadFillers();
+    expect(bundled.fillers.length, greaterThanOrEqualTo(8));
+    for (final f in bundled.fillers) {
+      expect(f.pt.trim(), isNotEmpty);
+      expect(f.en.trim(), isNotEmpty);
+      expect(f.note.tr('en').trim(), isNotEmpty, reason: f.pt);
+    }
+  });
 }

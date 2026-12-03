@@ -19,6 +19,7 @@ import 'street_kit_screen.dart';
 import 'quick_capture_sheet.dart';
 import 'listening_lab_screen.dart';
 import 'weak_spots_screen.dart';
+import 'speaking_gym_screen.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import 'verb_screen.dart';
@@ -477,6 +478,25 @@ class _HomeScreenState extends State<HomeScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => const WeakSpotsScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.record_voice_over,
+                    label: uiText(
+                      lang,
+                      ar: 'تحدث',
+                      pt: 'Falar',
+                      other: 'Speak',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const SpeakingGymScreen(),
                           ),
                         ),
                   ),

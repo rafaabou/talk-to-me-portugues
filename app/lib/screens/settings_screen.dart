@@ -120,6 +120,42 @@ class SettingsScreen extends StatelessWidget {
             _Header(
               text: uiText(
                 lang,
+                ar: 'التحدث',
+                pt: 'Fala',
+                es: 'Habla',
+                other: 'Speaking',
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.timer_outlined),
+              title: Text(
+                uiText(
+                  lang,
+                  ar: 'هدف التحدث اليومي',
+                  pt: 'Meta diária de fala',
+                  es: 'Meta diaria de habla',
+                  other: 'Daily speaking goal',
+                ),
+              ),
+              trailing: DropdownButton<int>(
+                value: state.speakingGoalMinutes,
+                underline: const SizedBox.shrink(),
+                items: const [
+                  DropdownMenuItem(value: 5, child: Text('5 min')),
+                  DropdownMenuItem(value: 10, child: Text('10 min')),
+                  DropdownMenuItem(value: 15, child: Text('15 min')),
+                  DropdownMenuItem(value: 20, child: Text('20 min')),
+                  DropdownMenuItem(value: 30, child: Text('30 min')),
+                ],
+                onChanged: (v) {
+                  if (v != null) state.setSpeakingGoalMinutes(v);
+                },
+              ),
+            ),
+            const Divider(),
+            _Header(
+              text: uiText(
+                lang,
                 ar: 'اللغة والمظهر',
                 pt: 'Idioma e aparência',
                 es: 'Idioma y apariencia',

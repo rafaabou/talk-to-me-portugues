@@ -1,0 +1,104 @@
+{
+  "fillers": [
+    {
+      "pt": "né?",
+      "en": "right? / isn't it?",
+      "ar": "أليس كذلك؟",
+      "note": {
+        "pt": "Fecha uma frase buscando concordância. Muito frequente no Brasil.",
+        "en": "Tags a statement to seek agreement. Extremely common in Brazil.",
+        "ar": "تُلحق بالجملة لطلب الموافقة، وشائعة جدًا في البرازيل."
+      }
+    },
+    {
+      "pt": "tipo assim",
+      "en": "like / kind of",
+      "ar": "مثل / نوعًا ما",
+      "note": {
+        "pt": "Preenche pausa enquanto você pensa, como o 'like' inglês.",
+        "en": "Fills a pause while you think, like English 'like'.",
+        "ar": "يملأ التوقف أثناء التفكير، مثل كلمة like الإنجليزية."
+      }
+    },
+    {
+      "pt": "ahn / éh",
+      "en": "um / uh",
+      "ar": "أمم / آه",
+      "note": {
+        "pt": "Som de hesitação. Usar de vez em quando soa natural; demais soa inseguro.",
+        "en": "A hesitation sound. A little sounds natural; too much sounds unsure.",
+        "ar": "صوت تردد. القليل منه طبيعي، والكثير يوحي بعدم الثقة."
+      }
+    },
+    {
+      "pt": "então",
+      "en": "so / well then",
+      "ar": "إذن / حسنًا",
+      "note": {
+        "pt": "Abre uma resposta ou retoma a conversa depois de uma pausa.",
+        "en": "Opens an answer or resumes the conversation after a pause.",
+        "ar": "يبدأ الرد أو يستأنف الحديث بعد توقف."
+      }
+    },
+    {
+      "pt": "sabe?",
+      "en": "you know?",
+      "ar": "أتعلم؟",
+      "note": {
+        "pt": "Pede envolvimento do ouvinte, parecido com o 'né'.",
+        "en": "Invites the listener in, close to 'né'.",
+        "ar": "يدعو المستمع للمشاركة، قريب من né."
+      }
+    },
+    {
+      "pt": "sei lá",
+      "en": "I dunno / who knows",
+      "ar": "لا أعرف / من يدري",
+      "note": {
+        "pt": "Resposta vaga e casual quando você não sabe ou não quer opinar.",
+        "en": "A vague, casual answer when you don't know or don't want to opine.",
+        "ar": "إجابة غامضة وغير رسمية عندما لا تعرف أو لا تريد إبداء رأي."
+      }
+    },
+    {
+      "pt": "pois é",
+      "en": "yeah / that's right",
+      "ar": "أجل / هذا صحيح",
+      "note": {
+        "pt": "Concorda com um fato, muitas vezes com um suspiro.",
+        "en": "Agrees with a fact, often with a sigh.",
+        "ar": "يوافق على حقيقة، غالبًا مع تنهيدة."
+      }
+    },
+    {
+      "pt": "olha só",
+      "en": "look here / check this out",
+      "ar": "انظر / تفقّد هذا",
+      "note": {
+        "pt": "Chama atenção antes de contar algo ou mostrar algo.",
+        "en": "Gets attention before telling or showing something.",
+        "ar": "يلفت الانتباه قبل إخبار أو إظهار شيء."
+      }
+    },
+    {
+      "pt": "aí",
+      "en": "then / so",
+      "ar": "ثم / بعد ذلك",
+      "note": {
+        "pt": "Liga etapas de uma história falada: 'aí eu fui', 'aí ele disse'.",
+        "en": "Links the steps of a spoken story: 'aí eu fui', 'aí ele disse'.",
+        "ar": "يربط خطوات قصة منطوقة: aí eu fui، aí ele disse."
+      }
+    },
+    {
+      "pt": "quer dizer",
+      "en": "I mean / that is",
+      "ar": "أعني / أي",
+      "note": {
+        "pt": "Corrige ou reformula o que você acabou de dizer.",
+        "en": "Corrects or rephrases what you just said.",
+        "ar": "يصحح أو يعيد صياغة ما قلته للتو."
+      }
+    }
+  ]
+}
