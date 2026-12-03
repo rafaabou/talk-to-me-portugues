@@ -11,6 +11,7 @@ import '../widgets/audio_button.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import '../services/ui_text.dart';
+import 'conjugation_drill_screen.dart';
 
 class VerbScreen extends StatefulWidget {
   const VerbScreen({super.key});
@@ -176,6 +177,24 @@ class _VerbScreenState extends State<VerbScreen> {
               other: 'Verb Conjugations',
             ),
           ),
+          actions: [
+            IconButton(
+              tooltip: uiText(
+                lang,
+                ar: 'تدريب التصريف',
+                pt: 'Treino de conjugação',
+                other: 'Conjugation drill',
+              ),
+              icon: const Icon(Icons.fitness_center),
+              onPressed:
+                  () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const ConjugationDrillScreen(),
+                    ),
+                  ),
+            ),
+          ],
         ),
         body:
             _loading

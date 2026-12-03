@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_flashcards">Flashcards</string>
+    <string name="shortcut_speed_round">Recall sprint</string>
+    <string name="shortcut_culture">Culture</string>
+</resources>

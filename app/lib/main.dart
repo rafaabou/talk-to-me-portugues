@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import 'screens/main_shell.dart';
 import 'screens/flashcard_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'screens/speed_round_screen.dart';
+import 'screens/culture_screen.dart';
 import 'services/app_state.dart';
 import 'services/progress_service.dart';
 import 'services/ui_text.dart';
@@ -178,6 +180,20 @@ class _AppRootState extends State<_AppRoot> {
           Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => const FlashcardScreen()));
+        }
+        break;
+      case 'navigateToSpeedRound':
+        if (mounted) {
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const SpeedRoundScreen()));
+        }
+        break;
+      case 'navigateToCulture':
+        if (mounted) {
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const CultureScreen()));
         }
         break;
     }

@@ -1,0 +1,38 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="flashcards"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="Flashcards"
+        android:shortcutLongLabel="Flashcards"
+        android:action="OPEN_FLASHCARDS">
+        <intent
+            android:action="OPEN_FLASHCARDS"
+            android:targetPackage="com.rafaabou.ptbr_zero_to_hero"
+            android:targetClass="com.rafaabou.ptbr_zero_to_hero.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="speed_round"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="Recall sprint"
+        android:shortcutLongLabel="Recall sprint"
+        android:action="OPEN_SPEED_ROUND">
+        <intent
+            android:action="OPEN_SPEED_ROUND"
+            android:targetPackage="com.rafaabou.ptbr_zero_to_hero"
+            android:targetClass="com.rafaabou.ptbr_zero_to_hero.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="culture"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="Culture"
+        android:shortcutLongLabel="Culture notes"
+        android:action="OPEN_CULTURE">
+        <intent
+            android:action="OPEN_CULTURE"
+            android:targetPackage="com.rafaabou.ptbr_zero_to_hero"
+            android:targetClass="com.rafaabou.ptbr_zero_to_hero.MainActivity" />
+    </shortcut>
+</shortcuts>

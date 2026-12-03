@@ -22,10 +22,19 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun handleOpenFlashcardsIntent(intent: Intent?) {
-        if (intent?.action == "OPEN_FLASHCARDS") {
-            // Send message to Flutter to navigate to flashcards
-            MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger ?: return, CHANNEL)
-                .invokeMethod("navigateToFlashcards", null)
+        when (intent?.action) {
+            "OPEN_FLASHCARDS" -> MethodChannel(
+                flutterEngine?.dartExecutor?.binaryMessenger ?: return,
+                CHANNEL,
+            ).invokeMethod("navigateToFlashcards", null)
+            "OPEN_SPEED_ROUND" -> MethodChannel(
+                flutterEngine?.dartExecutor?.binaryMessenger ?: return,
+                CHANNEL,
+            ).invokeMethod("navigateToSpeedRound", null)
+            "OPEN_CULTURE" -> MethodChannel(
+                flutterEngine?.dartExecutor?.binaryMessenger ?: return,
+                CHANNEL,
+            ).invokeMethod("navigateToCulture", null)
         }
     }
 
