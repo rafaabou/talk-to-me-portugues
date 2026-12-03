@@ -1,6 +1,6 @@
 # Architecture — Talk To Me Portugues Brasileiro
 
-**Version 1.10.2** | By Mohamed Rafaa Tounekti
+**Version 1.10.2**
 
 ---
 
@@ -87,10 +87,11 @@ ptbr-zero-to-hero/
 │   │   │   ├── index.json          # Search index
 │   │   │   └── verbs.json          # 1,834 verbs x 8 tenses
 │   │   └── audio/                  # 6,556 .opus files (MD5-keyed)
-│   └── test/                       # 55 unit + widget tests
+│   └── test/                       # Unit + widget tests
 ├── tools/                          # Python content pipeline
 ├── .github/workflows/build.yml     # GitHub Actions CI/CD
 ├── .gitlab-ci.yml                  # GitLab CI
+├── .forgejo/workflows/build.yml   # Forgejo CI/CD
 ├── Dockerfile                      # 9-stage build
 ├── docker-compose.yml              # 7 services
 ├── build-all.sh                    # Local APK + web build script

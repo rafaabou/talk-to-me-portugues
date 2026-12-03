@@ -1,7 +1,6 @@
 # Contributing to Talk To Me Portugues Brasileiro
 
 Thank you for your interest in contributing to Talk To Me Portugues Brasileiro!
-By Mohamed Rafaa Tounekti.
 
 ## Code of Conduct
 
