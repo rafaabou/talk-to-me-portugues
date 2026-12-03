@@ -37,7 +37,11 @@ class _Flashcard {
   final VocabWord word;
   final String key;
   final TriText? example;
-  const _Flashcard(this.word, this.key, this.example);
+
+  /// A copy queued by "Again". Repeats are never requeued again, otherwise a
+  /// single lapse with x10 could grow the deck by 10x every pass.
+  final bool repeat;
+  const _Flashcard(this.word, this.key, this.example, {this.repeat = false});
 }
 
 class _FlashcardScreenState extends State<FlashcardScreen> {
@@ -48,8 +52,8 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
   int _again = 0;
   bool _loading = true;
   bool _done = false;
-  bool _dueOnly = false;
   int _repeatCount = 1;
+  bool _busy = false;
   static const List<int> _repeatOptions = [1, 3, 7, 10];
 
   @override
@@ -73,7 +77,8 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             ).map((c) => c.key).toList()
             : null;
     final weakRank = <String, int>{
-      for (var i = 0; i < weakOrder!.length; i++) weakOrder[i]: i,
+      if (weakOrder != null)
+        for (var i = 0; i < weakOrder.length; i++) weakOrder[i]: i,
     };
     final streetCards = await StreetCardsService.instance.all();
     final streetById = {for (final c in streetCards) c.id: c};
@@ -84,7 +89,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
       final inSrs = allKeys.contains(key);
       final isDue = due.containsKey(key);
       final isUnseen = !inSrs;
-      if (isDue || (!_dueOnly && isUnseen)) {
+      if (isDue || isUnseen) {
         cards.add(
           _Flashcard(
             VocabWord(v.text.pt, v.ipa, v.text.en, v.text.ar),
@@ -118,7 +123,6 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     if (!mounted) return;
     setState(() {
       _deck = cards;
-      _dueOnly = due.isNotEmpty;
       _repeatCount = repeatCount;
       _loading = false;
     });
@@ -131,13 +135,22 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
   }
 
   Future<void> _next({required int rating}) async {
+    if (_busy || _done) return;
+    _busy = true;
     final card = _deck![_index];
-    // Awaited: both writes are read-modify-write on the same store, so
-    // firing them unawaited loses updates when taps arrive quickly.
-    await ProgressService.instance.markSrs(card.key, known: rating > 1);
-    await ProgressService.instance.incrementFlashcardsReviewed(1);
-    if (rating <= 1) {
-      await WeakSpotService.instance.record('vocabulary');
+    // The card advances only after the writes land, so a second tap cannot
+    // rate the next (still hidden) card.
+    setState(() => _revealed = false);
+    try {
+      // Awaited: both writes are read-modify-write on the same store, so
+      // firing them unawaited loses updates when taps arrive quickly.
+      await ProgressService.instance.markSrs(card.key, known: rating > 1);
+      await ProgressService.instance.incrementFlashcardsReviewed(1);
+      if (rating <= 1) {
+        await WeakSpotService.instance.record('vocabulary');
+      }
+    } finally {
+      _busy = false;
     }
     if (!mounted) return;
     setState(() {
@@ -145,16 +158,19 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
         _known++;
       } else {
         _again++;
-        final repeats = _repeatCount.clamp(1, _repeatOptions.last);
-        for (int i = 0; i < repeats; i++) {
-          _deck!.add(card);
+        if (!card.repeat) {
+          final repeats = _repeatCount.clamp(1, _repeatOptions.last);
+          for (int i = 0; i < repeats; i++) {
+            _deck!.add(
+              _Flashcard(card.word, card.key, card.example, repeat: true),
+            );
+          }
         }
       }
       _index++;
       if (_index >= _deck!.length) {
         _done = true;
       }
-      _revealed = false;
     });
   }
 
@@ -166,6 +182,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
       _known = 0;
       _again = 0;
       _done = false;
+      _revealed = false;
     });
   }
 

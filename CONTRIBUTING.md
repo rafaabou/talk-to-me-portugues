@@ -60,7 +60,7 @@ dart format --set-exit-if-changed --output=none .
 # Static analysis
 flutter analyze --fatal-infos
 
-# Run tests (189 tests)
+# Run tests (191 tests)
 flutter test
 
 # Build release APK
@@ -177,7 +177,7 @@ refactor(models): extract course models to separate file
 | Widget | `test/` | `flutter test` |
 | Integration | `integration_test/` | `flutter test integration_test` |
 
-### Test Files (189 tests)
+### Test Files (191 tests)
 
 | File | Covers |
 |------|--------|
@@ -188,6 +188,7 @@ refactor(models): extract course models to separate file
 | `exercise_dedup_test.dart` | Duplicate-exercise de-duplication keys |
 | `exercise_option_label_test.dart` | Options lead with the course language; no repeated translation line |
 | `field_quest_test.dart` | Field quests progress |
+| `flashcard_screen_test.dart` | Flashcard deck loads, reveal and rating advance the session |
 | `fsrs_test.dart` | FSRS algorithm, card lifecycle |
 | `grammar_lab_screen_test.dart` | Grammar lab tabs render |
 | `grammar_lab_test.dart` | Gender prompt derivation and false-friend parsing |

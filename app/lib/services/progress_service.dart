@@ -30,6 +30,23 @@ class ProgressService {
 
   final FsrsScheduler _fsrs = FsrsScheduler();
 
+  /// Parsed SRS cards, kept in memory: a review tap used to re-decode every
+  /// stored card before it could advance. [listEquals] against the raw store
+  /// keeps the cache honest when the data is replaced behind our back.
+  Map<String, FsrsCard>? _fsrsCache;
+  List<String>? _fsrsRaw;
+  SharedPreferences? _fsrsCacheOwner;
+
+  Future<SharedPreferences> _prefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!identical(prefs, _fsrsCacheOwner)) {
+      _fsrsCacheOwner = prefs;
+      _fsrsCache = null;
+      _fsrsRaw = null;
+    }
+    return prefs;
+  }
+
   Future<void> setLastOpened(String lessonId) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_lastOpenedKey, lessonId);
@@ -41,8 +58,11 @@ class ProgressService {
   }
 
   Future<Map<String, FsrsCard>> _loadFsrsCards() async {
-    final prefs = await SharedPreferences.getInstance();
-    final list = prefs.getStringList(_srsKey) ?? [];
+    final prefs = await _prefs();
+    final list = prefs.getStringList(_srsKey) ?? const <String>[];
+    final cached = _fsrsCache;
+    final raw = _fsrsRaw;
+    if (cached != null && raw != null && listEquals(raw, list)) return cached;
     final map = <String, FsrsCard>{};
     for (final entry in list) {
       try {
@@ -54,15 +74,17 @@ class ProgressService {
         debugPrint('Failed to parse FSRS card: $e');
       }
     }
+    _fsrsRaw = list;
+    _fsrsCache = map;
     return map;
   }
 
   Future<void> _saveFsrsCards(Map<String, FsrsCard> cards) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(
-      _srsKey,
-      cards.values.map((c) => jsonEncode(c.toJson())).toList(),
-    );
+    final prefs = await _prefs();
+    final encoded = cards.values.map((c) => jsonEncode(c.toJson())).toList();
+    _fsrsCache = Map.of(cards);
+    _fsrsRaw = encoded;
+    await prefs.setStringList(_srsKey, encoded);
   }
 
   Future<void> _migrateLeitnerToFsrs() async {
@@ -107,7 +129,7 @@ class ProgressService {
 
   Future<Map<String, FsrsCard>> getFsrsCards() async {
     await _migrateLeitnerToFsrs();
-    return _loadFsrsCards();
+    return Map.of(await _loadFsrsCards());
   }
 
   Future<Map<String, FsrsCard>> getDueFsrsCards() async {
@@ -166,6 +188,8 @@ class ProgressService {
   }
 
   Future<void> resetAll() async {
+    _fsrsCache = null;
+    _fsrsRaw = null;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_key);
     await prefs.remove(_exercisesKey);
