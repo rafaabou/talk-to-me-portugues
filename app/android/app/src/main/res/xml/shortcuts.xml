@@ -3,8 +3,8 @@
         android:shortcutId="flashcards"
         android:enabled="true"
         android:icon="@mipmap/ic_launcher"
-        android:shortcutShortLabel="Flashcards"
-        android:shortcutLongLabel="Flashcards"
+        android:shortcutShortLabel="@string/shortcut_flashcards"
+        android:shortcutLongLabel="@string/shortcut_flashcards"
         android:action="OPEN_FLASHCARDS">
         <intent
             android:action="OPEN_FLASHCARDS"
@@ -15,8 +15,8 @@
         android:shortcutId="speed_round"
         android:enabled="true"
         android:icon="@mipmap/ic_launcher"
-        android:shortcutShortLabel="Recall sprint"
-        android:shortcutLongLabel="Recall sprint"
+        android:shortcutShortLabel="@string/shortcut_speed_round"
+        android:shortcutLongLabel="@string/shortcut_speed_round"
         android:action="OPEN_SPEED_ROUND">
         <intent
             android:action="OPEN_SPEED_ROUND"
@@ -27,8 +27,8 @@
         android:shortcutId="culture"
         android:enabled="true"
         android:icon="@mipmap/ic_launcher"
-        android:shortcutShortLabel="Culture"
-        android:shortcutLongLabel="Culture notes"
+        android:shortcutShortLabel="@string/shortcut_culture"
+        android:shortcutLongLabel="@string/shortcut_culture"
         android:action="OPEN_CULTURE">
         <intent
             android:action="OPEN_CULTURE"

@@ -19,6 +19,22 @@ void main() {
     expect(manifest, contains('@xml/shortcuts'));
   });
 
+  test('shortcut labels resolve to declared string resources', () {
+    final strings =
+        File('android/app/src/main/res/values/strings.xml').readAsStringSync();
+    final labels =
+        RegExp(
+          r'android:shortcut(?:Short|Long)Label="([^"]+)"',
+        ).allMatches(shortcuts).map((match) => match.group(1)!).toList();
+    expect(labels, isNotEmpty);
+    for (final label in labels) {
+      // AAPT rejects literal labels; labels must be @string references.
+      expect(label, startsWith('@string/'));
+      final name = label.substring('@string/'.length);
+      expect(strings, contains('name="$name"'));
+    }
+  });
+
   test('the offline invariant holds around the shortcut additions', () {
     final permissionLines =
         manifest
