@@ -1,0 +1,144 @@
+{
+  "notes": [
+    {
+      "category": "social",
+      "title": {
+        "pt": "Abraço e beijo no rosto",
+        "en": "Hugs and cheek kisses",
+        "ar": "العناق والقبلات على الخد"
+      },
+      "body": {
+        "pt": "Brasileiros cumprimentam com abraço e, entre mulheres e amigos próximos, com beijo no rosto. Um aperto de mão é mais formal e comum no trabalho. Siga o que a outra pessoa oferecer.",
+        "en": "Brazilians greet with a hug and, between women and close friends, a cheek kiss. A handshake is more formal and common at work. Follow what the other person offers.",
+        "ar": "يحيّي البرازيليون بالعناق، وبين النساء والأصدقاء المقربين بقبلة على الخد. المصافحة أكثر رسمية وشيوعًا في العمل. اتبع ما يقدمه الطرف الآخر."
+      },
+      "phrase": "Prazer em te conhecer!"
+    },
+    {
+      "category": "social",
+      "title": {
+        "pt": "Jeitinho brasileiro",
+        "en": "The Brazilian 'jeitinho'",
+        "ar": "حيلة البرازيلي (jeitinho)"
+      },
+      "body": {
+        "pt": "Jeitinho é resolver um problema com criatividade e jeito, muitas vezes contornando a regra. Não é necessariamente corrupção: é flexibilidade social. Em uma fila ou repartição, espere negociar com calma e bom humor.",
+        "en": "Jeitinho is solving a problem creatively and with charm, often bending the rule. It is not necessarily corruption: it is social flexibility. In a queue or office, expect calm, good-humoured negotiation.",
+        "ar": "jeitinho هو حل مشكلة بإبداع ولباقة، وغالبًا بالالتفاف على القاعدة. ليس فسادًا بالضرورة بل مرونة اجتماعية. في الطابور أو المكتب توقّع تفاوضًا هادئًا بروح مرحة."
+      },
+      "phrase": "Dá um jeitinho pra mim?"
+    },
+    {
+      "category": "social",
+      "title": {
+        "pt": "Cafezinho",
+        "en": "The little coffee",
+        "ar": "قهوة الضيافة (cafezinho)"
+      },
+      "body": {
+        "pt": "O cafezinho é um ritual social: café forte, pequeno e doce, oferecido em casa, no trabalho e em lojas. Recusar sem tomar um gole pode soar frio; aceitar abre conversa.",
+        "en": "Cafezinho is a social ritual: strong, small, sweet coffee offered at home, at work and in shops. Refusing without a sip can seem cold; accepting opens conversation.",
+        "ar": "cafezinho طقس اجتماعي: قهوة قوية صغيرة حلوة تُقدَّم في البيت والعمل والمحلات. الرفض دون رشفة قد يبدو جفاءً، والقبول يفتح الحديث."
+      },
+      "phrase": "Quer um cafezinho?"
+    },
+    {
+      "category": "social",
+      "title": {
+        "pt": "Almoço demorado",
+        "en": "The long lunch",
+        "ar": "الغداء الطويل"
+      },
+      "body": {
+        "pt": "O almoço pode durar uma hora ou mais e é parte da vida social. Muitos restaurantes servem 'comida a quilo' ou 'prato do dia'. Não estranhe se a conversa continuar depois de comer.",
+        "en": "Lunch can last an hour or more and is part of social life. Many restaurants serve 'comida a quilo' (by weight) or a 'prato do dia'. Expect conversation to continue after eating.",
+        "ar": "قد يستمر الغداء ساعة أو أكثر وهو جزء من الحياة الاجتماعية. كثير من المطاعم تقدم 'comida a quilo' أو 'prato do dia'. لا تستغرب استمرار الحديث بعد الأكل."
+      },
+      "phrase": "Bora almoçar?"
+    },
+    {
+      "category": "social",
+      "title": {
+        "pt": "Horário brasileiro",
+        "en": "Brazilian timing",
+        "ar": "التوقيت البرازيلي"
+      },
+      "body": {
+        "pt": "Para festas e encontros sociais, chegar 15 a 30 minutos depois do combinado é normal. Para trabalho, entrevistas e consultas médicas, chegue na hora. Contexto manda.",
+        "en": "For parties and social meetups, arriving 15-30 minutes after the agreed time is normal. For work, interviews and medical appointments, arrive on time. Context rules.",
+        "ar": "في الحفلات واللقاءات الاجتماعية، الوصول بعد 15-30 دقيقة أمر طبيعي. أما العمل والمقابلات والمواعيد الطبية فاحضر في الوقت. السياق هو الحكم."
+      },
+      "phrase": "Chego já, tá?"
+    },
+    {
+      "category": "social",
+      "title": {
+        "pt": "Churrasco",
+        "en": "The barbecue",
+        "ar": "الشواء (churrasco)"
+      },
+      "body": {
+        "pt": "Churrasco é encontro de família e amigos, geralmente no fim de semana. Cada um leva algo (carne, bebida, carvão). O anfitrião cuida da grelha; ofereça ajuda.",
+        "en": "Churrasco is a family-and-friends gathering, usually at the weekend. Everyone brings something (meat, drinks, charcoal). The host runs the grill; offer to help.",
+        "ar": "churrasco لقاء عائلي وأصدقاء، عادة في نهاية الأسبوع. كلٌّ يحضر شيئًا (لحمًا، مشروبًا، فحمًا). المضيف يدير الشواية، فاعرض المساعدة."
+      },
+      "phrase": "Traz a carne que eu levo o carvão."
+    },
+    {
+      "category": "culture",
+      "title": {
+        "pt": "Saudade",
+        "en": "Saudade",
+        "ar": "السوداد (saudade)"
+      },
+      "body": {
+        "pt": "Saudade é a mistura de falta, memória e carinho por algo ou alguém distante. Não tem tradução exata. Use 'estou com saudade de...' para pessoas e lugares.",
+        "en": "Saudade blends missing, memory and affection for something or someone far away. It has no exact translation. Use 'estou com saudade de...' for people and places.",
+        "ar": "saudade مزيج من الاشتياق والذكرى والمحبة لشيء أو شخص بعيد. لا ترجمة دقيقة لها. استخدم 'estou com saudade de...' للأشخاص والأماكن."
+      },
+      "phrase": "Estou com saudade de casa."
+    },
+    {
+      "category": "culture",
+      "title": {
+        "pt": "Futebol",
+        "en": "Football",
+        "ar": "كرة القدم"
+      },
+      "body": {
+        "pt": "Futebol é assunto seguro para puxar conversa. Times dividem famílias e bairros. Perguntar 'para qual time você torce?' abre uma conversa longa — evite provocar o time do outro.",
+        "en": "Football is a safe conversation starter. Teams divide families and neighbourhoods. Asking 'para qual time você torce?' opens a long chat — avoid mocking the other person's team.",
+        "ar": "كرة القدم موضوع آمن لبدء الحديث. الفرق تقسم العائلات والأحياء. سؤال 'para qual time você torce?' يفتح حديثًا طويلًا — تجنّب السخرية من فريق الآخر."
+      },
+      "phrase": "Para qual time você torce?"
+    },
+    {
+      "category": "culture",
+      "title": {
+        "pt": "Música e dança",
+        "en": "Music and dance",
+        "ar": "الموسيقى والرقص"
+      },
+      "body": {
+        "pt": "Samba, pagode, forró, axé e funk são gêneros diferentes com públicos diferentes. Em festas, dançar em par é comum; um 'não sei dançar' dito com humor costuma render uma aula.",
+        "en": "Samba, pagode, forró, axé and funk are different genres with different audiences. At parties, partner dancing is common; a good-humoured 'não sei dançar' often earns a lesson.",
+        "ar": "السامبا والبادجي والفورو والآشي والفانك أنواع مختلفة لجماهير مختلفة. في الحفلات يكثر الرقص الثنائي، وعبارة 'não sei dançar' بروح مرحة غالبًا تجلب درسًا."
+      },
+      "phrase": "Vamos dançar?"
+    },
+    {
+      "category": "culture",
+      "title": {
+        "pt": "Almoço de domingo",
+        "en": "Sunday lunch",
+        "ar": "غداء الأحد"
+      },
+      "body": {
+        "pt": "O almoço de domingo em família costuma ser longo, com arroz, feijão, carne e farofa. Aceitar o segundo prato é elogio; dizer 'estou cheio' é educado, mas o anfitrião insiste.",
+        "en": "Sunday family lunch is usually long, with rice, beans, meat and farofa. Accepting seconds is a compliment; saying 'estou cheio' is polite, but the host will insist.",
+        "ar": "غداء الأحد العائلي عادة طويل، مع الأرز والفول واللحم والفاروفا. قبول الطبق الثاني مدح، وقول 'estou cheio' مؤدب لكن المضيف يصرّ."
+      },
+      "phrase": "Tô cheio, obrigado!"
+    }
+  ]
+}

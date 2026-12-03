@@ -20,6 +20,8 @@ import 'quick_capture_sheet.dart';
 import 'listening_lab_screen.dart';
 import 'weak_spots_screen.dart';
 import 'speaking_gym_screen.dart';
+import 'grammar_lab_screen.dart';
+import 'culture_screen.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import 'verb_screen.dart';
@@ -497,6 +499,48 @@ class _HomeScreenState extends State<HomeScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => const SpeakingGymScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.science_outlined,
+                    label: uiText(
+                      lang,
+                      ar: 'مختبر القواعد',
+                      pt: 'Gramática',
+                      other: 'Grammar lab',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const GrammarLabScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.people_outline,
+                    label: uiText(
+                      lang,
+                      ar: 'الثقافة',
+                      pt: 'Cultura',
+                      other: 'Culture',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const CultureScreen(),
                           ),
                         ),
                   ),

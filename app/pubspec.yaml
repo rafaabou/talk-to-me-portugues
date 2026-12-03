@@ -48,6 +48,7 @@ flutter:
     - assets/course/verbs.json
     - assets/street/
     - assets/speech/
+    - assets/culture/
     - assets/audio/
     - assets/fonts/NotoSansPdf-Regular.ttf
     - assets/fonts/NotoSansPdf-Bold.ttf
