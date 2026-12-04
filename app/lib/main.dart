@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:provider/provider.dart';
 import 'screens/main_shell.dart';
 import 'screens/flashcard_screen.dart';
@@ -11,7 +12,17 @@ import 'services/app_state.dart';
 import 'services/progress_service.dart';
 import 'services/ui_text.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // just_audio copies each asset to a cache file and only writes it when the
+  // file is missing, so a clip that was broken in an older build kept playing
+  // the stale copy after an update. Clearing on launch re-extracts from the
+  // APK; it only deletes those copies, never user data.
+  try {
+    await AudioPlayer.clearAssetCache();
+  } catch (_) {
+    // The cache directory does not exist until something has played once.
+  }
   runApp(const PtBrApp());
 }
 

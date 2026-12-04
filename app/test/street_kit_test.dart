@@ -7,11 +7,15 @@ import 'package:talk_to_me_portugues/screens/street_kit_screen.dart';
 import 'package:talk_to_me_portugues/services/app_state.dart';
 import 'package:talk_to_me_portugues/services/street_kit_repository.dart';
 
-Future<void> _open(WidgetTester tester, {bool emergency = false}) async {
+Future<void> _open(
+  WidgetTester tester, {
+  bool emergency = false,
+  Map<String, Object> prefs = const {},
+}) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.0;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues(prefs);
   await tester.runAsync(() async {
     await tester.pumpWidget(
       MultiProvider(
@@ -41,6 +45,24 @@ void main() {
     await _open(tester, emergency: true);
     expect(tester.takeException(), isNull);
     expect(find.byIcon(Icons.volume_up), findsWidgets);
+  });
+
+  testWidgets('emergency cards show the English and Arabic lines', (
+    tester,
+  ) async {
+    await _open(tester, emergency: true);
+    expect(tester.takeException(), isNull);
+    expect(find.text('I need help.'), findsOneWidget);
+    expect(find.text('أحتاج مساعدة.'), findsOneWidget);
+  });
+
+  testWidgets('emergency cards follow the Arabic interface language', (
+    tester,
+  ) async {
+    await _open(tester, emergency: true, prefs: {'ui_lang': 'ar'});
+    expect(tester.takeException(), isNull);
+    expect(find.text('أحتاج مساعدة.'), findsOneWidget);
+    expect(find.text('I need help.'), findsNothing);
   });
 
   test('StreetKit parses categories and separates emergency decks', () {

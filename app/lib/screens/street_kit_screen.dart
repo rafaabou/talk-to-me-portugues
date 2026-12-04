@@ -6,7 +6,6 @@ import '../services/street_cards_service.dart';
 import '../services/street_kit_repository.dart';
 import '../services/ui_text.dart';
 import '../widgets/app_selection_area.dart';
-import '../widgets/audio_button.dart';
 import '../widgets/credit_footer.dart';
 import '../widgets/tri_block.dart';
 
@@ -108,21 +107,11 @@ class _StreetKitScreenState extends State<StreetKitScreen> {
             margin: const EdgeInsets.only(bottom: 12),
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      item.text.pt,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onErrorContainer,
-                      ),
-                    ),
-                  ),
-                  AudioButton(text: item.text.pt, lang: 'pt', uiLang: lang),
-                ],
+              child: TriBlock(
+                item.text,
+                audio: true,
+                large: true,
+                color: Theme.of(context).colorScheme.onErrorContainer,
               ),
             ),
           ),
