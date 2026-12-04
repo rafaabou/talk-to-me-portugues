@@ -38,7 +38,11 @@ jobs:
         run: flutter analyze --fatal-infos
       - name: Unit tests
         working-directory: /workspace/repo/app
-        run: flutter test -j 1
+        run: |
+          # The runner's log uploader times out on long streams; keep the
+          # successful log small and print the tail only on failure.
+          flutter test -j 1 > /tmp/test.log 2>&1 || { tail -100 /tmp/test.log; exit 1; }
+          tail -3 /tmp/test.log
 
   build:
     name: Build Portuguese App (APK)
