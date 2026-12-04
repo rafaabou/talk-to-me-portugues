@@ -59,11 +59,23 @@ jobs:
       - name: Get dependencies
         working-directory: /workspace/repo/app
         run: flutter pub get
+      - name: Create a build keystore
+        # The real release keystore is not in the repository, so CI signs with
+        # a throwaway key of its own. It proves the release build compiles.
+        run: |
+          keytool -genkeypair -v -keystore /tmp/ci-release.keystore \
+            -storepass release123 -keypass release123 -alias release \
+            -keyalg RSA -keysize 2048 -validity 365 \
+            -dname "CN=CI Build, OU=CI, O=CI, L=CI, ST=CI, C=BR"
       - name: Build arm64 release APK
         working-directory: /workspace/repo/app
         env:
           # The runner shares the 5 GB host; a smaller heap keeps Gradle inside it.
           GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx2G
+          RELEASE_KEYSTORE_PATH: /tmp/ci-release.keystore
+          RELEASE_KEYSTORE_PASSWORD: release123
+          RELEASE_KEY_ALIAS: release
+          RELEASE_KEY_PASSWORD: release123
         run: |
           # Keep Gradle's verbose output out of the runner's log stream.
           flutter build apk --release --target-platform android-arm64 > /tmp/build.log 2>&1 || { tail -100 /tmp/build.log; exit 1; }
