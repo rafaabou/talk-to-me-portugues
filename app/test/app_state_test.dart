@@ -1,9 +1,23 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talk_to_me_portugues/services/app_state.dart';
+import 'package:talk_to_me_portugues/services/audio_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('stored speed and repeat reach the audio service on launch', () async {
+    SharedPreferences.setMockInitialValues({'ui_repeat': 10, 'ui_speed': 0.75});
+    AudioService.instance
+      ..repeat = 1
+      ..speed = 1.0;
+    final state = AppState();
+    await Future<void>.delayed(Duration.zero);
+
+    expect(state.repeat, 10);
+    expect(AudioService.instance.repeat, 10);
+    expect(AudioService.instance.speed, 0.75);
+  });
 
   test('immersion mode persists', () async {
     SharedPreferences.setMockInitialValues({});

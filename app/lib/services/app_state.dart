@@ -43,6 +43,10 @@ class AppState extends ChangeNotifier {
     _lang = prefs.getString('ui_lang') ?? 'en';
     _speed = prefs.getDouble('ui_speed') ?? 1.0;
     _repeat = prefs.getInt('ui_repeat') ?? 1;
+    // AudioService starts at 1x once; apply the stored settings on launch too,
+    // otherwise a repeat count of 10 only worked until the app was restarted.
+    AudioService.instance.speed = _speed;
+    AudioService.instance.repeat = _repeat;
     _zoom = prefs.getDouble('ui_zoom') ?? 1.0;
     // The stored key keeps its original name so nobody's saved setting is lost
     // when the switch changed meaning from "all languages" to "English only".

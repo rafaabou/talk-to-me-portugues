@@ -58,8 +58,8 @@ void main() {
     for (final category
         in _json('assets/street/kit.json')['categories'] as List) {
       for (final item in (category as Map)['items'] as List) {
-        final text = (item as Map)['text'];
-        need(text is Map ? text['pt'] : text, 'street kit');
+        // Street items are a flat TriText, not a nested "text" object.
+        need((item as Map)['pt'], 'street kit');
       }
     }
     for (final file

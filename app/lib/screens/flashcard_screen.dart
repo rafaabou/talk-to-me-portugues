@@ -63,11 +63,13 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
   }
 
   Future<void> _load() async {
+    // The flashcard menu and Settings share one repeat count: it is the audio
+    // repeat count, so picking x10 must replay the clip ten times.
+    final repeatCount = context.read<AppState>().repeat;
     final index = await ContentIndexRepository.instance.load();
     final fsrs = await ProgressService.instance.getFsrsCards();
     final due = await ProgressService.instance.getDueFsrsCards();
     final allKeys = fsrs.keys.toSet();
-    final repeatCount = await ProgressService.instance.getRepeatCount();
     // A focused review drills the weakest cards even when they are not due
     // yet; limiting it to due cards hides the card you just failed until
     // tomorrow, so the drill silently became a normal shuffle.
@@ -133,7 +135,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
   }
 
   Future<void> _setRepeatCount(int count) async {
-    await ProgressService.instance.setRepeatCount(count);
+    await context.read<AppState>().setRepeat(count);
     if (!mounted) return;
     setState(() => _repeatCount = count);
   }

@@ -112,10 +112,8 @@ def extra_texts(root, lang):
         yield from key(entry.get('casual'), 'speech.reduction.casual')
     for category in load('street', 'kit.json').get('categories', []):
         for entry in category.get('items', []):
-            text = entry.get('text', {})
-            yield from key(
-                text.get(lang) if isinstance(text, dict) else text, 'street'
-            )
+            # Street items are a flat TriText, not a nested "text" object.
+            yield from key(entry.get('pt'), 'street')
     for path in sorted(glob.glob(os.path.join(app_dir, 'culture', '*.json'))):
         with open(path, encoding='utf-8') as fh:
             data = json.load(fh)

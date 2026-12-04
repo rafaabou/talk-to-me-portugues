@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talk_to_me_portugues/screens/flashcard_screen.dart';
 import 'package:talk_to_me_portugues/services/app_state.dart';
+import 'package:talk_to_me_portugues/services/audio_service.dart';
 import 'package:talk_to_me_portugues/services/content_index.dart';
 import 'package:talk_to_me_portugues/services/fsrs.dart';
 import 'package:talk_to_me_portugues/services/progress_service.dart';
@@ -103,5 +104,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text(word), findsOneWidget);
+  });
+
+  testWidgets('repeat menu drives audio playback and requeues', (tester) async {
+    await _open(tester);
+    await tester.tap(find.byIcon(Icons.replay));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('×10'));
+    await tester.pumpAndSettle();
+
+    expect(AudioService.instance.repeat, 10);
+    expect((await SharedPreferences.getInstance()).getInt('ui_repeat'), 10);
   });
 }

@@ -109,8 +109,8 @@ def extra_items(assets_dir):
         add(entry.get("casual"))
     for category in load("street/kit.json").get("categories", []):
         for entry in category.get("items", []):
-            text = entry.get("text", {})
-            add(text.get("pt") if isinstance(text, dict) else text)
+            # Street items are a flat TriText, not a nested "text" object.
+            add(entry.get("pt"))
     for path in sorted(glob.glob(os.path.join(assets_dir, "culture", "*.json"))):
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
