@@ -61,6 +61,9 @@ jobs:
         run: flutter pub get
       - name: Build arm64 release APK
         working-directory: /workspace/repo/app
+        env:
+          # The runner shares the 5 GB host; a smaller heap keeps Gradle inside it.
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx2G
         run: |
           # Keep Gradle's verbose output out of the runner's log stream.
           flutter build apk --release --target-platform android-arm64 > /tmp/build.log 2>&1 || { tail -100 /tmp/build.log; exit 1; }
