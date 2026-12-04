@@ -13,6 +13,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The Flutter image has no Node, so JavaScript actions (actions/checkout)
+# cannot run inside it; the repository is cloned with git instead.
 jobs:
   validate:
     name: Validate Portuguese App
@@ -20,18 +22,22 @@ jobs:
     timeout-minutes: 30
     container:
       image: ghcr.io/cirruslabs/flutter:3.29.3
-    defaults:
-      run:
-        working-directory: app
+    env:
+      REPO_URL: http://localadmin:${{ secrets.GITHUB_TOKEN }}@forgejo:3000/localadmin/talk-to-me-portugues.git
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        run: git clone --depth 1 "$REPO_URL" /workspace/repo
       - name: Get dependencies
+        working-directory: /workspace/repo/app
         run: flutter pub get
       - name: Format check
+        working-directory: /workspace/repo/app
         run: dart format --set-exit-if-changed --output=none .
       - name: Static analysis
+        working-directory: /workspace/repo/app
         run: flutter analyze --fatal-infos
       - name: Unit tests
+        working-directory: /workspace/repo/app
         run: flutter test -j 1
 
   build:
@@ -41,16 +47,19 @@ jobs:
     timeout-minutes: 60
     container:
       image: ghcr.io/cirruslabs/flutter:3.29.3
-    defaults:
-      run:
-        working-directory: app
+    env:
+      REPO_URL: http://localadmin:${{ secrets.GITHUB_TOKEN }}@forgejo:3000/localadmin/talk-to-me-portugues.git
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        run: git clone --depth 1 "$REPO_URL" /workspace/repo
       - name: Get dependencies
+        working-directory: /workspace/repo/app
         run: flutter pub get
       - name: Build arm64 release APK
+        working-directory: /workspace/repo/app
         run: flutter build apk --release --target-platform android-arm64
       - name: Verify build output
+        working-directory: /workspace/repo/app
         run: |
           ls -l build/app/outputs/flutter-apk/app-release.apk
           SIZE=$(stat -c%s build/app/outputs/flutter-apk/app-release.apk)
