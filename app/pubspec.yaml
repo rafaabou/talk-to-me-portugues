@@ -1,7 +1,7 @@
 name: talk_to_me_portugues
 description: "Talk To Me Português Brasileiro By Mohamed Rafaa Tounekti"
 publish_to: 'none'
-version: 1.10.7+21
+version: 1.10.8+22
 
 environment:
   sdk: ^3.7.2

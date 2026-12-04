@@ -12,12 +12,16 @@ import 'package:talk_to_me_portugues/services/content_index.dart';
 import 'package:talk_to_me_portugues/services/fsrs.dart';
 import 'package:talk_to_me_portugues/services/progress_service.dart';
 
-Future<void> _open(WidgetTester tester, {String? lesson}) async {
+Future<void> _open(
+  WidgetTester tester, {
+  String? lesson,
+  Map<String, Object> prefs = const {},
+}) async {
   // A phone-sized surface: the review card, controls and footer need ~800dp.
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.0;
   addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues(prefs);
   await tester.runAsync(() async {
     await tester.pumpWidget(
       MultiProvider(
@@ -37,6 +41,15 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byType(CircularProgressIndicator), findsNothing);
     expect(find.textContaining('/'), findsWidgets);
+  });
+
+  testWidgets('an Arabic interface localizes the title and repeat tooltip', (
+    tester,
+  ) async {
+    await _open(tester, prefs: {'ui_lang': 'ar'});
+    expect(tester.takeException(), isNull);
+    expect(find.text('بطاقات التعلم'), findsOneWidget);
+    expect(find.text('Tarjetas de Estudio'), findsNothing);
   });
 
   testWidgets('rating a card advances the deck and stores the review', (

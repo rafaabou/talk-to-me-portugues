@@ -106,7 +106,14 @@ class _LessonScreenState extends State<LessonScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('PDF export failed: $e'),
+          content: Text(
+            uiText(
+              context.read<AppState>().lang,
+              ar: 'فشل تصدير PDF: $e',
+              pt: 'Falha ao exportar PDF: $e',
+              other: 'PDF export failed: $e',
+            ),
+          ),
           duration: const Duration(seconds: 3),
         ),
       );
@@ -183,7 +190,15 @@ class _LessonScreenState extends State<LessonScreen> {
         child: Scaffold(
           appBar: AppBar(),
           body: Center(
-            child: Text('Lesson not found', textAlign: TextAlign.center),
+            child: Text(
+              uiText(
+                context.read<AppState>().lang,
+                ar: 'الدرس غير موجود',
+                pt: 'Lição não encontrada',
+                other: 'Lesson not found',
+              ),
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
       );
@@ -197,22 +212,37 @@ class _LessonScreenState extends State<LessonScreen> {
             if (_siblingIndex > 0)
               IconButton(
                 icon: const Icon(Icons.chevron_left),
-                tooltip: 'Previous',
+                tooltip: uiText(
+                  lang,
+                  ar: 'السابق',
+                  pt: 'Anterior',
+                  other: 'Previous',
+                ),
                 onPressed: () => _goTo(_siblings[_siblingIndex - 1]),
               ),
             if (_siblingIndex >= 0 && _siblingIndex < _siblings.length - 1)
               IconButton(
                 icon: const Icon(Icons.chevron_right),
-                tooltip: 'Next',
+                tooltip: uiText(
+                  lang,
+                  ar: 'التالي',
+                  pt: 'Próximo',
+                  other: 'Next',
+                ),
                 onPressed: () => _goTo(_siblings[_siblingIndex + 1]),
               ),
             IconButton(
               icon: const Icon(Icons.check_circle_outline),
-              tooltip: 'Mark complete',
+              tooltip: uiText(
+                lang,
+                ar: 'وضع علامة إكمال',
+                pt: 'Marcar como concluída',
+                other: 'Mark complete',
+              ),
               onPressed: _markComplete,
             ),
             PopupMenuButton<String>(
-              tooltip: 'More',
+              tooltip: uiText(lang, ar: 'المزيد', pt: 'Mais', other: 'More'),
               icon: const Icon(Icons.more_vert),
               onSelected: (value) {
                 switch (value) {

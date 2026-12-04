@@ -279,7 +279,12 @@ class _ExerciseTileState extends State<ExerciseTile> {
                 if (widget.isDone)
                   IconButton(
                     icon: const Icon(Icons.undo),
-                    tooltip: 'Reset',
+                    tooltip: uiText(
+                      lang,
+                      ar: 'إعادة تعيين',
+                      pt: 'Redefinir',
+                      other: 'Reset',
+                    ),
                     onPressed: widget.onToggleDone,
                   ),
               ],

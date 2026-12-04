@@ -220,15 +220,20 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           title: Text(
             uiText(
               lang,
-              ar: 'البطاقات التعليمية',
-              pt: 'Tarjetas de Estudio',
+              ar: 'بطاقات التعلم',
+              pt: 'Cartões de estudo',
               other: 'Flashcards',
             ),
           ),
           actions: [
             PopupMenuButton<int>(
               icon: const Icon(Icons.replay),
-              tooltip: 'Repeat count',
+              tooltip: uiText(
+                lang,
+                ar: 'عدد التكرارات',
+                pt: 'Número de repetições',
+                other: 'Repeat count',
+              ),
               onSelected: _setRepeatCount,
               itemBuilder:
                   (_) =>

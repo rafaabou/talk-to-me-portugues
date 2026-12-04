@@ -233,7 +233,12 @@ class _HomeScreenState extends State<HomeScreen> {
           actions: [
             IconButton(
               icon: const Icon(Icons.ios_share),
-              tooltip: 'Export progress',
+              tooltip: uiText(
+                state.lang,
+                ar: 'تصدير التقدم',
+                pt: 'Exportar progresso',
+                other: 'Export progress',
+              ),
               onPressed: _export,
             ),
             _LangSelector(state: state),

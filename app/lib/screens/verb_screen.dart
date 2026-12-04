@@ -790,7 +790,16 @@ class _VerbQuizScreenState extends State<VerbQuizScreen> {
     if (_finished) {
       return AppSelectionArea(
         child: Scaffold(
-          appBar: AppBar(title: Text('Quiz Result')),
+          appBar: AppBar(
+            title: Text(
+              uiText(
+                lang,
+                ar: 'نتيجة الاختبار',
+                pt: 'Resultado do quiz',
+                other: 'Quiz result',
+              ),
+            ),
+          ),
           body: Column(
             children: [
               Expanded(

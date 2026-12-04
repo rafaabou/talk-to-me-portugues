@@ -152,7 +152,7 @@ class VocabTile extends StatelessWidget {
             isFavorite ? Icons.star : Icons.star_border,
             color: isFavorite ? Colors.amber : null,
           ),
-          tooltip: 'Favorite',
+          tooltip: uiText(lang, ar: 'مفضل', pt: 'Favorito', other: 'Favorite'),
           onPressed: onToggleFavorite,
         ),
       ),

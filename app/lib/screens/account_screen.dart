@@ -352,9 +352,18 @@ class _AccountScreenState extends State<AccountScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _exporting = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Export failed: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              uiText(
+                context.read<AppState>().lang,
+                ar: 'فشل التصدير: $e',
+                pt: 'Falha na exportação: $e',
+                other: 'Export failed: $e',
+              ),
+            ),
+          ),
+        );
       }
     }
   }
@@ -381,9 +390,18 @@ class _AccountScreenState extends State<AccountScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _importing = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Import failed: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              uiText(
+                context.read<AppState>().lang,
+                ar: 'فشل الاستيراد: $e',
+                pt: 'Falha na importação: $e',
+                other: 'Import failed: $e',
+              ),
+            ),
+          ),
+        );
       }
     }
   }
@@ -396,9 +414,18 @@ class _AccountScreenState extends State<AccountScreen> {
       );
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Share failed: $e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              uiText(
+                context.read<AppState>().lang,
+                ar: 'فشلت المشاركة: $e',
+                pt: 'Falha ao compartilhar: $e',
+                other: 'Share failed: $e',
+              ),
+            ),
+          ),
+        );
       }
     }
   }
