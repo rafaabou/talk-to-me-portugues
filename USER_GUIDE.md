@@ -1,6 +1,6 @@
 # User Guide — Talk To Me Portugues Brasileiro
 
-**Version 1.10.3**
+**Version 1.10.11**
 
 Learn Brazilian Portuguese from zero to fluency. 100% offline, trilingual (Portuguese + English + Arabic).
 
@@ -81,7 +81,7 @@ Each level (A1-C2) contains 12 lessons. Each lesson includes:
 | **Reading** | Reading passages in Portuguese with translations |
 | **Speaking** | Listen-and-repeat phrases with progress checkboxes |
 | **Exercises** | Interactive practice (8 types) |
-| **Cultural Tips** | Cultural context about Brazil and Portuguese-speaking countries |
+| **Cultural Tips** | Cultural context about Brazil and Portuguese-speaking countries — every lesson has one |
 | **Notes** | Your personal notes for this lesson |
 
 ### Exercise Types
@@ -93,8 +93,8 @@ Each level (A1-C2) contains 12 lessons. Each lesson includes:
 | **Listening** | Play audio, then select what you heard |
 | **Listening MCQ** | Play audio, then choose the correct translation |
 | **Dictation** | Type what you hear in Portuguese |
-| **Writing** | Translate the given text |
-| **Translation** | Translate between languages |
+| **Writing** | Translate the given text — tap the speaker to hear the English sentence |
+| **Translation** | Translate between languages — tap the speaker to hear the English sentence |
 | **Sentence Reorder** | Drag words into the correct order |
 | **Match Pairs** | Tap Portuguese words, then tap their English matches |
 
