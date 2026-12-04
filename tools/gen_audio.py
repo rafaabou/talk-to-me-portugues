@@ -6,6 +6,7 @@ Reads all lesson JSONs, generates audio for every marked text item.
 Skips items already generated (cache in audio_out_dir).
 """
 import asyncio
+import glob
 import json
 import os
 import subprocess
@@ -16,6 +17,11 @@ VOICES = {
     "pt": "pt-BR-FranciscaNeural",
     "en": "en-US-JennyNeural",
     "ar": "ar-EG-SalmaNeural",
+}
+
+# Display text that must not be read literally (the slash is a separator).
+SPOKEN = {
+    "ahn / éh": "ahn, éh",
 }
 
 
@@ -79,6 +85,49 @@ def verb_items(verbs_file):
     return items
 
 
+def extra_items(assets_dir):
+    """Clips the app plays outside lesson JSON: speech drills, street kit and
+    culture cards. They used to be skipped, so their speaker buttons failed."""
+    items = []
+
+    def add(text):
+        if isinstance(text, str) and text.strip():
+            items.append((f"extra-{len(items)}", text.strip(), "pt"))
+
+    def load(path):
+        full = os.path.join(assets_dir, path)
+        if not os.path.exists(full):
+            return {}
+        with open(full, encoding="utf-8") as fh:
+            return json.load(fh)
+
+    for name, field in (("fillers", "fillers"), ("false_friends", "friends")):
+        for entry in load(f"speech/{name}.json").get(field, []):
+            add(entry.get("pt"))
+    for entry in load("speech/reductions.json").get("reductions", []):
+        add(entry.get("formal"))
+        add(entry.get("casual"))
+    for category in load("street/kit.json").get("categories", []):
+        for entry in category.get("items", []):
+            text = entry.get("text", {})
+            add(text.get("pt") if isinstance(text, dict) else text)
+    for path in sorted(glob.glob(os.path.join(assets_dir, "culture", "*.json"))):
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+
+        def walk(node):
+            if isinstance(node, dict):
+                add(node.get("phrase"))
+                for value in node.values():
+                    walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    walk(value)
+
+        walk(data)
+    return items
+
+
 def opus_from_mp3(mp3_path, out_path):
     subprocess.run(
         ["ffmpeg", "-y", "-i", mp3_path, "-c:a", "libopus", "-b:a", "16k",
@@ -89,7 +138,7 @@ def opus_from_mp3(mp3_path, out_path):
 
 async def synth(edge, text, lang, mp3_path):
     from edge_tts import Communicate
-    communicator = Communicate(text, VOICES[lang])
+    communicator = Communicate(SPOKEN.get(text, text), VOICES[lang])
     await communicator.save(mp3_path)
     return mp3_path
 
@@ -122,6 +171,15 @@ async def main():
             target = os.path.join(audio_out, key)
             if not os.path.exists(target):
                 pending.append((verbs_file, label, text, lang, key, target))
+
+    # Non-lesson content: speech drills, street kit and culture cards.
+    assets_dir = os.path.dirname(os.path.dirname(os.path.abspath(course_dir)))
+    if os.path.isdir(os.path.join(assets_dir, "speech")):
+        for label, text, lang in extra_items(assets_dir):
+            key = audio_key(text, lang)
+            target = os.path.join(audio_out, key)
+            if not os.path.exists(target):
+                pending.append((assets_dir, label, text, lang, key, target))
 
     print(f"Lessons: {len(lesson_files)}  Audio items to generate: {len(pending)}")
 

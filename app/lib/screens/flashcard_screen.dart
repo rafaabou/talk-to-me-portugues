@@ -64,15 +64,19 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
 
   Future<void> _load() async {
     final index = await ContentIndexRepository.instance.load();
+    final fsrs = await ProgressService.instance.getFsrsCards();
     final due = await ProgressService.instance.getDueFsrsCards();
-    final allKeys =
-        (await ProgressService.instance.getFsrsCards()).keys.toSet();
+    final allKeys = fsrs.keys.toSet();
     final repeatCount = await ProgressService.instance.getRepeatCount();
+    // A focused review drills the weakest cards even when they are not due
+    // yet; limiting it to due cards hides the card you just failed until
+    // tomorrow, so the drill silently became a normal shuffle.
     // Ranked order matters for a weak review, so keep the list, not a set.
+    final weakPool = widget.weakestFirst ? fsrs : due;
     final weakOrder =
-        widget.weakestFirst && due.isNotEmpty
+        widget.weakestFirst && weakPool.isNotEmpty
             ? weakestFirstCards(
-              due,
+              weakPool,
               limit: widget.limit,
             ).map((c) => c.key).toList()
             : null;
@@ -89,7 +93,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
       final inSrs = allKeys.contains(key);
       final isDue = due.containsKey(key);
       final isUnseen = !inSrs;
-      if (isDue || isUnseen) {
+      if (weakRank.isNotEmpty || isDue || isUnseen) {
         cards.add(
           _Flashcard(
             VocabWord(v.text.pt, v.ipa, v.text.en, v.text.ar),
@@ -101,7 +105,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     }
     // User-captured street cards live in the same FSRS queue but not in the
     // course content index, so pull their text from local storage.
-    for (final entry in due.entries) {
+    for (final entry in weakPool.entries) {
       if (!entry.key.startsWith(StreetCardsService.idPrefix)) continue;
       if (weakRank.isNotEmpty && !weakRank.containsKey(entry.key)) continue;
       final street = streetById[entry.key];

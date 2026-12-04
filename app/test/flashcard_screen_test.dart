@@ -1,9 +1,13 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talk_to_me_portugues/screens/flashcard_screen.dart';
 import 'package:talk_to_me_portugues/services/app_state.dart';
+import 'package:talk_to_me_portugues/services/content_index.dart';
+import 'package:talk_to_me_portugues/services/fsrs.dart';
 import 'package:talk_to_me_portugues/services/progress_service.dart';
 
 Future<void> _open(WidgetTester tester) async {
@@ -55,5 +59,49 @@ void main() {
       await ProgressService.instance.getFlashcardsReviewed(),
       greaterThan(0),
     );
+  });
+
+  testWidgets('focused review keeps weak cards that are not due yet', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+    late String word;
+    late String key;
+    await tester.runAsync(() async {
+      final index = await ContentIndexRepository.instance.load();
+      word = index.vocab.first.text.pt;
+      key = index.vocab.first.key;
+    });
+    final now = DateTime.now();
+    SharedPreferences.setMockInitialValues({
+      'srs_fsrs': [
+        jsonEncode(
+          FsrsCard(
+            key: key,
+            // Due tomorrow: previously excluded from the focused drill.
+            due: now.add(const Duration(days: 1)),
+            stability: 0.1,
+            difficulty: 5,
+            lastReview: now,
+            reviews: 1,
+            lapses: 1,
+          ).toJson(),
+        ),
+      ],
+    });
+    await tester.runAsync(() async {
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [ChangeNotifierProvider(create: (_) => AppState())],
+          child: const MaterialApp(home: FlashcardScreen(weakestFirst: true)),
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+    });
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text(word), findsOneWidget);
   });
 }
