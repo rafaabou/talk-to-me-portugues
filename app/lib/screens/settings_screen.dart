@@ -140,12 +140,19 @@ class SettingsScreen extends StatelessWidget {
               trailing: DropdownButton<int>(
                 value: state.speakingGoalMinutes,
                 underline: const SizedBox.shrink(),
-                items: const [
-                  DropdownMenuItem(value: 5, child: Text('5 min')),
-                  DropdownMenuItem(value: 10, child: Text('10 min')),
-                  DropdownMenuItem(value: 15, child: Text('15 min')),
-                  DropdownMenuItem(value: 20, child: Text('20 min')),
-                  DropdownMenuItem(value: 30, child: Text('30 min')),
+                items: [
+                  for (final m in [5, 10, 15, 20, 30])
+                    DropdownMenuItem(
+                      value: m,
+                      child: Text(
+                        uiText(
+                          lang,
+                          ar: '$m دقائق',
+                          pt: '$m min',
+                          other: '$m min',
+                        ),
+                      ),
+                    ),
                 ],
                 onChanged: (v) {
                   if (v != null) state.setSpeakingGoalMinutes(v);
