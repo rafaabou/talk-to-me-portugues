@@ -21,10 +21,14 @@ class FlashcardScreen extends StatefulWidget {
   /// Maximum cards in a weak review session.
   final int limit;
 
+  /// Restrict the deck to one lesson's vocabulary, for "practice this lesson".
+  final String? lesson;
+
   const FlashcardScreen({
     super.key,
     this.weakestFirst = false,
     this.limit = 20,
+    this.lesson,
   });
 
   @override
@@ -89,13 +93,16 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     final streetCards = await StreetCardsService.instance.all();
     final streetById = {for (final c in streetCards) c.id: c};
     final cards = <_Flashcard>[];
+    final lessonOnly = widget.lesson != null;
     for (final v in index.vocab) {
       final key = v.key;
+      if (lessonOnly && v.lesson != widget.lesson) continue;
       if (weakRank.isNotEmpty && !weakRank.containsKey(key)) continue;
       final inSrs = allKeys.contains(key);
       final isDue = due.containsKey(key);
       final isUnseen = !inSrs;
-      if (weakRank.isNotEmpty || isDue || isUnseen) {
+      // A lesson review shows every word of that lesson, due or not.
+      if (lessonOnly || weakRank.isNotEmpty || isDue || isUnseen) {
         cards.add(
           _Flashcard(
             VocabWord(v.text.pt, v.ipa, v.text.en, v.text.ar),
@@ -107,18 +114,20 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     }
     // User-captured street cards live in the same FSRS queue but not in the
     // course content index, so pull their text from local storage.
-    for (final entry in weakPool.entries) {
-      if (!entry.key.startsWith(StreetCardsService.idPrefix)) continue;
-      if (weakRank.isNotEmpty && !weakRank.containsKey(entry.key)) continue;
-      final street = streetById[entry.key];
-      if (street == null || street.pt.isEmpty) continue;
-      cards.add(
-        _Flashcard(
-          VocabWord(street.pt, '', street.en, street.ar),
-          entry.key,
-          null,
-        ),
-      );
+    if (!lessonOnly) {
+      for (final entry in weakPool.entries) {
+        if (!entry.key.startsWith(StreetCardsService.idPrefix)) continue;
+        if (weakRank.isNotEmpty && !weakRank.containsKey(entry.key)) continue;
+        final street = streetById[entry.key];
+        if (street == null || street.pt.isEmpty) continue;
+        cards.add(
+          _Flashcard(
+            VocabWord(street.pt, '', street.en, street.ar),
+            entry.key,
+            null,
+          ),
+        );
+      }
     }
     if (weakRank.isNotEmpty) {
       // Weakest first: the ranking from weakestFirstCards is the deck order.

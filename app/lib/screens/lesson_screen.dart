@@ -13,6 +13,7 @@ import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import '../widgets/text_size_sheet.dart';
 import '../services/ui_text.dart';
+import 'flashcard_screen.dart';
 import 'lesson_exercise_tile.dart';
 import 'lesson_search_sheet.dart';
 import 'lesson_sections.dart';
@@ -508,6 +509,25 @@ class _LessonScreenState extends State<LessonScreen> {
               ),
             ),
             const SizedBox(height: 24),
+            OutlinedButton.icon(
+              onPressed:
+                  () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => FlashcardScreen(lesson: lesson.id),
+                    ),
+                  ),
+              icon: const Icon(Icons.style),
+              label: Text(
+                uiText(
+                  lang,
+                  ar: 'راجع كلمات هذا الدرس',
+                  pt: 'Praticar as palavras desta lição',
+                  other: 'Practice this lesson',
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: _markComplete,
               icon: const Icon(Icons.check),

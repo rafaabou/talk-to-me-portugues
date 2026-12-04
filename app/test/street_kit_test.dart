@@ -1,9 +1,47 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:talk_to_me_portugues/models/street_kit.dart';
+import 'package:talk_to_me_portugues/screens/street_kit_screen.dart';
+import 'package:talk_to_me_portugues/services/app_state.dart';
 import 'package:talk_to_me_portugues/services/street_kit_repository.dart';
+
+Future<void> _open(WidgetTester tester, {bool emergency = false}) async {
+  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.devicePixelRatio = 2.0;
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({});
+  await tester.runAsync(() async {
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [ChangeNotifierProvider(create: (_) => AppState())],
+        child: MaterialApp(home: StreetKitScreen(emergencyOnly: emergency)),
+      ),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+  });
+  await tester.pumpAndSettle();
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('street categories and emergency cards offer a speaker', (
+    tester,
+  ) async {
+    await _open(tester);
+    expect(tester.takeException(), isNull);
+    // Every phrase had a save button but no way to hear it; the audio button
+    // must be rendered for the normal street tabs too.
+    expect(find.byIcon(Icons.volume_up), findsWidgets);
+  });
+
+  testWidgets('emergency deck offers a speaker', (tester) async {
+    await _open(tester, emergency: true);
+    expect(tester.takeException(), isNull);
+    expect(find.byIcon(Icons.volume_up), findsWidgets);
+  });
 
   test('StreetKit parses categories and separates emergency decks', () {
     final kit = StreetKit.fromJson({

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +12,7 @@ import 'package:talk_to_me_portugues/services/content_index.dart';
 import 'package:talk_to_me_portugues/services/fsrs.dart';
 import 'package:talk_to_me_portugues/services/progress_service.dart';
 
-Future<void> _open(WidgetTester tester) async {
+Future<void> _open(WidgetTester tester, {String? lesson}) async {
   // A phone-sized surface: the review card, controls and footer need ~800dp.
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.0;
@@ -21,7 +22,7 @@ Future<void> _open(WidgetTester tester) async {
     await tester.pumpWidget(
       MultiProvider(
         providers: [ChangeNotifierProvider(create: (_) => AppState())],
-        child: const MaterialApp(home: FlashcardScreen()),
+        child: MaterialApp(home: FlashcardScreen(lesson: lesson)),
       ),
     );
     // The deck is built from bundled assets plus stored prefs.
@@ -104,6 +105,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.text(word), findsOneWidget);
+  });
+
+  testWidgets('a lesson review shows only that lesson vocabulary', (
+    tester,
+  ) async {
+    await _open(tester, lesson: 'A1-01');
+    // Read the lesson JSON directly: rootBundle inside a testWidgets body
+    // needs runAsync and would hang the fake async zone.
+    final data =
+        jsonDecode(File('assets/course/levels/A1-01.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final total = (data['vocabulary'] as List).length;
+    expect(total, greaterThan(0));
+    expect(find.text('1/$total'), findsOneWidget);
   });
 
   testWidgets('repeat menu drives audio playback and requeues', (tester) async {

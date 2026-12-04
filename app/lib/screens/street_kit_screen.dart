@@ -174,7 +174,9 @@ class _StreetKitScreenState extends State<StreetKitScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child: TriBlock(item.text, compact: true)),
+                Expanded(
+                  child: TriBlock(item.text, compact: true, audio: true),
+                ),
                 IconButton(
                   tooltip: uiText(
                     lang,
