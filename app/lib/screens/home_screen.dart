@@ -455,6 +455,54 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Expanded(
                   child: _QuickAction(
+                    icon: Icons.home_work_outlined,
+                    label: uiText(
+                      lang,
+                      ar: 'كراء غرفة',
+                      pt: 'Alugar',
+                      other: 'Rent a room',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (_) => const StreetKitScreen(
+                                  initialCategoryId: 'rental_call',
+                                ),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.chair_outlined,
+                    label: uiText(
+                      lang,
+                      ar: 'كلمات المنزل',
+                      pt: 'Casa e móveis',
+                      other: 'House words',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder:
+                                (_) => const StreetKitScreen(
+                                  initialCategoryId: 'rental_home',
+                                ),
+                          ),
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
                     icon: Icons.hearing,
                     label: uiText(
                       lang,

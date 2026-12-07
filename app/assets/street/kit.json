@@ -3,142 +3,2003 @@
     {
       "id": "survival_airport",
       "emoji": "✈️",
-      "title": {"pt": "Aeroporto", "en": "Airport", "ar": "المطار"},
+      "title": {
+        "pt": "Aeroporto",
+        "en": "Airport",
+        "ar": "المطار"
+      },
       "items": [
-        {"pt": "Onde fica o check-in?", "en": "Where is check-in?", "ar": "أين مكتب تسجيل الوصول؟", "note": "airport"},
-        {"pt": "Meu voo foi cancelado.", "en": "My flight was cancelled.", "ar": "تم إلغاء رحلتي.", "note": "airport"},
-        {"pt": "Onde pego minha bagagem?", "en": "Where do I collect my luggage?", "ar": "من أين أستلم أمتعتي؟", "note": "airport"},
-        {"pt": "Preciso de um táxi.", "en": "I need a taxi.", "ar": "أحتاج سيارة أجرة.", "note": "airport"},
-        {"pt": "Qual é o portão de embarque?", "en": "What is the boarding gate?", "ar": "ما هي بوابة الصعود؟", "note": "airport"},
-        {"pt": "Estou só com bagagem de mão.", "en": "I only have carry-on luggage.", "ar": "لدي حقيبة يد فقط.", "note": "airport"}
+        {
+          "pt": "Onde fica o check-in?",
+          "en": "Where is check-in?",
+          "ar": "أين مكتب تسجيل الوصول؟",
+          "note": "airport"
+        },
+        {
+          "pt": "Meu voo foi cancelado.",
+          "en": "My flight was cancelled.",
+          "ar": "تم إلغاء رحلتي.",
+          "note": "airport"
+        },
+        {
+          "pt": "Onde pego minha bagagem?",
+          "en": "Where do I collect my luggage?",
+          "ar": "من أين أستلم أمتعتي؟",
+          "note": "airport"
+        },
+        {
+          "pt": "Preciso de um táxi.",
+          "en": "I need a taxi.",
+          "ar": "أحتاج سيارة أجرة.",
+          "note": "airport"
+        },
+        {
+          "pt": "Qual é o portão de embarque?",
+          "en": "What is the boarding gate?",
+          "ar": "ما هي بوابة الصعود؟",
+          "note": "airport"
+        },
+        {
+          "pt": "Estou só com bagagem de mão.",
+          "en": "I only have carry-on luggage.",
+          "ar": "لدي حقيبة يد فقط.",
+          "note": "airport"
+        }
       ]
     },
     {
       "id": "survival_metro",
       "emoji": "🚇",
-      "title": {"pt": "Metrô", "en": "Metro", "ar": "المترو"},
+      "title": {
+        "pt": "Metrô",
+        "en": "Metro",
+        "ar": "المترو"
+      },
       "items": [
-        {"pt": "Onde compro o bilhete?", "en": "Where do I buy a ticket?", "ar": "من أين أشتري التذكرة؟", "note": "metro"},
-        {"pt": "Qual linha vai para a Paulista?", "en": "Which line goes to Paulista?", "ar": "أي خط يذهب إلى باوليستا؟", "note": "metro"},
-        {"pt": "Preciso fazer baldeação?", "en": "Do I need to transfer?", "ar": "هل أحتاج إلى تغيير الخط؟", "note": "metro"},
-        {"pt": "Pode me avisar quando chegar?", "en": "Can you tell me when to get off?", "ar": "هل يمكنك إخباري متى أنزل؟", "note": "metro"},
-        {"pt": "Está muito cheio hoje.", "en": "It's very crowded today.", "ar": "إنه مزدحم جداً اليوم.", "note": "metro"},
-        {"pt": "O metrô fecha à meia-noite.", "en": "The metro closes at midnight.", "ar": "يغلق المترو عند منتصف الليل.", "note": "metro"}
+        {
+          "pt": "Onde compro o bilhete?",
+          "en": "Where do I buy a ticket?",
+          "ar": "من أين أشتري التذكرة؟",
+          "note": "metro"
+        },
+        {
+          "pt": "Qual linha vai para a Paulista?",
+          "en": "Which line goes to Paulista?",
+          "ar": "أي خط يذهب إلى باوليستا؟",
+          "note": "metro"
+        },
+        {
+          "pt": "Preciso fazer baldeação?",
+          "en": "Do I need to transfer?",
+          "ar": "هل أحتاج إلى تغيير الخط؟",
+          "note": "metro"
+        },
+        {
+          "pt": "Pode me avisar quando chegar?",
+          "en": "Can you tell me when to get off?",
+          "ar": "هل يمكنك إخباري متى أنزل؟",
+          "note": "metro"
+        },
+        {
+          "pt": "Está muito cheio hoje.",
+          "en": "It's very crowded today.",
+          "ar": "إنه مزدحم جداً اليوم.",
+          "note": "metro"
+        },
+        {
+          "pt": "O metrô fecha à meia-noite.",
+          "en": "The metro closes at midnight.",
+          "ar": "يغلق المترو عند منتصف الليل.",
+          "note": "metro"
+        }
       ]
     },
     {
       "id": "survival_padaria",
       "emoji": "🥐",
-      "title": {"pt": "Padaria e café", "en": "Bakery & café", "ar": "المخبز والمقهى"},
+      "title": {
+        "pt": "Padaria e café",
+        "en": "Bakery & café",
+        "ar": "المخبز والمقهى"
+      },
       "items": [
-        {"pt": "Um pão na chapa, por favor.", "en": "A grilled bread roll, please.", "ar": "رغيف خبز مشوي، من فضلك.", "note": "padaria"},
-        {"pt": "Vai comer aqui ou é pra viagem?", "en": "Eating in or to go?", "ar": "للأكل هنا أم للخارج؟", "note": "staff question"},
-        {"pt": "Quer que esquente?", "en": "Do you want it warmed?", "ar": "هل تريده ساخناً؟", "note": "staff question"},
-        {"pt": "Um café com leite e um pão de queijo.", "en": "A coffee with milk and a cheese bread.", "ar": "قهوة بالحليب وخبز جبن.", "note": "padaria"},
-        {"pt": "CPF na nota?", "en": "CPF on the receipt?", "ar": "هل تريد رقم CPF على الفاتورة؟", "note": "staff question"},
-        {"pt": "Quanto deu?", "en": "How much is it?", "ar": "كم الحساب؟", "note": "padaria"}
+        {
+          "pt": "Um pão na chapa, por favor.",
+          "en": "A grilled bread roll, please.",
+          "ar": "رغيف خبز مشوي، من فضلك.",
+          "note": "padaria"
+        },
+        {
+          "pt": "Vai comer aqui ou é pra viagem?",
+          "en": "Eating in or to go?",
+          "ar": "للأكل هنا أم للخارج؟",
+          "note": "staff question"
+        },
+        {
+          "pt": "Quer que esquente?",
+          "en": "Do you want it warmed?",
+          "ar": "هل تريده ساخناً؟",
+          "note": "staff question"
+        },
+        {
+          "pt": "Um café com leite e um pão de queijo.",
+          "en": "A coffee with milk and a cheese bread.",
+          "ar": "قهوة بالحليب وخبز جبن.",
+          "note": "padaria"
+        },
+        {
+          "pt": "CPF na nota?",
+          "en": "CPF on the receipt?",
+          "ar": "هل تريد رقم CPF على الفاتورة؟",
+          "note": "staff question"
+        },
+        {
+          "pt": "Quanto deu?",
+          "en": "How much is it?",
+          "ar": "كم الحساب؟",
+          "note": "padaria"
+        }
       ]
     },
     {
       "id": "survival_pharmacy",
       "emoji": "💊",
-      "title": {"pt": "Farmácia", "en": "Pharmacy", "ar": "الصيدلية"},
+      "title": {
+        "pt": "Farmácia",
+        "en": "Pharmacy",
+        "ar": "الصيدلية"
+      },
       "items": [
-        {"pt": "Preciso de algo para dor de cabeça.", "en": "I need something for a headache.", "ar": "أحتاج شيئاً لصداع.", "note": "pharmacy"},
-        {"pt": "Tem algo para alergia?", "en": "Do you have something for allergies?", "ar": "هل لديكم شيء للحساسية؟", "note": "pharmacy"},
-        {"pt": "Sem açúcar, por favor.", "en": "Sugar-free, please.", "ar": "بدون سكر، من فضلك.", "note": "pharmacy"},
-        {"pt": "Isso precisa de receita?", "en": "Does this need a prescription?", "ar": "هل يحتاج هذا إلى وصفة؟", "note": "pharmacy"},
-        {"pt": "Quantas vezes por dia?", "en": "How many times a day?", "ar": "كم مرة في اليوم؟", "note": "pharmacy"},
-        {"pt": "Estou com febre.", "en": "I have a fever.", "ar": "لدي حمى.", "note": "health"}
+        {
+          "pt": "Preciso de algo para dor de cabeça.",
+          "en": "I need something for a headache.",
+          "ar": "أحتاج شيئاً لصداع.",
+          "note": "pharmacy"
+        },
+        {
+          "pt": "Tem algo para alergia?",
+          "en": "Do you have something for allergies?",
+          "ar": "هل لديكم شيء للحساسية؟",
+          "note": "pharmacy"
+        },
+        {
+          "pt": "Sem açúcar, por favor.",
+          "en": "Sugar-free, please.",
+          "ar": "بدون سكر، من فضلك.",
+          "note": "pharmacy"
+        },
+        {
+          "pt": "Isso precisa de receita?",
+          "en": "Does this need a prescription?",
+          "ar": "هل يحتاج هذا إلى وصفة؟",
+          "note": "pharmacy"
+        },
+        {
+          "pt": "Quantas vezes por dia?",
+          "en": "How many times a day?",
+          "ar": "كم مرة في اليوم؟",
+          "note": "pharmacy"
+        },
+        {
+          "pt": "Estou com febre.",
+          "en": "I have a fever.",
+          "ar": "لدي حمى.",
+          "note": "health"
+        }
       ]
     },
     {
       "id": "survival_uber",
       "emoji": "🚗",
-      "title": {"pt": "Uber e portaria", "en": "Ride & building", "ar": "التوصيل والبوابة"},
+      "title": {
+        "pt": "Uber e portaria",
+        "en": "Ride & building",
+        "ar": "التوصيل والبوابة"
+      },
       "items": [
-        {"pt": "Você está no portão principal?", "en": "Are you at the main gate?", "ar": "هل أنت عند البوابة الرئيسية؟", "note": "ride"},
-        {"pt": "Estou na portaria do prédio.", "en": "I'm at the building entrance.", "ar": "أنا عند مدخل المبنى.", "note": "ride"},
-        {"pt": "Pode me esperar dois minutos?", "en": "Can you wait two minutes?", "ar": "هل يمكنك الانتظار دقيقتين؟", "note": "ride"},
-        {"pt": "O trânsito está parado.", "en": "Traffic is stopped.", "ar": "المرور متوقف.", "note": "ride"},
-        {"pt": "Vou descer aqui.", "en": "I'll get off here.", "ar": "سأنزل هنا.", "note": "ride"},
-        {"pt": "Aceita cartão?", "en": "Do you take cards?", "ar": "هل تقبل البطاقة؟", "note": "ride"}
+        {
+          "pt": "Você está no portão principal?",
+          "en": "Are you at the main gate?",
+          "ar": "هل أنت عند البوابة الرئيسية؟",
+          "note": "ride"
+        },
+        {
+          "pt": "Estou na portaria do prédio.",
+          "en": "I'm at the building entrance.",
+          "ar": "أنا عند مدخل المبنى.",
+          "note": "ride"
+        },
+        {
+          "pt": "Pode me esperar dois minutos?",
+          "en": "Can you wait two minutes?",
+          "ar": "هل يمكنك الانتظار دقيقتين؟",
+          "note": "ride"
+        },
+        {
+          "pt": "O trânsito está parado.",
+          "en": "Traffic is stopped.",
+          "ar": "المرور متوقف.",
+          "note": "ride"
+        },
+        {
+          "pt": "Vou descer aqui.",
+          "en": "I'll get off here.",
+          "ar": "سأنزل هنا.",
+          "note": "ride"
+        },
+        {
+          "pt": "Aceita cartão?",
+          "en": "Do you take cards?",
+          "ar": "هل تقبل البطاقة؟",
+          "note": "ride"
+        }
       ]
     },
     {
       "id": "emergency",
       "emoji": "🚨",
       "emergency": true,
-      "title": {"pt": "Emergência", "en": "Emergency", "ar": "طوارئ"},
+      "title": {
+        "pt": "Emergência",
+        "en": "Emergency",
+        "ar": "طوارئ"
+      },
       "items": [
-        {"pt": "Preciso de ajuda.", "en": "I need help.", "ar": "أحتاج مساعدة.", "note": "emergency"},
-        {"pt": "Chame uma ambulância.", "en": "Call an ambulance.", "ar": "اتصل بالإسعاف.", "note": "emergency"},
-        {"pt": "Onde fica o hospital mais próximo?", "en": "Where is the nearest hospital?", "ar": "أين أقرب مستشفى؟", "note": "emergency"},
-        {"pt": "Sou alérgico a penicilina.", "en": "I'm allergic to penicillin.", "ar": "لدي حساسية من البنسلين.", "note": "health"},
-        {"pt": "Perdi meu passaporte.", "en": "I lost my passport.", "ar": "فقدت جواز سفري.", "note": "emergency"},
-        {"pt": "Perdi meu celular.", "en": "I lost my phone.", "ar": "فقدت هاتفي.", "note": "emergency"},
-        {"pt": "Preciso ir à delegacia.", "en": "I need to go to the police station.", "ar": "أحتاج الذهاب إلى مركز الشرطة.", "note": "emergency"},
-        {"pt": "Não falo português bem.", "en": "I don't speak Portuguese well.", "ar": "لا أتحدث البرتغالية جيداً.", "note": "emergency"}
+        {
+          "pt": "Preciso de ajuda.",
+          "en": "I need help.",
+          "ar": "أحتاج مساعدة.",
+          "note": "emergency"
+        },
+        {
+          "pt": "Chame uma ambulância.",
+          "en": "Call an ambulance.",
+          "ar": "اتصل بالإسعاف.",
+          "note": "emergency"
+        },
+        {
+          "pt": "Onde fica o hospital mais próximo?",
+          "en": "Where is the nearest hospital?",
+          "ar": "أين أقرب مستشفى؟",
+          "note": "emergency"
+        },
+        {
+          "pt": "Sou alérgico a penicilina.",
+          "en": "I'm allergic to penicillin.",
+          "ar": "لدي حساسية من البنسلين.",
+          "note": "health"
+        },
+        {
+          "pt": "Perdi meu passaporte.",
+          "en": "I lost my passport.",
+          "ar": "فقدت جواز سفري.",
+          "note": "emergency"
+        },
+        {
+          "pt": "Perdi meu celular.",
+          "en": "I lost my phone.",
+          "ar": "فقدت هاتفي.",
+          "note": "emergency"
+        },
+        {
+          "pt": "Preciso ir à delegacia.",
+          "en": "I need to go to the police station.",
+          "ar": "أحتاج الذهاب إلى مركز الشرطة.",
+          "note": "emergency"
+        },
+        {
+          "pt": "Não falo português bem.",
+          "en": "I don't speak Portuguese well.",
+          "ar": "لا أتحدث البرتغالية جيداً.",
+          "note": "emergency"
+        }
       ]
     },
     {
       "id": "bureaucracy",
       "emoji": "🏦",
-      "title": {"pt": "Burocracia do dia a dia", "en": "Daily bureaucracy", "ar": "البيروقراطية اليومية"},
+      "title": {
+        "pt": "Burocracia do dia a dia",
+        "en": "Daily bureaucracy",
+        "ar": "البيروقراطية اليومية"
+      },
       "items": [
-        {"pt": "Vou pagar no Pix.", "en": "I'll pay with Pix.", "ar": "سأدفع عبر بيكس.", "note": "payment"},
-        {"pt": "Crédito ou débito?", "en": "Credit or debit?", "ar": "بطاقة ائتمان أم خصم؟", "note": "staff question"},
-        {"pt": "Pode colocar meu CPF na nota?", "en": "Can you put my CPF on the receipt?", "ar": "هل يمكنك وضع رقم CPF على الفاتورة؟", "note": "payment"},
-        {"pt": "O boleto vence amanhã.", "en": "The boleto is due tomorrow.", "ar": "الفاتورة مستحقة غداً.", "note": "payment"},
-        {"pt": "O aluguel inclui condomínio?", "en": "Does the rent include the building fee?", "ar": "هل يشمل الإيجار رسوم المبنى؟", "note": "housing"},
-        {"pt": "Preciso falar com a portaria.", "en": "I need to speak with the doorman.", "ar": "أحتاج التحدث مع حارس البوابة.", "note": "housing"},
-        {"pt": "Qual é o horário de funcionamento?", "en": "What are the opening hours?", "ar": "ما هي ساعات العمل؟", "note": "services"},
-        {"pt": "Pode me dar um comprovante?", "en": "Can you give me a receipt?", "ar": "هل يمكنك إعطائي إيصالاً؟", "note": "payment"}
+        {
+          "pt": "Vou pagar no Pix.",
+          "en": "I'll pay with Pix.",
+          "ar": "سأدفع عبر بيكس.",
+          "note": "payment"
+        },
+        {
+          "pt": "Crédito ou débito?",
+          "en": "Credit or debit?",
+          "ar": "بطاقة ائتمان أم خصم؟",
+          "note": "staff question"
+        },
+        {
+          "pt": "Pode colocar meu CPF na nota?",
+          "en": "Can you put my CPF on the receipt?",
+          "ar": "هل يمكنك وضع رقم CPF على الفاتورة؟",
+          "note": "payment"
+        },
+        {
+          "pt": "O boleto vence amanhã.",
+          "en": "The boleto is due tomorrow.",
+          "ar": "الفاتورة مستحقة غداً.",
+          "note": "payment"
+        },
+        {
+          "pt": "O aluguel inclui condomínio?",
+          "en": "Does the rent include the building fee?",
+          "ar": "هل يشمل الإيجار رسوم المبنى؟",
+          "note": "housing"
+        },
+        {
+          "pt": "Preciso falar com a portaria.",
+          "en": "I need to speak with the doorman.",
+          "ar": "أحتاج التحدث مع حارس البوابة.",
+          "note": "housing"
+        },
+        {
+          "pt": "Qual é o horário de funcionamento?",
+          "en": "What are the opening hours?",
+          "ar": "ما هي ساعات العمل؟",
+          "note": "services"
+        },
+        {
+          "pt": "Pode me dar um comprovante?",
+          "en": "Can you give me a receipt?",
+          "ar": "هل يمكنك إعطائي إيصالاً؟",
+          "note": "payment"
+        }
       ]
     },
     {
       "id": "signs",
       "emoji": "🪧",
-      "title": {"pt": "Placas e avisos", "en": "Signs & notices", "ar": "اللافتات والإشعارات"},
+      "title": {
+        "pt": "Placas e avisos",
+        "en": "Signs & notices",
+        "ar": "اللافتات والإشعارات"
+      },
       "items": [
-        {"pt": "Proibido estacionar", "en": "No parking", "ar": "ممنوع الوقوف", "note": "street sign"},
-        {"pt": "Sujeito a guincho", "en": "Tow-away zone", "ar": "عرضة للسحب", "note": "street sign"},
-        {"pt": "Caixa preferencial", "en": "Priority checkout", "ar": "صندوق ذوي الأولوية", "note": "store sign"},
-        {"pt": "Em obras", "en": "Under construction", "ar": "قيد الإنشاء", "note": "street sign"},
-        {"pt": "Parcelamos em até 12x sem juros", "en": "Up to 12 interest-free installments", "ar": "تقسيط حتى 12 مرة بدون فوائد", "note": "store sign"},
-        {"pt": "Entrada / Saída", "en": "Entrance / Exit", "ar": "مدخل / مخرج", "note": "building sign"},
-        {"pt": "Empurre / Puxe", "en": "Push / Pull", "ar": "ادفع / اسحب", "note": "door sign"},
-        {"pt": "Horário de funcionamento", "en": "Opening hours", "ar": "ساعات العمل", "note": "store sign"}
+        {
+          "pt": "Proibido estacionar",
+          "en": "No parking",
+          "ar": "ممنوع الوقوف",
+          "note": "street sign"
+        },
+        {
+          "pt": "Sujeito a guincho",
+          "en": "Tow-away zone",
+          "ar": "عرضة للسحب",
+          "note": "street sign"
+        },
+        {
+          "pt": "Caixa preferencial",
+          "en": "Priority checkout",
+          "ar": "صندوق ذوي الأولوية",
+          "note": "store sign"
+        },
+        {
+          "pt": "Em obras",
+          "en": "Under construction",
+          "ar": "قيد الإنشاء",
+          "note": "street sign"
+        },
+        {
+          "pt": "Parcelamos em até 12x sem juros",
+          "en": "Up to 12 interest-free installments",
+          "ar": "تقسيط حتى 12 مرة بدون فوائد",
+          "note": "store sign"
+        },
+        {
+          "pt": "Entrada / Saída",
+          "en": "Entrance / Exit",
+          "ar": "مدخل / مخرج",
+          "note": "building sign"
+        },
+        {
+          "pt": "Empurre / Puxe",
+          "en": "Push / Pull",
+          "ar": "ادفع / اسحب",
+          "note": "door sign"
+        },
+        {
+          "pt": "Horário de funcionamento",
+          "en": "Opening hours",
+          "ar": "ساعات العمل",
+          "note": "store sign"
+        }
       ]
     },
     {
       "id": "whatsapp",
       "emoji": "💬",
-      "title": {"pt": "WhatsApp brasileiro", "en": "Brazilian texting", "ar": "رسائل واتساب"},
+      "title": {
+        "pt": "WhatsApp brasileiro",
+        "en": "Brazilian texting",
+        "ar": "رسائل واتساب"
+      },
       "items": [
-        {"pt": "vc", "en": "você — you", "ar": "أنت", "note": "abbreviation"},
-        {"pt": "tb / tbm", "en": "também — also", "ar": "أيضاً", "note": "abbreviation"},
-        {"pt": "pq", "en": "porque — because", "ar": "لأن", "note": "abbreviation"},
-        {"pt": "blz", "en": "beleza — okay/cool", "ar": "تمام", "note": "abbreviation"},
-        {"pt": "fds", "en": "fim de semana — weekend", "ar": "عطلة نهاية الأسبوع", "note": "abbreviation"},
-        {"pt": "msg", "en": "mensagem — message", "ar": "رسالة", "note": "abbreviation"},
-        {"pt": "kkkkk", "en": "laughter", "ar": "ضحك", "note": "texting"},
-        {"pt": "bj", "en": "beijo — kiss", "ar": "قبلة", "note": "texting"}
+        {
+          "pt": "vc",
+          "en": "você — you",
+          "ar": "أنت",
+          "note": "abbreviation"
+        },
+        {
+          "pt": "tb / tbm",
+          "en": "também — also",
+          "ar": "أيضاً",
+          "note": "abbreviation"
+        },
+        {
+          "pt": "pq",
+          "en": "porque — because",
+          "ar": "لأن",
+          "note": "abbreviation"
+        },
+        {
+          "pt": "blz",
+          "en": "beleza — okay/cool",
+          "ar": "تمام",
+          "note": "abbreviation"
+        },
+        {
+          "pt": "fds",
+          "en": "fim de semana — weekend",
+          "ar": "عطلة نهاية الأسبوع",
+          "note": "abbreviation"
+        },
+        {
+          "pt": "msg",
+          "en": "mensagem — message",
+          "ar": "رسالة",
+          "note": "abbreviation"
+        },
+        {
+          "pt": "kkkkk",
+          "en": "laughter",
+          "ar": "ضحك",
+          "note": "texting"
+        },
+        {
+          "pt": "bj",
+          "en": "beijo — kiss",
+          "ar": "قبلة",
+          "note": "texting"
+        }
       ]
     },
     {
       "id": "slang",
       "emoji": "🗣️",
-      "title": {"pt": "Gíria paulistana", "en": "Paulistano slang", "ar": "عامية ساو باولو"},
+      "title": {
+        "pt": "Gíria paulistana",
+        "en": "Paulistano slang",
+        "ar": "عامية ساو باولو"
+      },
       "items": [
-        {"pt": "mano", "en": "bro / dude", "ar": "يا صاحبي", "note": "slang"},
-        {"pt": "da hora", "en": "cool", "ar": "رائع", "note": "slang"},
-        {"pt": "trampo", "en": "job / work", "ar": "عمل", "note": "slang"},
-        {"pt": "rolê", "en": "outing / hangout", "ar": "نزهة", "note": "slang"},
-        {"pt": "bora", "en": "let's go", "ar": "هيا بنا", "note": "slang"},
-        {"pt": "perrengue", "en": "tough situation", "ar": "موقف صعب", "note": "slang"},
-        {"pt": "meu", "en": "man / dude (Paulistano)", "ar": "يا رجل", "note": "slang"},
-        {"pt": "massa", "en": "cool", "ar": "رائع", "note": "slang"}
+        {
+          "pt": "mano",
+          "en": "bro / dude",
+          "ar": "يا صاحبي",
+          "note": "slang"
+        },
+        {
+          "pt": "da hora",
+          "en": "cool",
+          "ar": "رائع",
+          "note": "slang"
+        },
+        {
+          "pt": "trampo",
+          "en": "job / work",
+          "ar": "عمل",
+          "note": "slang"
+        },
+        {
+          "pt": "rolê",
+          "en": "outing / hangout",
+          "ar": "نزهة",
+          "note": "slang"
+        },
+        {
+          "pt": "bora",
+          "en": "let's go",
+          "ar": "هيا بنا",
+          "note": "slang"
+        },
+        {
+          "pt": "perrengue",
+          "en": "tough situation",
+          "ar": "موقف صعب",
+          "note": "slang"
+        },
+        {
+          "pt": "meu",
+          "en": "man / dude (Paulistano)",
+          "ar": "يا رجل",
+          "note": "slang"
+        },
+        {
+          "pt": "massa",
+          "en": "cool",
+          "ar": "رائع",
+          "note": "slang"
+        }
+      ]
+    },
+    {
+      "id": "rental_call",
+      "emoji": "💬",
+      "title": {
+        "pt": "Alugar: ligação e zap",
+        "en": "Renting: call & chat",
+        "ar": "الكراء: الهاتف والواتساب"
+      },
+      "items": [
+        {
+          "pt": "Olá, bom dia / boa tarde.",
+          "en": "Hello, good morning / good afternoon.",
+          "ar": "مرحباً، صباح الخير / مساء الخير.",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Estou ligando por causa do anúncio do quarto. Ainda está disponível para alugar?",
+          "en": "I am calling about the room ad. Is it still available for rent?",
+          "ar": "أتصل بخصوص إعلان الغرفة؛ هل لا تزال متوفرة للكراء؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Sou turista estrangeiro e quero alugar um quarto por apenas um mês.",
+          "en": "I am a foreign tourist and I want to rent a room for just one month.",
+          "ar": "أنا سائح أجنبي وأريد كراء غرفة لمدة شهر واحد فقط.",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Meu orçamento é de 850 reais por mês. Vocês têm quarto nesse valor?",
+          "en": "My budget is 850 reais a month. Do you have a room at that price?",
+          "ar": "ميزانيتي 850 ريالاً في الشهر؛ هل عندكم غرفة بهذا السعر؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Vocês aceitam fazer o cadastro só com o passaporte? Não tenho documentos brasileiros.",
+          "en": "Do you accept registration with just a passport? I do not have Brazilian documents.",
+          "ar": "هل تقبلون التسجيل بجواز السفر فقط؟ لا أملك أوراقاً برازيلية.",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Posso ir ver o quarto hoje? E amanhã?",
+          "en": "Can I come to see the room today? And tomorrow?",
+          "ar": "هل يمكنني رؤية الغرفة اليوم؟ وغداً؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Qual é o endereço exato? Me manda no WhatsApp, por favor.",
+          "en": "What is the exact address? Send it to me on WhatsApp, please.",
+          "ar": "ما العنوان بالضبط؟ أرسله لي على واتساب من فضلك.",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Você tem fotos do quarto? Pode mandar no WhatsApp?",
+          "en": "Do you have photos of the room? Can you send them on WhatsApp?",
+          "ar": "هل لديك صور للغرفة؟ هل يمكنك إرسالها على واتساب؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "O anúncio ainda está ativo?",
+          "en": "Is the ad still active?",
+          "ar": "هل الإعلان ما زال فعّالاً؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Posso falar com o proprietário?",
+          "en": "Can I speak with the owner?",
+          "ar": "هل يمكنني التحدث مع المالك؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Meu WhatsApp é este número. Pode me chamar lá.",
+          "en": "My WhatsApp is this number. You can message me there.",
+          "ar": "رقم واتسابي هو هذا؛ يمكنك مراسلتي عليه.",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Estou no Brasil há pouco tempo.",
+          "en": "I have been in Brazil for a short time.",
+          "ar": "أنا في البرازيل منذ وقت قصير.",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Preciso do quarto a partir do dia primeiro.",
+          "en": "I need the room starting on the first.",
+          "ar": "أحتاج الغرفة ابتداءً من اليوم الأول.",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Qual é o melhor horário para visitar?",
+          "en": "What is the best time to visit?",
+          "ar": "ما أفضل وقت للزيارة؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Posso pagar a primeira semana adiantado?",
+          "en": "Can I pay the first week in advance?",
+          "ar": "هل يمكنني دفع الأسبوع الأول مقدماً؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Tem quarto individual disponível?",
+          "en": "Is an individual room available?",
+          "ar": "هل توجد غرفة فردية متاحة؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Prefiro um quarto individual, não compartilhado.",
+          "en": "I prefer an individual room, not a shared one.",
+          "ar": "أفضّل غرفة فردية، لا مشتركة.",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Você tem quarto para casal?",
+          "en": "Do you have a room for a couple?",
+          "ar": "هل لديكم غرفة لشخصين؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Dá para eu ver o quarto ainda hoje?",
+          "en": "Can I still see the room today?",
+          "ar": "هل ما زال بإمكاني رؤية الغرفة اليوم؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Vou mandar uma mensagem quando chegar perto.",
+          "en": "I will send a message when I am nearby.",
+          "ar": "سأرسل رسالة عندما أقترب.",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Está disponível a partir de quando?",
+          "en": "From when is it available?",
+          "ar": "متى تصبح متاحة؟",
+          "note": "rental_call"
+        },
+        {
+          "pt": "Obrigado pela atenção. Aguardo sua resposta.",
+          "en": "Thank you for your time. I will wait for your reply.",
+          "ar": "شكراً على اهتمامك؛ أنتظر ردّك.",
+          "note": "rental_call"
+        }
+      ]
+    },
+    {
+      "id": "rental_visit",
+      "emoji": "🏠",
+      "title": {
+        "pt": "Alugar: visita e regras",
+        "en": "Renting: viewing & rules",
+        "ar": "الكراء: المعاينة والقواعد"
+      },
+      "items": [
+        {
+          "pt": "Olá, falei com você no telefone. Vim ver o quarto.",
+          "en": "Hello, I spoke with you on the phone. I came to see the room.",
+          "ar": "مرحباً، تحدثت معك على الهاتف؛ جئت لرؤية الغرفة.",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso ver o quarto e o apartamento, por favor?",
+          "en": "Can I see the room and the apartment, please?",
+          "ar": "هل يمكنني رؤية الغرفة والشقة من فضلك؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Qual é o valor final exato?",
+          "en": "What is the exact final price?",
+          "ar": "كم السعر النهائي بالضبط؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Esse valor já inclui luz, água e internet?",
+          "en": "Does that price include electricity, water and internet?",
+          "ar": "هل يشمل هذا السعر الكهرباء والماء والإنترنت؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem caução? Ela é devolvida quando eu sair?",
+          "en": "Is there a deposit? Is it refunded when I leave?",
+          "ar": "هل يوجد تأمين؟ وهل يُسترد عند المغادرة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Consegue fazer um pequeno desconto? Meu orçamento é 850 reais.",
+          "en": "Can you give a small discount? My budget is 850 reais.",
+          "ar": "هل يمكن عمل خصم بسيط؟ ميزانيتي 850 ريالاً.",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso pagar em dinheiro?",
+          "en": "Can I pay in cash?",
+          "ar": "هل يمكنني الدفع نقداً؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O bairro e o prédio são seguros?",
+          "en": "Are the neighborhood and the building safe?",
+          "ar": "هل الحي والمبنى آمنان؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O quarto tem chave própria?",
+          "en": "Does the room have its own key?",
+          "ar": "هل للغرفة مفتاح خاص؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Onde posso guardar meu passaporte e as coisas de valor com segurança?",
+          "en": "Where can I safely keep my passport and valuables?",
+          "ar": "أين يمكنني حفظ جواز سفري وأغراضي الثمينة بأمان؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O Wi-Fi é rápido e pega bem dentro do quarto?",
+          "en": "Is the Wi-Fi fast and does it work well inside the room?",
+          "ar": "هل الإنترنت سريع ويعمل جيداً داخل الغرفة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso usar a cozinha e a máquina de lavar?",
+          "en": "Can I use the kitchen and the washing machine?",
+          "ar": "هل يمكنني استخدام المطبخ والغسالة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Quantas pessoas dividem o banheiro?",
+          "en": "How many people share the bathroom?",
+          "ar": "كم عدد الأشخاص الذين يتشاركون الحمام؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem roupa de cama e travesseiro, ou preciso trazer?",
+          "en": "Are bed sheets and a pillow provided, or do I need to bring them?",
+          "ar": "هل يوجد سرير وملاءات ووسادة، أم يجب أن أحضرها بنفسي؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso entrar e sair a qualquer hora?",
+          "en": "Can I come and go at any time?",
+          "ar": "هل يمكنني الدخول والخروج في أي وقت؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso receber visitas? Até que horas?",
+          "en": "Can I have visitors? Until what time?",
+          "ar": "هل يمكنني استقبال زوار؟ حتى أي ساعة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem regras específicas de limpeza ou para usar a cozinha?",
+          "en": "Are there specific rules for cleaning or using the kitchen?",
+          "ar": "هل توجد قواعد خاصة للتنظيف أو استخدام المطبخ؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O quarto é individual ou compartilhado?",
+          "en": "Is the room private or shared?",
+          "ar": "هل الغرفة فردية أم مشتركة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O banheiro é privativo ou compartilhado?",
+          "en": "Is the bathroom private or shared?",
+          "ar": "هل الحمام خاص أم مشترك؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem suíte?",
+          "en": "Does it have a room with a private bathroom?",
+          "ar": "هل توجد غرفة بحمام داخلي؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O quarto é mobiliado?",
+          "en": "Is the room furnished?",
+          "ar": "هل الغرفة مفروشة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "A cama é de solteiro ou de casal?",
+          "en": "Is the bed single or double?",
+          "ar": "هل السرير فردي أم مزدوج؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem guarda-roupa?",
+          "en": "Is there a wardrobe?",
+          "ar": "هل توجد خزانة ملابس؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem mesa e cadeira?",
+          "en": "Is there a table and chair?",
+          "ar": "هل توجد طاولة وكرسي؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem ar-condicionado ou ventilador?",
+          "en": "Is there air conditioning or a fan?",
+          "ar": "هل يوجد تكييف أو مروحة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem tomada perto da cama?",
+          "en": "Is there a socket near the bed?",
+          "ar": "هل يوجد مقبس قرب السرير؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "A janela tem tela de proteção?",
+          "en": "Does the window have a safety screen?",
+          "ar": "هل النافذة بها شبك حماية؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem varanda?",
+          "en": "Is there a balcony?",
+          "ar": "هل توجد شرفة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Qual é o andar? Tem elevador?",
+          "en": "Which floor is it? Is there a lift?",
+          "ar": "أي طابق؟ هل يوجد مصعد؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O prédio tem portaria 24 horas?",
+          "en": "Does the building have a 24-hour doorman?",
+          "ar": "هل المبنى به استقبال على مدار 24 ساعة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem câmera no prédio?",
+          "en": "Are there cameras in the building?",
+          "ar": "هل توجد كاميرات في المبنى؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O portão tem código?",
+          "en": "Does the gate have a code?",
+          "ar": "هل للبوابة رمز؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "A entrada é independente?",
+          "en": "Is the entrance independent?",
+          "ar": "هل المدخل مستقل؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O aluguel é por mês ou por semana?",
+          "en": "Is the rent monthly or weekly?",
+          "ar": "هل الإيجار شهري أم أسبوعي؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem taxa de limpeza?",
+          "en": "Is there a cleaning fee?",
+          "ar": "هل توجد رسوم تنظيف؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O condomínio está incluso?",
+          "en": "Is the building fee included?",
+          "ar": "هل رسوم المبنى مشمولة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "O IPTU está incluso?",
+          "en": "Is the property tax included?",
+          "ar": "هل ضريبة العقار مشمولة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Aceita PIX?",
+          "en": "Do you accept PIX?",
+          "ar": "هل تقبلون الدفع بـ PIX؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Aceita cartão?",
+          "en": "Do you accept cards?",
+          "ar": "هل تقبلون البطاقة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Preciso pagar alguma taxa de inscrição?",
+          "en": "Do I need to pay a registration fee?",
+          "ar": "هل يجب دفع رسوم تسجيل؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Quantos meses de caução?",
+          "en": "How many months of deposit?",
+          "ar": "كم شهراً للتأمين؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso pagar duas semanas de cada vez?",
+          "en": "Can I pay two weeks at a time?",
+          "ar": "هل يمكنني الدفع كل أسبوعين؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso cozinhar no quarto?",
+          "en": "Can I cook in the room?",
+          "ar": "هل يمكنني الطبخ في الغرفة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem cozinha comunitária?",
+          "en": "Is there a shared kitchen?",
+          "ar": "هل يوجد مطبخ مشترك؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso usar a geladeira?",
+          "en": "Can I use the fridge?",
+          "ar": "هل يمكنني استخدام الثلاجة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso usar a máquina de lavar? Tem custo?",
+          "en": "Can I use the washing machine? Is there a cost?",
+          "ar": "هل يمكنني استخدام الغسالة؟ هل هناك تكلفة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Onde posso secar a roupa? Tem varal?",
+          "en": "Where can I dry my clothes? Is there a clothesline?",
+          "ar": "أين يمكنني تجفيف الملابس؟ هل يوجد حبل غسيل؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem água quente no chuveiro?",
+          "en": "Is there hot water in the shower?",
+          "ar": "هل يوجد ماء ساخن في الحمام؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "A energia é 110 ou 220?",
+          "en": "Is the power 110 or 220?",
+          "ar": "هل الكهرباء 110 أم 220؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem internet por cabo ou só Wi-Fi?",
+          "en": "Is there wired internet or only Wi-Fi?",
+          "ar": "هل يوجد إنترنت سلكي أم واي فاي فقط؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Quantas pessoas moram no apartamento?",
+          "en": "How many people live in the apartment?",
+          "ar": "كم شخصاً يسكن في الشقة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem regra de silêncio? A partir de que horas?",
+          "en": "Is there a quiet rule? From what time?",
+          "ar": "هل توجد قاعدة هدوء؟ من أي ساعة؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Aceita animais?",
+          "en": "Do you accept pets?",
+          "ar": "هل تقبلون الحيوانات؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "É permitido fumar?",
+          "en": "Is smoking allowed?",
+          "ar": "هل التدخين مسموح؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Posso receber correspondência?",
+          "en": "Can I receive mail?",
+          "ar": "هل يمكنني استلام البريد؟",
+          "note": "rental_visit"
+        },
+        {
+          "pt": "Tem chave extra?",
+          "en": "Is there a spare key?",
+          "ar": "هل يوجد مفتاح إضافي؟",
+          "note": "rental_visit"
+        }
+      ]
+    },
+    {
+      "id": "rental_deal",
+      "emoji": "🔑",
+      "title": {
+        "pt": "Alugar: fechar e chegar",
+        "en": "Renting: deal & arrival",
+        "ar": "الكراء: الاتفاق والوصول"
+      },
+      "items": [
+        {
+          "pt": "Gostei do quarto. Quero alugar por um mês.",
+          "en": "I like the room. I want to rent it for one month.",
+          "ar": "أعجبتني الغرفة؛ أريد كراءها لمدة شهر.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Quando posso pegar a chave e entrar?",
+          "en": "When can I get the key and move in?",
+          "ar": "متى يمكنني استلام المفتاح والدخول؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Podemos fazer um recibo ou acordo simples com o valor e as datas de entrada e saída?",
+          "en": "Can we write a receipt or simple agreement with the amount and the move-in and move-out dates?",
+          "ar": "هل يمكننا كتابة إيصال أو اتفاق بسيط بالمبلغ وتاريخي الدخول والخروج؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Muito obrigado pelo seu tempo. Vou pensar e te respondo hoje no WhatsApp.",
+          "en": "Thank you very much for your time. I will think about it and reply today on WhatsApp.",
+          "ar": "شكراً جزيلاً على وقتك؛ سأفكر وأرد عليك اليوم عبر واتساب.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Podemos assinar um contrato de um mês?",
+          "en": "Can we sign a one-month contract?",
+          "ar": "هل يمكننا توقيع عقد لشهر واحد؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "O contrato pode ser em inglês?",
+          "en": "Can the contract be in English?",
+          "ar": "هل يمكن أن يكون العقد بالإنجليزية؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Preciso de fiador? Não tenho fiador no Brasil.",
+          "en": "Do I need a guarantor? I do not have one in Brazil.",
+          "ar": "هل أحتاج كفيلاً؟ لا أملك كفيلاً في البرازيل.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Posso pagar a caução em dinheiro?",
+          "en": "Can I pay the deposit in cash?",
+          "ar": "هل يمكنني دفع التأمين نقداً؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Quando vence o aluguel?",
+          "en": "When is the rent due?",
+          "ar": "متى يستحق دفع الإيجار؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Posso mudar a data de saída?",
+          "en": "Can I change the move-out date?",
+          "ar": "هل يمكنني تغيير تاريخ المغادرة؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Vou avisar com uma semana de antecedência.",
+          "en": "I will give one week of notice.",
+          "ar": "سأخبرك قبل أسبوع.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Posso fazer a mudança no sábado?",
+          "en": "Can I move in on Saturday?",
+          "ar": "هل يمكنني الانتقال يوم السبت؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Me manda o endereço completo e o CEP, por favor.",
+          "en": "Send me the full address and the postcode, please.",
+          "ar": "أرسل لي العنوان الكامل والرمز البريدي من فضلك.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Me manda a localização por WhatsApp.",
+          "en": "Send me the location on WhatsApp.",
+          "ar": "أرسل لي الموقع على واتساب.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Obrigado, vou confirmar hoje à noite.",
+          "en": "Thanks, I will confirm tonight.",
+          "ar": "شكراً، سأؤكد الليلة.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Está combinado. Até amanhã.",
+          "en": "It is settled. See you tomorrow.",
+          "ar": "اتفقنا؛ إلى الغد.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Preciso de um recibo com o valor e as datas.",
+          "en": "I need a receipt with the amount and the dates.",
+          "ar": "أحتاج إيصالاً بالمبلغ والتواريخ.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Onde fica a estação de metrô mais próxima?",
+          "en": "Where is the nearest metro station?",
+          "ar": "أين توجد أقرب محطة مترو؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Estou procurando este endereço. É perto daqui?",
+          "en": "I am looking for this address. Is it near here?",
+          "ar": "أبحث عن هذا العنوان؛ هل هو قريب من هنا؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Por favor, pode me deixar neste número?",
+          "en": "Please, can you drop me at this number?",
+          "ar": "من فضلك، أنزلني عند هذا الرقم.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Como chego de metrô?",
+          "en": "How do I get there by metro?",
+          "ar": "كيف أصل بالمترو؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Qual é a estação mais próxima?",
+          "en": "Which is the nearest station?",
+          "ar": "ما أقرب محطة؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Que ônibus passa por aqui?",
+          "en": "Which bus passes here?",
+          "ar": "أي حافلة تمر من هنا؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Dá para ir a pé?",
+          "en": "Can I walk there?",
+          "ar": "هل يمكن الذهاب مشياً؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Quanto custa um Uber até esse endereço?",
+          "en": "How much is an Uber to this address?",
+          "ar": "كم تكلفة أوبر إلى هذا العنوان؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Pode me deixar na esquina?",
+          "en": "Can you drop me at the corner?",
+          "ar": "هل يمكنك إنزالي عند الزاوية؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Este é o número certo?",
+          "en": "Is this the right number?",
+          "ar": "هل هذا الرقم الصحيح؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Estou na frente do prédio. Toco a campainha?",
+          "en": "I am in front of the building. Shall I ring the bell?",
+          "ar": "أنا أمام المبنى؛ هل أضغط الجرس؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Qual é o nome do prédio?",
+          "en": "What is the name of the building?",
+          "ar": "ما اسم المبنى؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Tem ponto de ônibus perto?",
+          "en": "Is there a bus stop nearby?",
+          "ar": "هل توجد محطة حافلات قريبة؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Tem supermercado e farmácia perto?",
+          "en": "Are there a supermarket and a pharmacy nearby?",
+          "ar": "هل يوجد سوبرماركت وصيدلية قريبة؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Quanto tempo até o centro?",
+          "en": "How long does it take to the centre?",
+          "ar": "كم يستغرق الوصول إلى المركز؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Vim de Uber. Pode abrir o portão?",
+          "en": "I came by Uber. Can you open the gate?",
+          "ar": "جئت بأوبر؛ هل يمكنك فتح البوابة؟",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Meu voo chega amanhã de manhã.",
+          "en": "My flight arrives tomorrow morning.",
+          "ar": "رحلتي تصل صباح الغد.",
+          "note": "rental_deal"
+        },
+        {
+          "pt": "Posso deixar minha mala antes do check-in?",
+          "en": "Can I leave my suitcase before check-in?",
+          "ar": "هل يمكنني ترك حقيبتي قبل تسجيل الوصول؟",
+          "note": "rental_deal"
+        }
+      ]
+    },
+    {
+      "id": "rental_home",
+      "emoji": "🛋️",
+      "title": {
+        "pt": "Casa, quarto e móveis",
+        "en": "House, room & furniture",
+        "ar": "المنزل والغرفة والأثاث"
+      },
+      "items": [
+        {
+          "pt": "casa",
+          "en": "house",
+          "ar": "منزل",
+          "note": "rental_home"
+        },
+        {
+          "pt": "apartamento",
+          "en": "apartment",
+          "ar": "شقة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "kitnet",
+          "en": "small studio flat",
+          "ar": "استوديو صغير مستقل",
+          "note": "rental_home"
+        },
+        {
+          "pt": "quitinete",
+          "en": "small one-room flat",
+          "ar": "شقة صغيرة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "studio",
+          "en": "studio",
+          "ar": "استوديو",
+          "note": "rental_home"
+        },
+        {
+          "pt": "flat",
+          "en": "serviced flat",
+          "ar": "شقة فندقية",
+          "note": "rental_home"
+        },
+        {
+          "pt": "república",
+          "en": "shared student house",
+          "ar": "سكن مشترك للطلاب",
+          "note": "rental_home"
+        },
+        {
+          "pt": "pensão",
+          "en": "boarding house",
+          "ar": "بيت ضيافة بالإيجار",
+          "note": "rental_home"
+        },
+        {
+          "pt": "hostel",
+          "en": "hostel",
+          "ar": "نُزل",
+          "note": "rental_home"
+        },
+        {
+          "pt": "quarto",
+          "en": "room",
+          "ar": "غرفة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "quarto individual",
+          "en": "private room",
+          "ar": "غرفة فردية",
+          "note": "rental_home"
+        },
+        {
+          "pt": "quarto compartilhado",
+          "en": "shared room",
+          "ar": "غرفة مشتركة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "suíte",
+          "en": "room with a private bathroom",
+          "ar": "غرفة بحمام خاص",
+          "note": "rental_home"
+        },
+        {
+          "pt": "vaga de garagem",
+          "en": "parking space",
+          "ar": "موقف سيارة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "área de serviço",
+          "en": "laundry area",
+          "ar": "منطقة الغسيل",
+          "note": "rental_home"
+        },
+        {
+          "pt": "quintal",
+          "en": "backyard",
+          "ar": "فناء خلفي",
+          "note": "rental_home"
+        },
+        {
+          "pt": "sala",
+          "en": "living room",
+          "ar": "غرفة المعيشة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "cozinha",
+          "en": "kitchen",
+          "ar": "مطبخ",
+          "note": "rental_home"
+        },
+        {
+          "pt": "banheiro",
+          "en": "bathroom",
+          "ar": "حمام",
+          "note": "rental_home"
+        },
+        {
+          "pt": "varanda",
+          "en": "balcony",
+          "ar": "شرفة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "terraço",
+          "en": "terrace",
+          "ar": "سطح",
+          "note": "rental_home"
+        },
+        {
+          "pt": "corredor",
+          "en": "hallway",
+          "ar": "ممر",
+          "note": "rental_home"
+        },
+        {
+          "pt": "lavanderia",
+          "en": "laundry room",
+          "ar": "غرفة الغسيل",
+          "note": "rental_home"
+        },
+        {
+          "pt": "garagem",
+          "en": "garage",
+          "ar": "مرآب",
+          "note": "rental_home"
+        },
+        {
+          "pt": "cama de solteiro",
+          "en": "single bed",
+          "ar": "سرير فردي",
+          "note": "rental_home"
+        },
+        {
+          "pt": "cama de casal",
+          "en": "double bed",
+          "ar": "سرير مزدوج",
+          "note": "rental_home"
+        },
+        {
+          "pt": "colchão",
+          "en": "mattress",
+          "ar": "مرتبة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "travesseiro",
+          "en": "pillow",
+          "ar": "وسادة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "lençol",
+          "en": "bedsheet",
+          "ar": "ملاءة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "cobertor",
+          "en": "blanket",
+          "ar": "بطانية",
+          "note": "rental_home"
+        },
+        {
+          "pt": "toalha",
+          "en": "towel",
+          "ar": "منشفة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "guarda-roupa",
+          "en": "wardrobe",
+          "ar": "خزانة ملابس",
+          "note": "rental_home"
+        },
+        {
+          "pt": "armário",
+          "en": "cupboard",
+          "ar": "خزانة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "mesa",
+          "en": "table",
+          "ar": "طاولة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "cadeira",
+          "en": "chair",
+          "ar": "كرسي",
+          "note": "rental_home"
+        },
+        {
+          "pt": "sofá",
+          "en": "sofa",
+          "ar": "أريكة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "cômoda",
+          "en": "chest of drawers",
+          "ar": "خزانة أدراج",
+          "note": "rental_home"
+        },
+        {
+          "pt": "geladeira",
+          "en": "fridge",
+          "ar": "ثلاجة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "fogão",
+          "en": "stove",
+          "ar": "موقد",
+          "note": "rental_home"
+        },
+        {
+          "pt": "forno",
+          "en": "oven",
+          "ar": "فرن",
+          "note": "rental_home"
+        },
+        {
+          "pt": "micro-ondas",
+          "en": "microwave",
+          "ar": "ميكروويف",
+          "note": "rental_home"
+        },
+        {
+          "pt": "pia",
+          "en": "sink",
+          "ar": "حوض",
+          "note": "rental_home"
+        },
+        {
+          "pt": "torneira",
+          "en": "tap",
+          "ar": "صنبور",
+          "note": "rental_home"
+        },
+        {
+          "pt": "chuveiro",
+          "en": "shower",
+          "ar": "دش",
+          "note": "rental_home"
+        },
+        {
+          "pt": "vaso sanitário",
+          "en": "toilet",
+          "ar": "مرحاض",
+          "note": "rental_home"
+        },
+        {
+          "pt": "espelho",
+          "en": "mirror",
+          "ar": "مرآة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "máquina de lavar",
+          "en": "washing machine",
+          "ar": "غسالة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "tanque",
+          "en": "laundry sink",
+          "ar": "حوض غسيل",
+          "note": "rental_home"
+        },
+        {
+          "pt": "varal",
+          "en": "clothesline",
+          "ar": "حبل غسيل",
+          "note": "rental_home"
+        },
+        {
+          "pt": "tomada",
+          "en": "socket",
+          "ar": "مقبس",
+          "note": "rental_home"
+        },
+        {
+          "pt": "lâmpada",
+          "en": "light bulb",
+          "ar": "مصباح",
+          "note": "rental_home"
+        },
+        {
+          "pt": "ventilador",
+          "en": "fan",
+          "ar": "مروحة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "ar-condicionado",
+          "en": "air conditioning",
+          "ar": "تكييف",
+          "note": "rental_home"
+        },
+        {
+          "pt": "aquecedor",
+          "en": "heater",
+          "ar": "مدفأة",
+          "note": "rental_home"
+        },
+        {
+          "pt": "internet",
+          "en": "internet",
+          "ar": "إنترنت",
+          "note": "rental_home"
+        },
+        {
+          "pt": "Wi-Fi",
+          "en": "Wi-Fi",
+          "ar": "واي فاي",
+          "note": "rental_home"
+        },
+        {
+          "pt": "prédio",
+          "en": "building",
+          "ar": "مبنى",
+          "note": "rental_home"
+        },
+        {
+          "pt": "andar",
+          "en": "floor",
+          "ar": "طابق",
+          "note": "rental_home"
+        },
+        {
+          "pt": "térreo",
+          "en": "ground floor",
+          "ar": "الطابق الأرضي",
+          "note": "rental_home"
+        },
+        {
+          "pt": "elevador",
+          "en": "lift",
+          "ar": "مصعد",
+          "note": "rental_home"
+        },
+        {
+          "pt": "escada",
+          "en": "stairs",
+          "ar": "درج",
+          "note": "rental_home"
+        },
+        {
+          "pt": "portão",
+          "en": "gate",
+          "ar": "بوابة",
+          "note": "rental_home"
+        }
+      ]
+    },
+    {
+      "id": "rental_terms",
+      "emoji": "📄",
+      "title": {
+        "pt": "Contrato, dinheiro e bairro",
+        "en": "Contract, money & area",
+        "ar": "العقد والمال والحي"
+      },
+      "items": [
+        {
+          "pt": "aluguel",
+          "en": "rent",
+          "ar": "إيجار",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "condomínio",
+          "en": "building fee",
+          "ar": "رسوم المبنى",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "contas",
+          "en": "utility bills",
+          "ar": "فواتير",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "luz",
+          "en": "electricity",
+          "ar": "كهرباء",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "água",
+          "en": "water",
+          "ar": "ماء",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "gás",
+          "en": "gas",
+          "ar": "غاز",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "IPTU",
+          "en": "property tax",
+          "ar": "ضريبة العقار",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "caução",
+          "en": "deposit",
+          "ar": "تأمين",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "fiador",
+          "en": "guarantor",
+          "ar": "كفيل",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "contrato",
+          "en": "contract",
+          "ar": "عقد",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "recibo",
+          "en": "receipt",
+          "ar": "إيصال",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "comprovante",
+          "en": "proof of payment",
+          "ar": "إثبات دفع",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "PIX",
+          "en": "instant bank transfer",
+          "ar": "تحويل فوري PIX",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "dinheiro",
+          "en": "cash",
+          "ar": "نقد",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "cartão",
+          "en": "card",
+          "ar": "بطاقة",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "desconto",
+          "en": "discount",
+          "ar": "خصم",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "taxa",
+          "en": "fee",
+          "ar": "رسوم",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "multa",
+          "en": "fine",
+          "ar": "غرامة",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "prazo",
+          "en": "term / deadline",
+          "ar": "مدة / موعد",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "mês",
+          "en": "month",
+          "ar": "شهر",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "semana",
+          "en": "week",
+          "ar": "أسبوع",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "diária",
+          "en": "daily rate",
+          "ar": "سعر يومي",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "anúncio",
+          "en": "advertisement",
+          "ar": "إعلان",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "imobiliária",
+          "en": "estate agency",
+          "ar": "مكتب عقارات",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "proprietário",
+          "en": "owner",
+          "ar": "المالك",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "dono",
+          "en": "landlord",
+          "ar": "صاحب المكان",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "inquilino",
+          "en": "tenant",
+          "ar": "مستأجر",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "vizinho",
+          "en": "neighbour",
+          "ar": "جار",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "síndico",
+          "en": "building manager",
+          "ar": "مدير المبنى",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "portaria",
+          "en": "reception desk",
+          "ar": "استقبال المبنى",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "zelador",
+          "en": "caretaker",
+          "ar": "حارس المبنى",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "chave",
+          "en": "key",
+          "ar": "مفتاح",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "fechadura",
+          "en": "lock",
+          "ar": "قفل",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "campainha",
+          "en": "doorbell",
+          "ar": "جرس",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "interfone",
+          "en": "intercom",
+          "ar": "إنتركم",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "mobiliado",
+          "en": "furnished",
+          "ar": "مفروش",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "semimobiliado",
+          "en": "semi-furnished",
+          "ar": "نصف مفروش",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "individual",
+          "en": "individual / private",
+          "ar": "فردي",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "privativo",
+          "en": "private",
+          "ar": "خاص",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "compartilhado",
+          "en": "shared",
+          "ar": "مشترك",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "incluso",
+          "en": "included",
+          "ar": "مشمول",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "disponível",
+          "en": "available",
+          "ar": "متاح",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "vago",
+          "en": "vacant",
+          "ar": "شاغر",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "seguro",
+          "en": "safe",
+          "ar": "آمن",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "tranquilo",
+          "en": "quiet",
+          "ar": "هادئ",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "barulhento",
+          "en": "noisy",
+          "ar": "صاخب",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "limpo",
+          "en": "clean",
+          "ar": "نظيف",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "CEP",
+          "en": "postcode",
+          "ar": "الرمز البريدي",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "endereço",
+          "en": "address",
+          "ar": "عنوان",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "metrô",
+          "en": "metro",
+          "ar": "مترو",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "estação",
+          "en": "station",
+          "ar": "محطة",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "ônibus",
+          "en": "bus",
+          "ar": "حافلة",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "ponto de ônibus",
+          "en": "bus stop",
+          "ar": "موقف حافلات",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "supermercado",
+          "en": "supermarket",
+          "ar": "سوبرماركت",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "farmácia",
+          "en": "pharmacy",
+          "ar": "صيدلية",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "padaria",
+          "en": "bakery",
+          "ar": "مخبز",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "centro",
+          "en": "downtown",
+          "ar": "مركز المدينة",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "bairro",
+          "en": "neighbourhood",
+          "ar": "حي",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "rua",
+          "en": "street",
+          "ar": "شارع",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "avenida",
+          "en": "avenue",
+          "ar": "جادة",
+          "note": "rental_terms"
+        },
+        {
+          "pt": "esquina",
+          "en": "corner",
+          "ar": "زاوية",
+          "note": "rental_terms"
+        }
       ]
     }
   ]

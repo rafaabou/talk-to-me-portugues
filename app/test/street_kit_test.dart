@@ -10,6 +10,7 @@ import 'package:talk_to_me_portugues/services/street_kit_repository.dart';
 Future<void> _open(
   WidgetTester tester, {
   bool emergency = false,
+  String? initialCategoryId,
   Map<String, Object> prefs = const {},
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
@@ -20,7 +21,12 @@ Future<void> _open(
     await tester.pumpWidget(
       MultiProvider(
         providers: [ChangeNotifierProvider(create: (_) => AppState())],
-        child: MaterialApp(home: StreetKitScreen(emergencyOnly: emergency)),
+        child: MaterialApp(
+          home: StreetKitScreen(
+            emergencyOnly: emergency,
+            initialCategoryId: initialCategoryId,
+          ),
+        ),
       ),
     );
     await Future<void>.delayed(const Duration(milliseconds: 400));
@@ -94,16 +100,29 @@ void main() {
     expect(kit.emergencyItems.single.text.pt, 'Preciso de ajuda.');
   });
 
+  testWidgets('rental deck opens on the requested tab', (tester) async {
+    await _open(tester, initialCategoryId: 'rental_call');
+    expect(tester.takeException(), isNull);
+    expect(find.text('Olá, bom dia / boa tarde.'), findsOneWidget);
+  });
+
   test('the bundled street kit loads with usable content', () async {
     final kit = await StreetKitRepository.instance.load();
     expect(kit.categories, isNotEmpty);
     expect(kit.emergencyItems.length, greaterThanOrEqualTo(5));
     expect(kit.byId('survival_padaria'), isNotNull);
     expect(kit.byId('whatsapp'), isNotNull);
+    expect(kit.byId('rental_call'), isNotNull);
+    expect(kit.byId('rental_visit'), isNotNull);
+    expect(kit.byId('rental_deal'), isNotNull);
+    expect(kit.byId('rental_home'), isNotNull);
+    expect(kit.byId('rental_terms'), isNotNull);
     for (final category in kit.categories) {
       expect(category.items, isNotEmpty, reason: category.id);
       for (final item in category.items) {
         expect(item.text.pt.trim(), isNotEmpty, reason: category.id);
+        expect(item.text.en.trim(), isNotEmpty, reason: category.id);
+        expect(item.text.ar.trim(), isNotEmpty, reason: category.id);
       }
     }
   });

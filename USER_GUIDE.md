@@ -1,6 +1,6 @@
 # User Guide — Talk To Me Portugues Brasileiro
 
-**Version 1.10.11**
+**Version 1.10.12**
 
 Learn Brazilian Portuguese from zero to fluency. 100% offline, trilingual (Portuguese + English + Arabic).
 
@@ -52,7 +52,7 @@ The home screen is your dashboard with:
 - **Continue card** — Resume your last lesson with one tap
 - **Progress card** — See how many lessons you've completed and your current streak
 - **Due card** — Words due for review from flashcards
-- **Quick actions** — 6 buttons: Flashcards, Search, Grammar, Favorites, Verbs, Stats
+- **Quick actions** — Flashcards, Search, Grammar, Favorites, Verbs, Stats, Street kit, Emergency, Rent a room, House words, Listening, Weak spots, Speaking, Grammar lab, Culture, Speed round
 - **Bottom Navigation** — 5 tabs: Home, Cards, Verbs, Stats, Account
 - **Quizzes** — One card per level (A1-C2), each with 10 questions
 - **Lessons** — All levels listed with lesson counts and completion status
@@ -63,6 +63,10 @@ The home screen is your dashboard with:
 - **Language** — Switch between English, Arabic, and Portuguese UI
 - **Theme** — Light, Dark, or System
 - **Settings** — Audio speed, repeat count, zoom, export/import, reset
+
+### Renting a room or flat
+
+**Rent a room** opens the rental deck of the street kit. Five tabs cover the whole process: the phone call and WhatsApp messages, viewing the room and the apartment, price, bills, deposit and rules, closing the deal and getting there, and a dictionary of house, room and furniture words. Every line has Portuguese, English and Arabic plus offline audio, so you can show the screen or play the sentence during the conversation.
 
 ---
 
