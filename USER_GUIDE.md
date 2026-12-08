@@ -66,7 +66,7 @@ The home screen is your dashboard with:
 
 ### Renting a room or flat
 
-**Rent a room** opens the rental deck of the street kit. Five tabs cover the whole process: the phone call and WhatsApp messages, viewing the room and the apartment, price, bills, deposit and rules, closing the deal and getting there, and a dictionary of house, room and furniture words. Every line has Portuguese, English and Arabic plus offline audio, so you can show the screen or play the sentence during the conversation.
+The **Street kit** holds the rent-a-room decks. Five tabs cover the whole process: the phone call and WhatsApp messages, viewing the room and the apartment, price, bills, deposit and rules, closing the deal and getting there, and a dictionary of house, room and furniture words. Every line has Portuguese, English and Arabic plus offline audio, so you can show the screen or play the sentence during the conversation.
 
 The **Study kit** (Kit de estudo) puts flashcards, grammar, verbs, listening, speaking and culture into the same Street-kit-style tabs, each with offline audio, save-to-cards and the VLC-style bar.
 
