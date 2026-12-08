@@ -10,6 +10,7 @@ import '../services/home_widget_service.dart';
 import '../services/progress_file_helper.dart' as file_helper;
 import 'lesson_list_screen.dart';
 import 'flashcard_screen.dart';
+import 'study_kit_screen.dart';
 import 'search_screen.dart';
 import 'settings_screen.dart';
 import 'quiz_screen.dart';
@@ -329,6 +330,48 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Expanded(
                   child: _QuickAction(
+                    icon: Icons.inventory_2_outlined,
+                    label: uiText(
+                      lang,
+                      ar: 'حقيبة الدراسة',
+                      pt: 'Kit de estudo',
+                      other: 'Study kit',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const StudyKitScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.map_outlined,
+                    label: uiText(
+                      lang,
+                      ar: 'على الشارع',
+                      pt: 'Na rua',
+                      other: 'Street kit',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const StreetKitScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _QuickAction(
                     icon: Icons.menu_book,
                     label: uiText(
                       lang,
@@ -406,50 +449,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: _QuickAction(
-                    icon: Icons.map_outlined,
-                    label: uiText(
-                      lang,
-                      ar: 'على الشارع',
-                      pt: 'Na rua',
-                      other: 'Street kit',
-                    ),
-                    onTap:
-                        () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const StreetKitScreen(),
-                          ),
-                        ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _QuickAction(
-                    icon: Icons.emergency,
-                    label: uiText(
-                      lang,
-                      ar: 'طوارئ',
-                      pt: 'Emergência',
-                      other: 'Emergency',
-                    ),
-                    onTap:
-                        () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder:
-                                (_) =>
-                                    const StreetKitScreen(emergencyOnly: true),
-                          ),
-                        ),
-                  ),
-                ),
-              ],
-            ),
+
             const SizedBox(height: 12),
             Row(
               children: [

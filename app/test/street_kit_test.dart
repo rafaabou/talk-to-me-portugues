@@ -9,7 +9,6 @@ import 'package:talk_to_me_portugues/services/street_kit_repository.dart';
 
 Future<void> _open(
   WidgetTester tester, {
-  bool emergency = false,
   String? initialCategoryId,
   Map<String, Object> prefs = const {},
 }) async {
@@ -22,10 +21,7 @@ Future<void> _open(
       MultiProvider(
         providers: [ChangeNotifierProvider(create: (_) => AppState())],
         child: MaterialApp(
-          home: StreetKitScreen(
-            emergencyOnly: emergency,
-            initialCategoryId: initialCategoryId,
-          ),
+          home: StreetKitScreen(initialCategoryId: initialCategoryId),
         ),
       ),
     );
@@ -47,25 +43,24 @@ void main() {
     expect(find.byIcon(Icons.volume_up), findsWidgets);
   });
 
-  testWidgets('emergency deck offers a speaker', (tester) async {
-    await _open(tester, emergency: true);
-    expect(tester.takeException(), isNull);
-    expect(find.byIcon(Icons.volume_up), findsWidgets);
-  });
-
-  testWidgets('emergency cards show the English and Arabic lines', (
+  testWidgets('emergency tab shows the English and Arabic lines', (
     tester,
   ) async {
-    await _open(tester, emergency: true);
+    await _open(tester, initialCategoryId: 'emergency');
     expect(tester.takeException(), isNull);
+    expect(find.byIcon(Icons.volume_up), findsWidgets);
     expect(find.text('I need help.'), findsOneWidget);
     expect(find.text('أحتاج مساعدة.'), findsOneWidget);
   });
 
-  testWidgets('emergency cards follow the Arabic interface language', (
+  testWidgets('emergency tab follows the Arabic interface language', (
     tester,
   ) async {
-    await _open(tester, emergency: true, prefs: {'ui_lang': 'ar'});
+    await _open(
+      tester,
+      initialCategoryId: 'emergency',
+      prefs: {'ui_lang': 'ar'},
+    );
     expect(tester.takeException(), isNull);
     expect(find.text('أحتاج مساعدة.'), findsOneWidget);
     expect(find.text('I need help.'), findsNothing);

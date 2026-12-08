@@ -15,17 +15,12 @@ import '../widgets/vlc_player_bar.dart';
 
 /// Offline street/survival decks (features 2, 3, 5, 6, 7, 41, 46, 47).
 ///
-/// One screen serves every deck from [StreetKitRepository]; [emergencyOnly]
-/// renders the red, large-text emergency card view.
+/// One screen serves every deck from [StreetKitRepository], including the
+/// red, large-text emergency tab.
 class StreetKitScreen extends StatefulWidget {
   final String? initialCategoryId;
-  final bool emergencyOnly;
 
-  const StreetKitScreen({
-    super.key,
-    this.initialCategoryId,
-    this.emergencyOnly = false,
-  });
+  const StreetKitScreen({super.key, this.initialCategoryId});
 
   @override
   State<StreetKitScreen> createState() => _StreetKitScreenState();
@@ -46,9 +41,7 @@ class _StreetKitScreenState extends State<StreetKitScreen>
   Future<void> _load() async {
     final kit = await StreetKitRepository.instance.load();
     if (!mounted) return;
-    if (widget.emergencyOnly) {
-      unawaited(_loadDeck(kit.emergencyItems, 0, deckId: 'emergency'));
-    } else if (kit.categories.isNotEmpty) {
+    if (kit.categories.isNotEmpty) {
       final found = kit.categories.indexWhere(
         (c) => c.id == widget.initialCategoryId,
       );
@@ -99,10 +92,6 @@ class _StreetKitScreenState extends State<StreetKitScreen>
     );
   }
 
-  void _playEmergency(List<StreetItem> items, int index) {
-    unawaited(_loadDeck(items, index, deckId: 'emergency', autoplay: true));
-  }
-
   @override
   void dispose() {
     _tabs?.removeListener(_onTabChanged);
@@ -145,21 +134,12 @@ class _StreetKitScreenState extends State<StreetKitScreen>
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            widget.emergencyOnly
-                ? uiText(
-                  lang,
-                  ar: 'طوارئ',
-                  pt: 'Emergência',
-                  other: 'Emergency',
-                )
-                : uiText(lang, ar: 'شارع', pt: 'Na rua', other: 'Street kit'),
+            uiText(lang, ar: 'شارع', pt: 'Na rua', other: 'Street kit'),
           ),
         ),
         body:
             kit == null
                 ? const Center(child: CircularProgressIndicator())
-                : widget.emergencyOnly
-                ? _buildEmergency(kit, lang)
                 : _buildTabs(kit, lang),
         bottomNavigationBar:
             kit == null
@@ -169,31 +149,6 @@ class _StreetKitScreenState extends State<StreetKitScreen>
                   lang: lang,
                 ),
       ),
-    );
-  }
-
-  Widget _buildEmergency(StreetKit kit, String lang) {
-    final items = kit.emergencyItems;
-    return ListView(
-      padding: const EdgeInsets.all(12),
-      children: [
-        for (var i = 0; i < items.length; i++)
-          Card(
-            color: Theme.of(context).colorScheme.errorContainer,
-            margin: const EdgeInsets.only(bottom: 12),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: TriBlock(
-                items[i].text,
-                audio: true,
-                large: true,
-                color: Theme.of(context).colorScheme.onErrorContainer,
-                onPlay: () => _playEmergency(items, i),
-              ),
-            ),
-          ),
-        const CreditFooter(),
-      ],
     );
   }
 
@@ -224,6 +179,29 @@ class _StreetKitScreenState extends State<StreetKitScreen>
   Widget _buildCategory(StreetCategory category, String lang) {
     if (category.items.isEmpty) {
       return const Center(child: Text('—'));
+    }
+    if (category.emergency) {
+      return ListView(
+        padding: const EdgeInsets.all(12),
+        children: [
+          for (var i = 0; i < category.items.length; i++)
+            Card(
+              color: Theme.of(context).colorScheme.errorContainer,
+              margin: const EdgeInsets.only(bottom: 12),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: TriBlock(
+                  category.items[i].text,
+                  audio: true,
+                  large: true,
+                  color: Theme.of(context).colorScheme.onErrorContainer,
+                  onPlay: () => _playItem(category, i),
+                ),
+              ),
+            ),
+          const CreditFooter(),
+        ],
+      );
     }
     return ListView.builder(
       padding: const EdgeInsets.all(12),

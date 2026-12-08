@@ -150,6 +150,7 @@ class PlaylistAudioController extends ChangeNotifier {
         ),
         initialIndex: _index,
         initialPosition: Duration.zero,
+        preload: false,
       );
       await p.setLoopMode(_loopMode);
       await p.setShuffleModeEnabled(_shuffle);
