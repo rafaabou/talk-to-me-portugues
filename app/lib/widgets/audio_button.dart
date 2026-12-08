@@ -16,12 +16,16 @@ class AudioButton extends StatelessWidget {
 
   final bool compact;
 
+  /// Overrides the one-off clip with playlist playback (street kit bar).
+  final VoidCallback? onPressed;
+
   const AudioButton({
     super.key,
     required this.text,
     required this.lang,
     this.uiLang,
     this.compact = false,
+    this.onPressed,
   });
 
   Future<void> _play(BuildContext context) async {
@@ -59,7 +63,7 @@ class AudioButton extends StatelessWidget {
         pt: 'Ouvir',
         other: 'Listen',
       ),
-      onPressed: () => _play(context),
+      onPressed: onPressed ?? () => _play(context),
     );
   }
 }

@@ -41,6 +41,9 @@ class TriBlock extends StatelessWidget {
   final Color? color;
   final String? contentLangOverride;
 
+  /// Replaces the one-off clip with playlist playback (street kit bar).
+  final VoidCallback? onPlay;
+
   const TriBlock(
     this.text, {
     super.key,
@@ -49,6 +52,7 @@ class TriBlock extends StatelessWidget {
     this.large = false,
     this.color,
     this.contentLangOverride,
+    this.onPlay,
   });
 
   String get _contentLang => contentLangOverride ?? contentLang;
@@ -88,7 +92,12 @@ class TriBlock extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (audio) ...[
-          AudioButton(text: primary, lang: content, compact: true),
+          AudioButton(
+            text: primary,
+            lang: content,
+            compact: true,
+            onPressed: onPlay,
+          ),
           const SizedBox(width: 8),
         ],
         Expanded(

@@ -103,7 +103,7 @@ void main() {
   testWidgets('rental deck opens on the requested tab', (tester) async {
     await _open(tester, initialCategoryId: 'rental_call');
     expect(tester.takeException(), isNull);
-    expect(find.text('Olá, bom dia / boa tarde.'), findsOneWidget);
+    expect(find.text('Olá, bom dia / boa tarde.'), findsWidgets);
   });
 
   test('the bundled street kit loads with usable content', () async {

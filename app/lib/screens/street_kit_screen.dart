@@ -1,13 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/street_kit.dart';
 import '../services/app_state.dart';
+import '../services/playlist_audio_controller.dart';
 import '../services/street_cards_service.dart';
 import '../services/street_kit_repository.dart';
 import '../services/ui_text.dart';
 import '../widgets/app_selection_area.dart';
 import '../widgets/credit_footer.dart';
 import '../widgets/tri_block.dart';
+import '../widgets/vlc_player_bar.dart';
 
 /// Offline street/survival decks (features 2, 3, 5, 6, 7, 41, 46, 47).
 ///
@@ -27,8 +31,11 @@ class StreetKitScreen extends StatefulWidget {
   State<StreetKitScreen> createState() => _StreetKitScreenState();
 }
 
-class _StreetKitScreenState extends State<StreetKitScreen> {
+class _StreetKitScreenState extends State<StreetKitScreen>
+    with SingleTickerProviderStateMixin {
   StreetKit? _kit;
+  TabController? _tabs;
+  String? _loadedDeckId;
 
   @override
   void initState() {
@@ -39,7 +46,69 @@ class _StreetKitScreenState extends State<StreetKitScreen> {
   Future<void> _load() async {
     final kit = await StreetKitRepository.instance.load();
     if (!mounted) return;
+    if (widget.emergencyOnly) {
+      unawaited(_loadDeck(kit.emergencyItems, 0, deckId: 'emergency'));
+    } else if (kit.categories.isNotEmpty) {
+      final found = kit.categories.indexWhere(
+        (c) => c.id == widget.initialCategoryId,
+      );
+      final start = found < 0 ? 0 : found;
+      _tabs = TabController(
+        length: kit.categories.length,
+        vsync: this,
+        initialIndex: start,
+      )..addListener(_onTabChanged);
+      unawaited(
+        _loadDeck(
+          kit.categories[start].items,
+          0,
+          deckId: kit.categories[start].id,
+        ),
+      );
+    }
     setState(() => _kit = kit);
+  }
+
+  Future<void> _loadDeck(
+    List<StreetItem> items,
+    int index, {
+    String? deckId,
+    bool autoplay = false,
+  }) async {
+    _loadedDeckId = deckId;
+    await PlaylistAudioController.instance.load(
+      [for (final item in items) PlaylistTrack.pt(item.text.pt)],
+      index: index,
+      autoplay: autoplay,
+    );
+  }
+
+  void _onTabChanged() {
+    final tabs = _tabs;
+    final kit = _kit;
+    if (tabs == null || kit == null || tabs.indexIsChanging) return;
+    final category = kit.categories[tabs.index];
+    if (_loadedDeckId == category.id) return;
+    if (PlaylistAudioController.instance.isPlaying) return;
+    unawaited(_loadDeck(category.items, 0, deckId: category.id));
+  }
+
+  void _playItem(StreetCategory category, int index) {
+    unawaited(
+      _loadDeck(category.items, index, deckId: category.id, autoplay: true),
+    );
+  }
+
+  void _playEmergency(List<StreetItem> items, int index) {
+    unawaited(_loadDeck(items, index, deckId: 'emergency', autoplay: true));
+  }
+
+  @override
+  void dispose() {
+    _tabs?.removeListener(_onTabChanged);
+    _tabs?.dispose();
+    unawaited(PlaylistAudioController.instance.stop());
+    super.dispose();
   }
 
   Future<void> _save(StreetItem item) async {
@@ -92,6 +161,13 @@ class _StreetKitScreenState extends State<StreetKitScreen> {
                 : widget.emergencyOnly
                 ? _buildEmergency(kit, lang)
                 : _buildTabs(kit, lang),
+        bottomNavigationBar:
+            kit == null
+                ? null
+                : VlcPlayerBar(
+                  controller: PlaylistAudioController.instance,
+                  lang: lang,
+                ),
       ),
     );
   }
@@ -101,17 +177,18 @@ class _StreetKitScreenState extends State<StreetKitScreen> {
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
-        for (final item in items)
+        for (var i = 0; i < items.length; i++)
           Card(
             color: Theme.of(context).colorScheme.errorContainer,
             margin: const EdgeInsets.only(bottom: 12),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: TriBlock(
-                item.text,
+                items[i].text,
                 audio: true,
                 large: true,
                 color: Theme.of(context).colorScheme.onErrorContainer,
+                onPlay: () => _playEmergency(items, i),
               ),
             ),
           ),
@@ -122,28 +199,25 @@ class _StreetKitScreenState extends State<StreetKitScreen> {
 
   Widget _buildTabs(StreetKit kit, String lang) {
     final categories = kit.categories;
-    final initialIndex = categories.indexWhere(
-      (c) => c.id == widget.initialCategoryId,
-    );
-    return DefaultTabController(
-      length: categories.length,
-      initialIndex: initialIndex < 0 ? 0 : initialIndex,
-      child: Column(
-        children: [
-          TabBar(
-            isScrollable: true,
-            tabs: [
-              for (final c in categories)
-                Tab(text: '${c.emoji} ${c.title.tr(lang)}'),
-            ],
+    final tabs = _tabs;
+    if (tabs == null) return const SizedBox.shrink();
+    return Column(
+      children: [
+        TabBar(
+          controller: tabs,
+          isScrollable: true,
+          tabs: [
+            for (final c in categories)
+              Tab(text: '${c.emoji} ${c.title.tr(lang)}'),
+          ],
+        ),
+        Expanded(
+          child: TabBarView(
+            controller: tabs,
+            children: [for (final c in categories) _buildCategory(c, lang)],
           ),
-          Expanded(
-            child: TabBarView(
-              children: [for (final c in categories) _buildCategory(c, lang)],
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -164,7 +238,12 @@ class _StreetKitScreenState extends State<StreetKitScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: TriBlock(item.text, compact: true, audio: true),
+                  child: TriBlock(
+                    item.text,
+                    compact: true,
+                    audio: true,
+                    onPlay: () => _playItem(category, i),
+                  ),
                 ),
                 IconButton(
                   tooltip: uiText(
