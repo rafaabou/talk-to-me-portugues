@@ -37,6 +37,10 @@ void main() {
     expect(find.textContaining('1803 frases'), findsOneWidget);
     expect(find.text('Ouvir agora'), findsOneWidget);
     expect(find.text('Bom dia! Vamos aprender o alfabeto.'), findsOneWidget);
+    expect(
+      find.text("Good morning! Let's learn the alphabet."),
+      findsOneWidget,
+    );
     expect(find.text('صباح الخير! دعونا نتعلم الأبجدية.'), findsOneWidget);
 
     // Starting shows the current phrase in a pinned card as well as the list.
@@ -46,6 +50,11 @@ void main() {
     );
     await tester.pump();
     expect(find.text('Bom dia! Vamos aprender o alfabeto.'), findsNWidgets(2));
+    expect(
+      find.text("Good morning! Let's learn the alphabet."),
+      findsNWidgets(3),
+    ); // pinned card + list row + player-bar title (English track playing)
+    expect(find.text('صباح الخير! دعونا نتعلم الأبجدية.'), findsNWidgets(2));
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'A1'));
     await tester.pump();
@@ -53,5 +62,10 @@ void main() {
     expect(find.textContaining('296 frases'), findsOneWidget);
     expect(find.textContaining('1803 frases'), findsNothing);
     expect(find.text('Bom dia! Vamos aprender o alfabeto.'), findsOneWidget);
+    expect(
+      find.text("Good morning! Let's learn the alphabet."),
+      findsOneWidget,
+    );
+    expect(find.text('صباح الخير! دعونا نتعلم الأبجدية.'), findsOneWidget);
   });
 }

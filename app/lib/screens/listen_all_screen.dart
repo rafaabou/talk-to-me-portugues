@@ -133,6 +133,10 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
                                       Theme.of(context).textTheme.titleMedium,
                                 ),
                                 Text(
+                                  now.en,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                                Text(
                                   now.ar,
                                   textDirection: TextDirection.rtl,
                                   style: Theme.of(context).textTheme.bodySmall,
@@ -236,13 +240,17 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
                                   style: Theme.of(context).textTheme.labelSmall,
                                 ),
                                 title: Text(sentence.pt),
-                                subtitle:
-                                    sentence.ar.isEmpty
-                                        ? null
-                                        : Text(
-                                          sentence.ar,
-                                          textDirection: TextDirection.rtl,
-                                        ),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(sentence.en),
+                                    if (sentence.ar.isNotEmpty)
+                                      Text(
+                                        sentence.ar,
+                                        textDirection: TextDirection.rtl,
+                                      ),
+                                  ],
+                                ),
                                 trailing:
                                     isCurrent
                                         ? Icon(
