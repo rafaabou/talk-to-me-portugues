@@ -1,6 +1,6 @@
 # User Guide — Talk To Me Portugues Brasileiro
 
-**Version 1.10.14**
+**Version 1.10.15**
 
 Learn Brazilian Portuguese from zero to fluency. 100% offline, trilingual (Portuguese + English + Arabic).
 
@@ -52,7 +52,7 @@ The home screen is your dashboard with:
 - **Continue card** — Resume your last lesson with one tap
 - **Progress card** — See how many lessons you've completed and your current streak
 - **Due card** — Words due for review from flashcards
-- **Quick actions** — Flashcards, Search, Study kit, Street kit, Grammar, Favorites, Verbs, Stats, Listening, Weak spots, Speaking, Grammar lab, Culture, Speed round
+- **Quick actions** — Flashcards, Search, Study kit, Street kit, Listen all, Grammar, Favorites, Verbs, Stats, Listening, Weak spots, Speaking, Grammar lab, Culture, Speed round
 - **Bottom Navigation** — 5 tabs: Home, Cards, Verbs, Stats, Account
 - **Quizzes** — One card per level (A1-C2), each with 10 questions
 - **Lessons** — All levels listed with lesson counts and completion status
@@ -62,13 +62,15 @@ The home screen is your dashboard with:
 - **Export** — Copy your progress to clipboard
 - **Language** — Switch between English, Arabic, and Portuguese UI
 - **Theme** — Light, Dark, or System
-- **Settings** — Audio speed, repeat count, zoom, export/import, reset
+- **Settings** — Audio speed, repeat count (1, 2, 3, 7 or 10), zoom, export/import, reset
 
 ### Renting a room or flat
 
 The **Street kit** holds the rent-a-room decks. Five tabs cover the whole process: the phone call and WhatsApp messages, viewing the room and the apartment, price, bills, deposit and rules, closing the deal and getting there, and a dictionary of house, room and furniture words. Every line has Portuguese, English and Arabic plus offline audio, so you can show the screen or play the sentence during the conversation.
 
 The **Study kit** (Kit de estudo) puts flashcards, grammar, verbs, listening, speaking and culture into the same Street-kit-style tabs, each with offline audio, save-to-cards and the VLC-style bar.
+
+**Listen all** (Ouvir tudo) plays every sentence of the course with its English translation. Each sentence follows the same pattern: English once, then the Portuguese sentence repeated as many times as the repeat setting (1, 2, 3, 7 or 10), English again at the half-way pass, and English once more at the end. Choose a level (A1–C2) or all levels before starting; the screen shows how many sentences that is. The repeat count lives in Settings.
 
 The VLC-style bar at the bottom plays the deck as a playlist: tap any speaker to start at that phrase, then use play/pause, stop (rewinds the phrase), previous/next, repeat (off, whole deck, or one phrase forever), shuffle, the seek bar with elapsed/total time, and the volume slider with mute.
 

@@ -38,4 +38,32 @@ void main() {
     expect(find.text('0:00'), findsNWidgets(2));
     expect(find.textContaining('Estou ligando'), findsOneWidget);
   });
+
+  testWidgets('hides repeat and shuffle when asked', (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final controller = PlaylistAudioController();
+    await controller.load([PlaylistTrack.pt('Olá')]);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          bottomNavigationBar: VlcPlayerBar(
+            controller: controller,
+            lang: 'en',
+            showRepeat: false,
+            showShuffle: false,
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.byIcon(Icons.repeat), findsNothing);
+    expect(find.byIcon(Icons.shuffle), findsNothing);
+    expect(find.byIcon(Icons.play_arrow), findsOneWidget);
+    expect(find.byIcon(Icons.skip_next), findsOneWidget);
+  });
 }

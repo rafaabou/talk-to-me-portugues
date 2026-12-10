@@ -11,6 +11,7 @@ import '../services/progress_file_helper.dart' as file_helper;
 import 'lesson_list_screen.dart';
 import 'flashcard_screen.dart';
 import 'study_kit_screen.dart';
+import 'listen_all_screen.dart';
 import 'search_screen.dart';
 import 'settings_screen.dart';
 import 'quiz_screen.dart';
@@ -361,6 +362,25 @@ class _HomeScreenState extends State<HomeScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => const StreetKitScreen(),
+                          ),
+                        ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _QuickAction(
+                    icon: Icons.headphones,
+                    label: uiText(
+                      lang,
+                      ar: 'استمع للكل',
+                      pt: 'Ouvir tudo',
+                      other: 'Listen all',
+                    ),
+                    onTap:
+                        () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ListenAllScreen(),
                           ),
                         ),
                   ),

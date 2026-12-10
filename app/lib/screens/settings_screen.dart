@@ -300,6 +300,7 @@ class SettingsScreen extends StatelessWidget {
                 underline: const SizedBox.shrink(),
                 items: const [
                   DropdownMenuItem(value: 1, child: Text('1×')),
+                  DropdownMenuItem(value: 2, child: Text('2×')),
                   DropdownMenuItem(value: 3, child: Text('3×')),
                   DropdownMenuItem(value: 7, child: Text('7×')),
                   DropdownMenuItem(value: 10, child: Text('10×')),

@@ -1,7 +1,7 @@
 name: talk_to_me_portugues
 description: "Talk To Me Português Brasileiro By Mohamed Rafaa Tounekti"
 publish_to: 'none'
-version: 1.10.14+28
+version: 1.10.15+29
 
 environment:
   sdk: ^3.7.2
@@ -47,6 +47,7 @@ flutter:
     - assets/course/index.json
     - assets/course/verbs.json
     - assets/street/
+    - assets/listening/
     - assets/speech/
     - assets/culture/
     - assets/audio/

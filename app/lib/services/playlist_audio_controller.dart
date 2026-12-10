@@ -16,6 +16,11 @@ class PlaylistTrack {
     title: text,
     asset: 'assets/audio/${AudioService.audioKey(text, 'pt')}',
   );
+
+  factory PlaylistTrack.en(String text) => PlaylistTrack(
+    title: text,
+    asset: 'assets/audio/${AudioService.audioKey(text, 'en')}',
+  );
 }
 
 enum RepeatMode { off, all, one }
@@ -259,6 +264,17 @@ class PlaylistAudioController extends ChangeNotifier {
   void toggleShuffle() {
     _shuffle = !_shuffle;
     unawaited(_player?.setShuffleModeEnabled(_shuffle) ?? Future<void>.value());
+    notifyListeners();
+  }
+
+  /// Forces plain, in-order, no-loop playback. The sentence-listening screen
+  /// uses this so a repeat or shuffle left over from a deck cannot reorder or
+  /// loop the listening pattern.
+  void resetModes() {
+    _repeat = RepeatMode.off;
+    _shuffle = false;
+    unawaited(_player?.setLoopMode(_loopMode) ?? Future<void>.value());
+    unawaited(_player?.setShuffleModeEnabled(false) ?? Future<void>.value());
     notifyListeners();
   }
 

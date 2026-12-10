@@ -8,7 +8,18 @@ class VlcPlayerBar extends StatelessWidget {
   final PlaylistAudioController controller;
   final String lang;
 
-  const VlcPlayerBar({super.key, required this.controller, required this.lang});
+  /// The sentence-listening mode has its own repeat pattern; looping one clip
+  /// or shuffling would break it, so it hides both controls.
+  final bool showRepeat;
+  final bool showShuffle;
+
+  const VlcPlayerBar({
+    super.key,
+    required this.controller,
+    required this.lang,
+    this.showRepeat = true,
+    this.showShuffle = true,
+  });
 
   static const Color _vlcOrange = Color(0xFFFF8800);
 
@@ -41,51 +52,53 @@ class VlcPlayerBar extends StatelessWidget {
                           style: Theme.of(context).textTheme.labelLarge,
                         ),
                       ),
-                      _compactIcon(
-                        icon:
-                            controller.repeat == RepeatMode.one
-                                ? Icons.repeat_one
-                                : Icons.repeat,
-                        color:
-                            controller.repeat == RepeatMode.off
-                                ? scheme.onSurfaceVariant
-                                : scheme.primary,
-                        tooltip: switch (controller.repeat) {
-                          RepeatMode.off => uiText(
-                            lang,
-                            ar: 'تكرار متوقف',
-                            pt: 'Repetição desligada',
-                            other: 'Repeat off',
-                          ),
-                          RepeatMode.all => uiText(
-                            lang,
-                            ar: 'تكرار القائمة',
-                            pt: 'Repetir a lista',
-                            other: 'Repeat deck',
-                          ),
-                          RepeatMode.one => uiText(
-                            lang,
-                            ar: 'تكرار هذه العبارة',
-                            pt: 'Repetir esta frase',
-                            other: 'Repeat this phrase',
-                          ),
-                        },
-                        onPressed: controller.cycleRepeat,
-                      ),
-                      _compactIcon(
-                        icon: Icons.shuffle,
-                        color:
-                            controller.shuffle
-                                ? scheme.primary
-                                : scheme.onSurfaceVariant,
-                        tooltip: uiText(
-                          lang,
-                          ar: 'ترتيب عشوائي',
-                          pt: 'Aleatório',
-                          other: 'Shuffle',
+                      if (showRepeat)
+                        _compactIcon(
+                          icon:
+                              controller.repeat == RepeatMode.one
+                                  ? Icons.repeat_one
+                                  : Icons.repeat,
+                          color:
+                              controller.repeat == RepeatMode.off
+                                  ? scheme.onSurfaceVariant
+                                  : scheme.primary,
+                          tooltip: switch (controller.repeat) {
+                            RepeatMode.off => uiText(
+                              lang,
+                              ar: 'تكرار متوقف',
+                              pt: 'Repetição desligada',
+                              other: 'Repeat off',
+                            ),
+                            RepeatMode.all => uiText(
+                              lang,
+                              ar: 'تكرار القائمة',
+                              pt: 'Repetir a lista',
+                              other: 'Repeat deck',
+                            ),
+                            RepeatMode.one => uiText(
+                              lang,
+                              ar: 'تكرار هذه العبارة',
+                              pt: 'Repetir esta frase',
+                              other: 'Repeat this phrase',
+                            ),
+                          },
+                          onPressed: controller.cycleRepeat,
                         ),
-                        onPressed: controller.toggleShuffle,
-                      ),
+                      if (showShuffle)
+                        _compactIcon(
+                          icon: Icons.shuffle,
+                          color:
+                              controller.shuffle
+                                  ? scheme.primary
+                                  : scheme.onSurfaceVariant,
+                          tooltip: uiText(
+                            lang,
+                            ar: 'ترتيب عشوائي',
+                            pt: 'Aleatório',
+                            other: 'Shuffle',
+                          ),
+                          onPressed: controller.toggleShuffle,
+                        ),
                     ],
                   ),
                   Row(
