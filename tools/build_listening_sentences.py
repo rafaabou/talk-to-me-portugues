@@ -52,13 +52,16 @@ def collect():
         for item in chunks:
             pt = (item.get("pt") or "").strip()
             en = (item.get("en") or "").strip()
+            ar = (item.get("ar") or "").strip()
             if not pt or not en:
                 continue
             key = (pt, en)
             if key in seen:
                 continue
             seen.add(key)
-            rows.append({"level": level, "lesson": lesson_id, "pt": pt, "en": en})
+            rows.append(
+                {"level": level, "lesson": lesson_id, "pt": pt, "en": en, "ar": ar}
+            )
     return rows
 
 

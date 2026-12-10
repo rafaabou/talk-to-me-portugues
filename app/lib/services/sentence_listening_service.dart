@@ -10,12 +10,14 @@ class SentencePair {
   final String lesson;
   final String pt;
   final String en;
+  final String ar;
 
   const SentencePair({
     required this.level,
     required this.lesson,
     required this.pt,
     required this.en,
+    this.ar = '',
   });
 
   factory SentencePair.fromJson(Map<String, dynamic> json) => SentencePair(
@@ -23,6 +25,7 @@ class SentencePair {
     lesson: json['lesson'] ?? '',
     pt: json['pt'] ?? '',
     en: json['en'] ?? '',
+    ar: json['ar'] ?? '',
   );
 }
 
@@ -67,14 +70,18 @@ List<PlaylistTrack> buildSentencePlaylist(
 }) {
   final n = repeats.clamp(1, 10);
   final mid = (n + 1) ~/ 2;
-  return [
-    for (final sentence in sentences) ...[
-      PlaylistTrack.en(sentence.en),
-      for (var i = 1; i <= n; i++) ...[
-        PlaylistTrack.pt(sentence.pt),
-        if (n > 1 && i == mid && i < n) PlaylistTrack.en(sentence.en),
-      ],
-      PlaylistTrack.en(sentence.en),
-    ],
-  ];
+  final tracks = <PlaylistTrack>[];
+  for (final sentence in sentences) {
+    // One hashing pass per clip: the pattern reuses the same English and
+    // Portuguese track objects instead of rebuilding them per repetition.
+    final en = PlaylistTrack.en(sentence.en);
+    final pt = PlaylistTrack.pt(sentence.pt);
+    tracks.add(en);
+    for (var i = 1; i <= n; i++) {
+      tracks.add(pt);
+      if (n > 1 && i == mid && i < n) tracks.add(en);
+    }
+    tracks.add(en);
+  }
+  return tracks;
 }

@@ -1,6 +1,6 @@
 # User Guide — Talk To Me Portugues Brasileiro
 
-**Version 1.10.16**
+**Version 1.10.18**
 
 Learn Brazilian Portuguese from zero to fluency. 100% offline, trilingual (Portuguese + English + Arabic).
 
@@ -70,7 +70,7 @@ The **Street kit** holds the rent-a-room decks. Five tabs cover the whole proces
 
 The **Study kit** (Kit de estudo) puts flashcards, grammar, verbs, listening, speaking and culture into the same Street-kit-style tabs, each with offline audio, save-to-cards and the VLC-style bar.
 
-**Listen all** (Ouvir tudo) plays every sentence of the course with its English translation. Each sentence follows the same pattern: English once, then the Portuguese sentence repeated as many times as the repeat setting (1, 2, 3, 7 or 10), English again at the half-way pass, and English once more at the end. The screen lists every phrase (level, Portuguese, English) and highlights the one playing; tap any phrase to start from it. Choose a level (A1–C2) or all levels before starting; the screen shows how many sentences that is. The repeat count lives in Settings.
+**Listen all** (Ouvir tudo) plays every sentence of the course with its English translation. Each sentence follows the same pattern: English once, then the Portuguese sentence repeated as many times as the repeat setting (1, 2, 3, 7 or 10), English again at the half-way pass, and English once more at the end. Playback loads one sentence at a time, so it starts immediately. The screen lists every phrase (level, Portuguese, Arabic) and highlights the one playing; the phrase being played also stays pinned at the top. Tap any phrase to start from it. Choose a level (A1–C2) or all levels before starting; the screen shows how many sentences that is. The repeat count lives in Settings. The player bar works like VLC: repeat off / this sentence / all, and shuffle for random sentences.
 
 The VLC-style bar at the bottom plays the deck as a playlist: tap any speaker to start at that phrase, then use play/pause, stop (rewinds the phrase), previous/next, repeat (off, whole deck, or one phrase forever), shuffle, the seek bar with elapsed/total time, and the volume slider with mute.
 

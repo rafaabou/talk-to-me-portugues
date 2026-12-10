@@ -25,6 +25,7 @@ void main() {
     for (final sentence in all) {
       expect(sentence.pt.trim(), isNotEmpty);
       expect(sentence.en.trim(), isNotEmpty);
+      expect(sentence.ar.trim(), isNotEmpty);
     }
   });
 
@@ -110,19 +111,6 @@ void main() {
       final tracks = buildSentencePlaylist([_pair('Olá', 'Hello')], repeats: n);
       expect(tracks, hasLength(sentencePatternLength(n)), reason: '$n');
     }
-  });
-
-  test('listening resets a deck repeat and shuffle', () {
-    final controller = PlaylistAudioController();
-    controller.cycleRepeat();
-    controller.cycleRepeat();
-    controller.toggleShuffle();
-    expect(controller.repeat, RepeatMode.one);
-    expect(controller.shuffle, isTrue);
-
-    controller.resetModes();
-    expect(controller.repeat, RepeatMode.off);
-    expect(controller.shuffle, isFalse);
   });
 
   test('level filter only keeps that level', () async {

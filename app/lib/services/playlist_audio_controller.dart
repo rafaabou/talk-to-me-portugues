@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
@@ -44,6 +45,10 @@ class PlaylistAudioController extends ChangeNotifier {
   int _index = 0;
   bool _sourceLoaded = false;
   bool _playing = false;
+  bool _queueMode = false;
+  int _groupSize = 0;
+  int _groupStart = 0;
+  bool _advancing = false;
   Duration _position = Duration.zero;
   Duration _duration = Duration.zero;
 
@@ -52,6 +57,7 @@ class PlaylistAudioController extends ChangeNotifier {
   bool _muted = false;
   RepeatMode _repeat = RepeatMode.off;
   bool _shuffle = false;
+  final math.Random _random = math.Random();
 
   List<PlaylistTrack> get tracks => _tracks;
   int get index => _index;
@@ -91,9 +97,19 @@ class PlaylistAudioController extends ChangeNotifier {
     );
     _subs.add(
       p.currentIndexStream.listen((value) {
-        if (value != null && value != _index) {
-          _index = value;
+        if (value == null || _tracks.isEmpty) return;
+        final flat = _queueMode ? _groupStart + value : value;
+        final next = flat.clamp(0, _tracks.length - 1);
+        if (next != _index) {
+          _index = next;
           notifyListeners();
+        }
+      }),
+    );
+    _subs.add(
+      p.processingStateStream.listen((state) {
+        if (state == ProcessingState.completed) {
+          unawaited(_onGroupComplete());
         }
       }),
     );
@@ -112,8 +128,36 @@ class PlaylistAudioController extends ChangeNotifier {
     int index = 0,
     bool autoplay = false,
   }) async {
+    _queueMode = false;
+    _groupSize = 0;
+    await _prepareLoad(tracks, index);
+    if (autoplay && _tracks.isNotEmpty) await playPause();
+  }
+
+  /// Like [load], but only a mini-playlist of [groupSize] tracks is handed to
+  /// the native player at a time, continuing with the next group when it ends.
+  /// Sentence listening uses this so 1,803 sentences never require building one
+  /// playlist with tens of thousands of entries before the first sound.
+  Future<void> loadQueue(
+    List<PlaylistTrack> tracks, {
+    required int groupSize,
+    int index = 0,
+    bool autoplay = false,
+  }) async {
+    assert(groupSize > 0);
+    _queueMode = true;
+    _groupSize = groupSize;
+    await _prepareLoad(tracks, index);
+    if (autoplay && _tracks.isNotEmpty) await playPause();
+  }
+
+  Future<void> _prepareLoad(List<PlaylistTrack> tracks, int index) async {
     _tracks = List.unmodifiable(tracks);
     _index = _tracks.isEmpty ? 0 : index.clamp(0, _tracks.length - 1);
+    _groupStart =
+        _queueMode && _tracks.isNotEmpty
+            ? (_index ~/ _groupSize) * _groupSize
+            : 0;
     _sourceLoaded = false;
     _position = Duration.zero;
     _duration = Duration.zero;
@@ -127,7 +171,6 @@ class PlaylistAudioController extends ChangeNotifier {
       }
     }
     notifyListeners();
-    if (autoplay && _tracks.isNotEmpty) await playPause();
   }
 
   Future<void> playPause() async {
@@ -147,18 +190,25 @@ class PlaylistAudioController extends ChangeNotifier {
 
   Future<bool> _loadSource(AudioPlayer p) async {
     try {
+      final tracks =
+          _queueMode
+              ? _tracks.sublist(
+                _groupStart,
+                math.min(_groupStart + _groupSize, _tracks.length),
+              )
+              : _tracks;
       await p.setAudioSource(
         ConcatenatingAudioSource(
           children: [
-            for (final track in _tracks) AudioSource.asset(track.asset),
+            for (final track in tracks) AudioSource.asset(track.asset),
           ],
         ),
-        initialIndex: _index,
+        initialIndex: _queueMode ? _index - _groupStart : _index,
         initialPosition: Duration.zero,
         preload: false,
       );
-      await p.setLoopMode(_loopMode);
-      await p.setShuffleModeEnabled(_shuffle);
+      await p.setLoopMode(_queueMode ? LoopMode.off : _loopMode);
+      await p.setShuffleModeEnabled(_queueMode ? false : _shuffle);
       await p.setVolume(_muted ? 0 : _volume);
       _sourceLoaded = true;
       return true;
@@ -187,6 +237,16 @@ class PlaylistAudioController extends ChangeNotifier {
 
   Future<void> next() async {
     if (_tracks.isEmpty) return;
+    if (_queueMode) {
+      if (_shuffle) {
+        await _jumpTo(_randomGroupStart());
+      } else if (_index < _tracks.length - 1) {
+        await _jumpTo(_index + 1);
+      } else if (_repeat == RepeatMode.all) {
+        await _jumpTo(0);
+      }
+      return;
+    }
     final p = _player;
     if (p != null && _sourceLoaded) {
       await p.seekToNext();
@@ -203,6 +263,14 @@ class PlaylistAudioController extends ChangeNotifier {
 
   Future<void> previous() async {
     if (_tracks.isEmpty) return;
+    if (_queueMode) {
+      if (_index > 0) {
+        await _jumpTo(_index - 1);
+      } else if (_repeat == RepeatMode.all) {
+        await _jumpTo(_tracks.length - 1);
+      }
+      return;
+    }
     final p = _player;
     if (p != null && _sourceLoaded) {
       await p.seekToPrevious();
@@ -215,6 +283,83 @@ class PlaylistAudioController extends ChangeNotifier {
     }
     _position = Duration.zero;
     notifyListeners();
+  }
+
+  /// Moves to [target] in the flattened queue, reloading only when the target
+  /// belongs to another group.
+  Future<void> _jumpTo(int target) async {
+    final p = _player;
+    final sameGroup =
+        _queueMode &&
+        target >= _groupStart &&
+        target < _groupStart + _groupSize;
+    _index = target;
+    _sourceLoaded = false;
+    _position = Duration.zero;
+    if (sameGroup && p != null) {
+      try {
+        await p.seek(Duration.zero, index: target - _groupStart);
+        _sourceLoaded = true;
+        notifyListeners();
+        return;
+      } catch (error) {
+        debugPrint('PlaylistAudioController: seek failed: $error');
+      }
+    }
+    if (_queueMode) _groupStart = (target ~/ _groupSize) * _groupSize;
+    notifyListeners();
+    if (p != null && await _loadSource(p)) unawaited(p.play());
+  }
+
+  /// Queue mode only: the current group reached its end, so follow the repeat
+  /// and shuffle settings (loop the sentence, jump to a random one, continue,
+  /// or stop at the end of the queue).
+  Future<void> _onGroupComplete() async {
+    if (!_queueMode || _advancing) return;
+    _advancing = true;
+    try {
+      if (_repeat == RepeatMode.one) {
+        await _replayGroup();
+      } else if (_shuffle) {
+        await _jumpTo(_randomGroupStart());
+      } else {
+        final next = _groupStart + _groupSize;
+        if (next < _tracks.length) {
+          await _jumpTo(next);
+        } else if (_repeat == RepeatMode.all) {
+          await _jumpTo(0);
+        } else {
+          _playing = false;
+          notifyListeners();
+        }
+      }
+    } finally {
+      _advancing = false;
+    }
+  }
+
+  /// Restarts the current group from its first clip.
+  Future<void> _replayGroup() async {
+    final p = _player;
+    _index = _groupStart;
+    _position = Duration.zero;
+    notifyListeners();
+    if (p == null) return;
+    try {
+      await p.seek(Duration.zero, index: 0);
+      unawaited(p.play());
+    } catch (error) {
+      debugPrint('PlaylistAudioController: replay failed: $error');
+    }
+  }
+
+  /// Start of a random group other than the current one.
+  int _randomGroupStart() {
+    final groups = _tracks.length ~/ _groupSize;
+    if (groups <= 1) return _groupStart;
+    final current = _groupStart ~/ _groupSize;
+    final pick = _random.nextInt(groups - 1);
+    return (pick >= current ? pick + 1 : pick) * _groupSize;
   }
 
   Future<void> seek(Duration target) async {
@@ -257,24 +402,23 @@ class PlaylistAudioController extends ChangeNotifier {
 
   void cycleRepeat() {
     _repeat = RepeatMode.values[(_repeat.index + 1) % RepeatMode.values.length];
-    unawaited(_player?.setLoopMode(_loopMode) ?? Future<void>.value());
+    // Queue mode implements its own looping over whole sentence groups, so the
+    // native player must not loop the single clip it holds.
+    if (!_queueMode) {
+      unawaited(_player?.setLoopMode(_loopMode) ?? Future<void>.value());
+    }
     notifyListeners();
   }
 
   void toggleShuffle() {
     _shuffle = !_shuffle;
-    unawaited(_player?.setShuffleModeEnabled(_shuffle) ?? Future<void>.value());
-    notifyListeners();
-  }
-
-  /// Forces plain, in-order, no-loop playback. The sentence-listening screen
-  /// uses this so a repeat or shuffle left over from a deck cannot reorder or
-  /// loop the listening pattern.
-  void resetModes() {
-    _repeat = RepeatMode.off;
-    _shuffle = false;
-    unawaited(_player?.setLoopMode(_loopMode) ?? Future<void>.value());
-    unawaited(_player?.setShuffleModeEnabled(false) ?? Future<void>.value());
+    // Queue mode shuffles whole sentences itself; shuffling one group's clips
+    // would break the English/Portuguese pattern.
+    if (!_queueMode) {
+      unawaited(
+        _player?.setShuffleModeEnabled(_shuffle) ?? Future<void>.value(),
+      );
+    }
     notifyListeners();
   }
 

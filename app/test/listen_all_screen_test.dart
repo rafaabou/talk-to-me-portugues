@@ -37,10 +37,15 @@ void main() {
     expect(find.textContaining('1803 frases'), findsOneWidget);
     expect(find.text('Ouvir agora'), findsOneWidget);
     expect(find.text('Bom dia! Vamos aprender o alfabeto.'), findsOneWidget);
-    expect(
-      find.text("Good morning! Let's learn the alphabet."),
-      findsOneWidget,
+    expect(find.text('صباح الخير! دعونا نتعلم الأبجدية.'), findsOneWidget);
+
+    // Starting shows the current phrase in a pinned card as well as the list.
+    await tester.tap(find.text('Ouvir agora'));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
     );
+    await tester.pump();
+    expect(find.text('Bom dia! Vamos aprender o alfabeto.'), findsNWidgets(2));
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'A1'));
     await tester.pump();
