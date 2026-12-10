@@ -51,6 +51,13 @@ class SentenceListeningRepository {
   }
 }
 
+/// Tracks one sentence contributes to the playlist: English once, Portuguese
+/// [repeats] times, English again half-way (when there is one) and at the end.
+int sentencePatternLength(int repeats) {
+  final n = repeats.clamp(1, 10);
+  return 2 + n + (n > 1 ? 1 : 0);
+}
+
 /// The listening pattern the learner asked for: English once, Portuguese
 /// [repeats] times, English again at the half-way point, then English once
 /// more at the end.

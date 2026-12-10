@@ -105,6 +105,13 @@ void main() {
     expect(ten, hasLength(13));
   });
 
+  test('pattern length matches the built playlist', () {
+    for (final n in [1, 2, 3, 7, 10]) {
+      final tracks = buildSentencePlaylist([_pair('Olá', 'Hello')], repeats: n);
+      expect(tracks, hasLength(sentencePatternLength(n)), reason: '$n');
+    }
+  });
+
   test('listening resets a deck repeat and shuffle', () {
     final controller = PlaylistAudioController();
     controller.cycleRepeat();

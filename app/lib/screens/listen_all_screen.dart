@@ -14,7 +14,8 @@ const _levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 /// Plays every sentence of the course with the English audio first, the
 /// Portuguese sentence repeated N times (English again half-way) and the
-/// English sentence once more at the end.
+/// English sentence once more at the end. The list shows each phrase; tap one
+/// to start from it.
 class ListenAllScreen extends StatefulWidget {
   const ListenAllScreen({super.key});
 
@@ -26,6 +27,7 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
   List<SentencePair>? _all;
   String? _level;
   bool _started = false;
+  int _tracksPerSentence = 0;
 
   @override
   void initState() {
@@ -42,15 +44,28 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
   List<SentencePair> get _filtered =>
       _all == null ? const [] : sentencesForLevel(_all!, _level);
 
-  Future<void> _start() async {
+  Future<void> _start([int fromSentence = 0]) async {
     final repeats = context.read<AppState>().repeat;
-    PlaylistAudioController.instance.resetModes();
-    await PlaylistAudioController.instance.load(
+    final controller = PlaylistAudioController.instance;
+    controller.resetModes();
+    await controller.load(
       buildSentencePlaylist(_filtered, repeats: repeats),
+      index: fromSentence * sentencePatternLength(repeats),
       autoplay: true,
     );
     if (!mounted) return;
-    setState(() => _started = true);
+    setState(() {
+      _tracksPerSentence = sentencePatternLength(repeats);
+      _started = true;
+    });
+  }
+
+  void _setLevel(String? level) {
+    unawaited(PlaylistAudioController.instance.stop());
+    setState(() {
+      _level = level;
+      _started = false;
+    });
   }
 
   @override
@@ -65,6 +80,11 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
     final lang = state.lang;
     final all = _all;
     final filtered = _filtered;
+    final controller = PlaylistAudioController.instance;
+    final current =
+        _started && _tracksPerSentence > 0 && controller.tracks.isNotEmpty
+            ? controller.index ~/ _tracksPerSentence
+            : -1;
     return AppSelectionArea(
       child: Scaffold(
         appBar: AppBar(
@@ -80,68 +100,118 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
         body:
             all == null
                 ? const Center(child: CircularProgressIndicator())
-                : ListView(
-                  padding: const EdgeInsets.all(12),
-                  children: [
-                    Text(
-                      uiText(
-                        lang,
-                        ar:
-                            'إنجليزية مرة واحدة، ثم البرتغالية بعدد التكرارات، '
-                            'والإنجليزية في المنتصف والنهاية.',
-                        pt:
-                            'Inglês uma vez, português repetido, inglês no '
-                            'meio e no fim.',
-                        other:
-                            'English once, then Portuguese repeated, with '
-                            'English half-way and at the end.',
+                : ListenableBuilder(
+                  listenable: controller,
+                  builder:
+                      (context, _) => ListView.builder(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        itemCount: filtered.length + 1,
+                        itemBuilder: (context, index) {
+                          if (index == 0) {
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    uiText(
+                                      lang,
+                                      ar:
+                                          'إنجليزية مرة واحدة، ثم البرتغالية بعدد '
+                                          'التكرارات، والإنجليزية في المنتصف '
+                                          'والنهاية. اضغط أي جملة لتبدأ منها.',
+                                      pt:
+                                          'Inglês uma vez, português repetido, '
+                                          'inglês no meio e no fim. Toque numa '
+                                          'frase para começar por ela.',
+                                      other:
+                                          'English once, then Portuguese '
+                                          'repeated, with English half-way and '
+                                          'at the end. Tap a sentence to start '
+                                          'from it.',
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Wrap(
+                                    spacing: 8,
+                                    runSpacing: 8,
+                                    children: [
+                                      ChoiceChip(
+                                        label: Text(
+                                          uiText(
+                                            lang,
+                                            ar: 'الكل',
+                                            pt: 'Todas',
+                                            other: 'All',
+                                          ),
+                                        ),
+                                        selected: _level == null,
+                                        onSelected: (_) => _setLevel(null),
+                                      ),
+                                      for (final level in _levels)
+                                        ChoiceChip(
+                                          label: Text(level),
+                                          selected: _level == level,
+                                          onSelected: (_) => _setLevel(level),
+                                        ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 16),
+                                  Text(
+                                    '${uiText(lang, ar: '${filtered.length} جملة', pt: '${filtered.length} frases', other: '${filtered.length} sentences')}'
+                                    ' · ${state.repeat}×',
+                                    style:
+                                        Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  FilledButton.icon(
+                                    onPressed:
+                                        filtered.isEmpty
+                                            ? null
+                                            : () => _start(),
+                                    icon: const Icon(Icons.play_arrow),
+                                    label: Text(
+                                      uiText(
+                                        lang,
+                                        ar: 'ابدأ الاستماع',
+                                        pt: 'Ouvir agora',
+                                        other: 'Start listening',
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
+                          final sentence = filtered[index - 1];
+                          final isCurrent = index - 1 == current;
+                          return ListTile(
+                            selected: isCurrent,
+                            leading: Text(
+                              sentence.level,
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
+                            title: Text(sentence.pt),
+                            subtitle: Text(sentence.en),
+                            trailing:
+                                isCurrent
+                                    ? Icon(
+                                      Icons.graphic_eq,
+                                      color:
+                                          Theme.of(context).colorScheme.primary,
+                                    )
+                                    : null,
+                            onTap: () => _start(index - 1),
+                          );
+                        },
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        ChoiceChip(
-                          label: Text(
-                            uiText(lang, ar: 'الكل', pt: 'Todas', other: 'All'),
-                          ),
-                          selected: _level == null,
-                          onSelected: (_) => setState(() => _level = null),
-                        ),
-                        for (final level in _levels)
-                          ChoiceChip(
-                            label: Text(level),
-                            selected: _level == level,
-                            onSelected: (_) => setState(() => _level = level),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      '${uiText(lang, ar: '${filtered.length} جملة', pt: '${filtered.length} frases', other: '${filtered.length} sentences')}'
-                      ' · ${state.repeat}×',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 12),
-                    FilledButton.icon(
-                      onPressed: filtered.isEmpty ? null : _start,
-                      icon: const Icon(Icons.play_arrow),
-                      label: Text(
-                        uiText(
-                          lang,
-                          ar: 'ابدأ الاستماع',
-                          pt: 'Ouvir agora',
-                          other: 'Start listening',
-                        ),
-                      ),
-                    ),
-                  ],
                 ),
         bottomNavigationBar:
             _started
                 ? VlcPlayerBar(
-                  controller: PlaylistAudioController.instance,
+                  controller: controller,
                   lang: lang,
                   showRepeat: false,
                   showShuffle: false,

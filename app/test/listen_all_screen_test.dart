@@ -30,17 +30,23 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('Ouvir todas as frases'), findsOneWidget);
-    expect(find.text('Todas'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'Todas'), findsOneWidget);
     for (final level in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) {
-      expect(find.text(level), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, level), findsOneWidget);
     }
     expect(find.textContaining('1803 frases'), findsOneWidget);
     expect(find.text('Ouvir agora'), findsOneWidget);
+    expect(find.text('Bom dia! Vamos aprender o alfabeto.'), findsOneWidget);
+    expect(
+      find.text("Good morning! Let's learn the alphabet."),
+      findsOneWidget,
+    );
 
-    await tester.tap(find.text('A1'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'A1'));
     await tester.pump();
     expect(tester.takeException(), isNull);
     expect(find.textContaining('296 frases'), findsOneWidget);
     expect(find.textContaining('1803 frases'), findsNothing);
+    expect(find.text('Bom dia! Vamos aprender o alfabeto.'), findsOneWidget);
   });
 }
