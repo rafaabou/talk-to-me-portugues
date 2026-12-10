@@ -29,10 +29,26 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
   bool _started = false;
   int _tracksPerSentence = 0;
 
+  /// Sentence currently playing. The list and pinned card rebuild only when
+  /// this changes — not on every player position tick, which made scrolling
+  /// jank while audio played.
+  final ValueNotifier<int> _currentSentence = ValueNotifier<int>(-1);
+
   @override
   void initState() {
     super.initState();
+    PlaylistAudioController.instance.addListener(_onControllerChanged);
     _load();
+  }
+
+  void _onControllerChanged() {
+    if (!_started || _tracksPerSentence == 0) return;
+    final controller = PlaylistAudioController.instance;
+    if (controller.tracks.isEmpty) return;
+    final current = controller.index ~/ _tracksPerSentence;
+    if (current != _currentSentence.value) {
+      _currentSentence.value = current;
+    }
   }
 
   Future<void> _load() async {
@@ -55,6 +71,7 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
       autoplay: true,
     );
     if (!mounted) return;
+    _currentSentence.value = fromSentence;
     setState(() {
       _tracksPerSentence = perSentence;
       _started = true;
@@ -63,6 +80,7 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
 
   void _setLevel(String? level) {
     unawaited(PlaylistAudioController.instance.stop());
+    _currentSentence.value = -1;
     setState(() {
       _level = level;
       _started = false;
@@ -71,6 +89,8 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
 
   @override
   void dispose() {
+    PlaylistAudioController.instance.removeListener(_onControllerChanged);
+    _currentSentence.dispose();
     unawaited(PlaylistAudioController.instance.stop());
     super.dispose();
   }
@@ -97,15 +117,9 @@ class _ListenAllScreenState extends State<ListenAllScreen> {
         body:
             all == null
                 ? const Center(child: CircularProgressIndicator())
-                : ListenableBuilder(
-                  listenable: controller,
-                  builder: (context, _) {
-                    final current =
-                        _started &&
-                                _tracksPerSentence > 0 &&
-                                controller.tracks.isNotEmpty
-                            ? controller.index ~/ _tracksPerSentence
-                            : -1;
+                : ValueListenableBuilder<int>(
+                  valueListenable: _currentSentence,
+                  builder: (context, current, _) {
                     final now =
                         current >= 0 && current < filtered.length
                             ? filtered[current]

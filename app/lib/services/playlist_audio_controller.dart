@@ -85,6 +85,7 @@ class PlaylistAudioController extends ChangeNotifier {
     );
     _subs.add(
       p.positionStream.listen((value) {
+        if (value == _position) return;
         _position = value;
         notifyListeners();
       }),
