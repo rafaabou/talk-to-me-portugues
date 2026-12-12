@@ -1,3 +1,4 @@
+import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -10,6 +11,8 @@ import 'screens/onboarding_screen.dart';
 import 'screens/speed_round_screen.dart';
 import 'screens/culture_screen.dart';
 import 'services/app_state.dart';
+import 'services/playlist_audio_controller.dart';
+import 'services/playlist_audio_handler.dart';
 import 'services/progress_service.dart';
 import 'services/ui_text.dart';
 
@@ -33,6 +36,20 @@ void main() async {
     } catch (_) {
       // The cache directory does not exist until something has played once.
     }
+  }
+  // Background playback with the screen off (media notification + lock
+  // screen controls). Unsupported platforms (desktop/web) just skip it.
+  try {
+    await AudioService.init(
+      builder: () => PlaylistAudioHandler(PlaylistAudioController.instance),
+      config: const AudioServiceConfig(
+        androidNotificationChannelId: 'com.rafaabou.ptbr_zero_to_hero.audio',
+        androidNotificationChannelName: 'Audio playback',
+        androidStopForegroundOnPause: false,
+      ),
+    );
+  } catch (_) {
+    // Playback still works in-app without the media session.
   }
   runApp(const PtBrApp());
 }
