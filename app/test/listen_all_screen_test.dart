@@ -74,5 +74,10 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('صباح الخير! دعونا نتعلم الأبجدية.'), findsOneWidget);
+
+    // The Random button is offered (its start flow is the same _start path
+    // already exercised above; tapping it here would spin up a second mock
+    // player and fail teardown with an unhandled platform error).
+    expect(find.text('Aleatório'), findsOneWidget);
   });
 }
