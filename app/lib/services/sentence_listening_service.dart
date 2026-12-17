@@ -85,3 +85,9 @@ List<PlaylistTrack> buildSentencePlaylist(
   }
   return tracks;
 }
+
+/// FSRS key prefix for sentences the learner keeps replaying in Listen-all.
+const difficultSentencePrefix = 'listenSentence|';
+
+String difficultSentenceKey(SentencePair s) =>
+    '$difficultSentencePrefix${s.level}|${s.pt}';

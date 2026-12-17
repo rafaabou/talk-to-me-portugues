@@ -86,6 +86,62 @@ class VlcPlayerBar extends StatelessWidget {
                         ),
                         onPressed: controller.toggleShuffle,
                       ),
+                      IconButton(
+                        icon: Text(
+                          controller.playbackSpeed == 1.0
+                              ? '1×'
+                              : '${controller.playbackSpeed}×',
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
+                        color:
+                            controller.playbackSpeed == 1.0
+                                ? scheme.onSurfaceVariant
+                                : scheme.primary,
+                        visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints.tightFor(
+                          width: 40,
+                          height: 36,
+                        ),
+                        padding: EdgeInsets.zero,
+                        tooltip: uiText(
+                          lang,
+                          ar: 'السرعة',
+                          pt: 'Velocidade',
+                          other: 'Speed',
+                        ),
+                        onPressed: controller.cycleSpeed,
+                      ),
+                      _compactIcon(
+                        icon:
+                            controller.sleepMode == SleepMode.off
+                                ? Icons.bedtime_outlined
+                                : Icons.bedtime,
+                        color:
+                            controller.sleepMode == SleepMode.off
+                                ? scheme.onSurfaceVariant
+                                : scheme.primary,
+                        tooltip: switch (controller.sleepMode) {
+                          SleepMode.off => uiText(
+                            lang,
+                            ar: 'مؤقت النوم متوقف',
+                            pt: 'Temporizador desligado',
+                            other: 'Sleep timer off',
+                          ),
+                          SleepMode.minutes => uiText(
+                            lang,
+                            ar: 'النوم بعد ${controller.sleepMinutes} دقيقة',
+                            pt: 'Dormir em ${controller.sleepMinutes} min',
+                            other: 'Sleep in ${controller.sleepMinutes} min',
+                          ),
+                          SleepMode.endOfSentence => uiText(
+                            lang,
+                            ar: 'النوم نهاية الجملة',
+                            pt: 'Parar no fim da frase',
+                            other: 'Stop at end of sentence',
+                          ),
+                        },
+                        onPressed: controller.cycleSleepTimer,
+                      ),
                     ],
                   ),
                   Row(

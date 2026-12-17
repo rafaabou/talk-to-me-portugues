@@ -42,6 +42,11 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('صباح الخير! دعونا نتعلم الأبجدية.'), findsOneWidget);
+    expect(find.textContaining('Difíceis (0)'), findsOneWidget);
+    expect(find.textContaining('0/1803'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.radio_button_unchecked).first);
+    await tester.pump();
+    expect(find.textContaining('1/1803'), findsOneWidget);
 
     // Starting shows the current phrase in a pinned card as well as the list.
     await tester.tap(find.text('Ouvir agora'));
@@ -55,6 +60,8 @@ void main() {
       findsNWidgets(3),
     ); // pinned card + list row + player-bar title (English track playing)
     expect(find.text('صباح الخير! دعونا نتعلم الأبجدية.'), findsNWidgets(2));
+    expect(find.byIcon(Icons.bedtime_outlined), findsOneWidget);
+    expect(find.text('1×'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'A1'));
     await tester.pump();

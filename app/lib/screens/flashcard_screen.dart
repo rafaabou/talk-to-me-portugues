@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/course_models.dart';
 import '../services/app_state.dart';
+import '../services/sentence_listening_service.dart';
 import '../services/content_index.dart';
 import '../services/fsrs.dart';
 import '../services/progress_service.dart';
@@ -123,6 +124,24 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
         cards.add(
           _Flashcard(
             VocabWord(street.pt, '', street.en, street.ar),
+            entry.key,
+            null,
+          ),
+        );
+      }
+    }
+    // Difficult Listen-all sentences join the same FSRS queue.
+    if (!lessonOnly) {
+      final listening = await SentenceListeningRepository.instance.load();
+      final byKey = {for (final s in listening) difficultSentenceKey(s): s};
+      for (final entry in weakPool.entries) {
+        if (!entry.key.startsWith(difficultSentencePrefix)) continue;
+        if (weakRank.isNotEmpty && !weakRank.containsKey(entry.key)) continue;
+        final sentence = byKey[entry.key];
+        if (sentence == null) continue;
+        cards.add(
+          _Flashcard(
+            VocabWord(sentence.pt, '', sentence.en, sentence.ar),
             entry.key,
             null,
           ),
